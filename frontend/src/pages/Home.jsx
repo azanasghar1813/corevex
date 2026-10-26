@@ -9,6 +9,8 @@ import SEO from '../components/SEO';
 import {
   CheckCircle2,
   ArrowRight,
+  ArrowUpRight,
+  Calendar,
   Sparkles,
   Mail,
   MapPin,
@@ -87,10 +89,10 @@ export default function Home() {
               </p>
             </div>
             <Link
-              to="/solutions"
+              to="/work"
               className="group inline-flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white transition-colors py-2"
             >
-              <span>View All Products</span>
+              <span>View All Systems</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-blue-400" />
             </Link>
           </motion.div>
@@ -294,13 +296,36 @@ export default function Home() {
                 <p className="text-base text-white/70 max-w-xl">
                   We'd love to hear about your business challenge, discuss technical specifications, and build something exceptional together.
                 </p>
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap items-center gap-4">
+                  {/* Cal.com Direct Booking Button */}
+                  <a
+                    href="https://cal.com/azanasghar.me"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full overflow-hidden font-semibold text-sm text-white transition-all duration-300 shadow-[0_0_25px_rgba(59,130,246,0.5)] hover:shadow-[0_0_40px_rgba(59,130,246,0.8)] hover:scale-[1.03] active:scale-[0.98] border border-blue-400/40"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 transition-all duration-500 group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:via-indigo-500 group-hover:to-cyan-500" />
+                    <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
+
+                    <span className="relative flex h-2 w-2 items-center justify-center">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400 shadow-[0_0_6px_#34d399]" />
+                    </span>
+
+                    <span className="relative z-10 flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-white/90 group-hover:rotate-12 transition-transform duration-300" />
+                      <span>Book a Call</span>
+                    </span>
+
+                    <ArrowUpRight className="relative z-10 w-4 h-4 text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                  </a>
+
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-3.5 rounded-full text-sm transition-all shadow-[0_0_25px_rgba(43,127,255,0.4)] hover:scale-[1.02]"
+                    className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white font-medium px-6 py-3.5 rounded-full text-sm border border-white/10 hover:border-white/25 transition-all"
                   >
-                    <span>Start a Project</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Message Directly</span>
+                    <ArrowRight className="w-4 h-4 text-blue-400" />
                   </Link>
                 </div>
               </div>

@@ -16,7 +16,14 @@ export const productsData = {
       { title: 'Role-Based Access', desc: 'Granular permissions for managers, cashiers, and system administrators.' },
       { title: 'Hardware Compatibility', desc: 'ESC/POS thermal printers, barcode scanners, and cash drawers.' }
     ],
-    images: ['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNy_JRhim0Y0IBY-EtvzT8MOJlx45DSqTnZ6DVPaI77A&s=10', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfp630vA-mWOB7HsWusNhDX_zBHtbiS-7S9rUU9Z72mw&s=10'],
+    images: [
+      '/assets/showcase/mobile-pos/POS.png',
+      '/assets/showcase/restaurant-pos/Dark theme/POS.png',
+      '/assets/showcase/mobile-pos/Dashboard.png',
+      '/assets/showcase/mobile-pos/Barcode SCAN.png',
+      '/assets/showcase/mobile-pos/Sales.png'
+    ],
+    showcaseKey: 'mobile-pos',
     price: 'Pricing will be provided on demand'
   },
   'inventory-management': {
@@ -33,7 +40,13 @@ export const productsData = {
       { title: 'Automated Re-order Alerts', desc: 'Predictive notifications when inventory hits low stock threshold.' },
       { title: 'Batch & Barcode Audit', desc: 'High-speed SKU scanning with batch and expiration tracking.' }
     ],
-    images: ['https://limetray.com/img/Audit-3.png', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp6dj04GSFYR54F0Swzo4_VvFjYyeyHTJxl1t_7RCxrg&s=10'],
+    images: [
+      '/assets/showcase/mobile-pos/Inventory.png',
+      '/assets/showcase/mobile-pos/Add Produts.png',
+      '/assets/showcase/mobile-pos/Supplier & Purchase.png',
+      '/assets/showcase/restaurant-pos/Dark theme/Products.png'
+    ],
+    showcaseKey: 'mobile-pos',
     price: 'Pricing will be provided on demand'
   },
   'restaurant-pos': {
@@ -50,7 +63,14 @@ export const productsData = {
       { title: 'Dynamic Table Layouts', desc: 'Interactive floor maps with live occupied/free status and bill splitting.' },
       { title: 'Ingredient-Level Recipe Costing', desc: 'Automated raw inventory deduction with every completed order.' }
     ],
-    images: ['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmSofM1tUDWxqTbDCYmCNHc-XPwEgdumgowH7q2_slzQ&s=10', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIMvqtb3fScgIFo_pvEsNmDix9cCvmMbgdj8yj3NlmIw&s=10'],
+    images: [
+      '/assets/showcase/restaurant-pos/Dark theme/POS.png',
+      '/assets/showcase/restaurant-pos/Light Theme/POS.png',
+      '/assets/showcase/restaurant-pos/Dark theme/Dashboard.png',
+      '/assets/showcase/restaurant-pos/Light Theme/Dashboard.png',
+      '/assets/showcase/restaurant-pos/Dark theme/Order History.png'
+    ],
+    showcaseKey: 'restaurant-pos',
     price: 'Pricing will be provided on demand'
   },
   'pharmacy-management': {
@@ -96,7 +116,15 @@ export const productsData = {
     description: 'Complete retail management system for shops and stores — products, suppliers, customers, sales, purchases, expenses, inventory, and reports.',
     longDescription: 'A comprehensive suite designed for clothing stores, electronics shops, and supermarkets. Manage the entire lifecycle from supplier purchase to customer sale, while tracking daily expenses and generating profound profitability reports.',
     features: ['Supplier & vendor management', 'Granular inventory tracking', 'Comprehensive sales & purchase reports', 'Daily expense tracking', 'Customer loyalty programs', 'Profit margin analysis'],
-    images: ['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmpiUcelDTDWo9bUarv8SZgPqsYwsPngl_aYPg0w4KDA&s=10', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkVsY98MvCcJnoE4G7cvciE9rlld03OoTFxwzuiKhPUQ&s=10'],
+    images: [
+      '/assets/showcase/mobile-pos/POS.png',
+      '/assets/showcase/mobile-pos/Dashboard.png',
+      '/assets/showcase/mobile-pos/Phone IMEI.png',
+      '/assets/showcase/mobile-pos/IMEI Warranty check.png',
+      '/assets/showcase/mobile-pos/Barcode SCAN.png',
+      '/assets/showcase/mobile-pos/Inventory.png'
+    ],
+    showcaseKey: 'mobile-pos',
     price: 'Pricing will be provided on demand'
   },
   'restaurant-management-suite': {
@@ -244,7 +272,15 @@ export const productsData = {
     description: 'A complete restaurant website with digital menus, online ordering, deals, locations, and customer inquiries.',
     longDescription: 'Bring your restaurant online. Show off your delicious menu, allow customers to order directly for delivery or pickup, and manage deals and offers from a simple dashboard. Integrates perfectly with our POS system.',
     features: ['Interactive Digital Menu', 'Online Cart & Ordering', 'WhatsApp Ordering Integration', 'Deals & Offers Engine', 'Multiple Branch Support', 'Delivery Radius Checking'],
-    images: ['https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200', 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200'],
+    images: [
+      '/assets/showcase/food-website/Main.png',
+      '/assets/showcase/food-website/Menu.png',
+      '/assets/showcase/food-website/Admin Panel/Admin.png',
+      '/assets/showcase/food-website/Cart.png',
+      '/assets/showcase/food-website/Deals.png',
+      '/assets/showcase/food-website/Checkout.png'
+    ],
+    showcaseKey: 'food-website',
     price: 'Custom Pricing'
   },
   'ecommerce-store': {

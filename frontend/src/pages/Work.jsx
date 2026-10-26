@@ -1,53 +1,114 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, Layers, Cpu, Laptop, ExternalLink, ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Sparkles,
+  Maximize2,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  ExternalLink,
+  Layers,
+  Monitor
+} from 'lucide-react';
 import SEO from '../components/SEO';
+import { showcaseProjects } from '../data/showcaseData';
 
 export default function Work() {
+  const [lightboxState, setLightboxState] = useState({
+    isOpen: false,
+    projectKey: null,
+    photoIndex: 0
+  });
+
   const caseStudies = [
     {
-      id: 'business-management-suite',
-      title: 'Business Management & Cloud Inventory Suite',
-      category: 'Enterprise Web Application / Multi-Branch POS',
-      image: '/assets/corevex-system-ui.jpg',
-      tags: ['React', 'Node.js', 'Cloud Sync', 'Real-time Telemetry'],
-      overview: 'A complete business management solution designed to streamline counter operations, track sales in real-time, and synchronize branch inventory across regional nodes.',
+      id: 'mobiles-retail-pos',
+      projectKey: 'mobile-pos',
+      title: 'Mobiles & High-Speed Retail POS',
+      category: 'Mobile & Electronics Retail / Hardware Integrated POS',
+      image: '/assets/showcase/mobile-pos/POS.png',
+      slug: 'retail-store-management',
+      client: 'Mian Mobiles & Retail Tech',
+      tags: ['Optical Barcode Scanner', '15-Digit IMEI Warranty', 'ESC/POS Printing', 'Supplier Ledger Khata', 'LAN Sync'],
+      overview: 'Production-tested point of sale and stock management suite engineered for high-volume retail electronics. Seamlessly captures IMEI devices, prints thermal receipts, and syncs multi-terminal cash counters.',
       features: [
-        'Live branch synchronization with offline fallback buffer',
-        'End-of-day revenue reconciliation & automated tax auditing',
-        'Role-based multi-terminal cashier & management controls'
+        'Instant optical barcode scanning and IMEI device warranty lookups',
+        'Complete supplier khata, purchase orders & customer credit ledgers',
+        'Multi-counter local LAN sync with zero dependency on internet connectivity',
+        'Disaster recovery database backups & role-based cashier PIN restrictions'
       ],
-      slug: 'pos-billing'
+      screenshots: showcaseProjects['mobile-pos'].screenshots
     },
     {
-      id: 'corevex-pos-billing',
-      title: 'Corevex POS & High-Speed Retail Billing',
-      category: 'Hardware Integrated POS Software',
-      image: '/assets/corevex-mobile-screens.jpg',
-      tags: ['ESC/POS Printing', 'Barcode Scanning', 'Cash Drawer API'],
-      overview: 'Engineered specifically for high-throughput counters where latency is unacceptable. Seamlessly connects to receipt thermal printers and optical barcode scanners.',
+      id: 'food-fusion-restaurant-pos',
+      projectKey: 'restaurant-pos',
+      title: 'Food Fusion & Restaurant POS Software',
+      category: 'Enterprise Restaurant Point-of-Sale / Dual Theme',
+      image: '/assets/showcase/restaurant-pos/Dark theme/POS.png',
+      slug: 'restaurant-pos',
+      client: 'Food Fusion Dining Network',
+      tags: ['Dual Dark/Light Theme', 'Table Management', 'Kitchen Display (KDS)', 'Cloud & LAN Sync', 'Thermal Receipt'],
+      overview: 'Engineered specifically for fast-paced restaurant and takeaway environments. Features dual Dark/Light mode, multi-table bill splitting, ingredient tracking, and real-time cloud multi-branch synchronization.',
       features: [
-        'Sub-second invoice generation and receipt dispatch',
-        'Zero cloud downtime dependency with local database persistence',
-        'Table management, takeaway queues, and online order routing'
+        'Dual Dark and Light interface themes tailored for daylight and evening ambient lighting',
+        'Interactive table order dispatch, takeaway queue routing, and bill splitting',
+        'Peer-to-peer LAN replication for uninterrupted offline order punching',
+        'End-of-day revenue reconciliation, Z-reports, and automated tax accounting'
       ],
-      slug: 'restaurant-pos'
+      screenshots: showcaseProjects['restaurant-pos'].screenshots
     },
     {
-      id: 'ecommerce-omnichannel',
-      title: 'Omnichannel Digital Commerce Engine',
-      category: 'Headless E-Commerce & SaaS Architecture',
-      image: '/assets/corevex-pages-collage.jpg',
-      tags: ['Next.js', 'PostgreSQL', 'Stripe', 'Framer Motion'],
-      overview: 'Custom e-commerce platforms synchronized with back-office inventory, offering real-time stock counters and high-conversion checkout funnels.',
+      id: 'dubaifood-web-ordering',
+      projectKey: 'food-website',
+      title: 'Food Hospitality & Web Ordering Platform',
+      category: 'Omnichannel Food Ordering Engine & Back-Office CRM',
+      image: '/assets/showcase/food-website/Main.png',
+      slug: 'restaurant-website',
+      client: 'Food & Gourmet Takeaway',
+      tags: ['Interactive Digital Menu', 'Live Cart Drawer', 'Kitchen Dispatch Panel', 'Deals CMS', 'Media Manager'],
+      overview: 'Complete digital hospitality suite featuring a responsive customer ordering storefront paired with a real-time kitchen command panel for managing live delivery dispatches and marketing deals.',
       features: [
-        'Unified inventory ledger shared between physical retail and web',
-        'Instantaneous page load speed with modern edge rendering',
-        'Integrated order tracking and automated customer notifications'
+        'High-conversion customer portal with combo deals, reviews, and interactive addons',
+        'Real-time kitchen order dispatch board with pending, preparing, and delivered states',
+        'Back-office CMS to publish promotions, manage food photography, and adjust delivery zones',
+        'Order archive search by customer mobile number and automated delivery receipt generation'
       ],
-      slug: 'ecommerce-store'
+      screenshots: showcaseProjects['food-website'].screenshots
     }
   ];
+
+  const currentProject = lightboxState.projectKey ? showcaseProjects[lightboxState.projectKey] : null;
+  const currentScreenshots = currentProject ? currentProject.screenshots : [];
+  const activeScreenshot = currentScreenshots[lightboxState.photoIndex] || null;
+
+  const handlePrev = useCallback(() => {
+    setLightboxState((prev) => ({
+      ...prev,
+      photoIndex: prev.photoIndex > 0 ? prev.photoIndex - 1 : currentScreenshots.length - 1
+    }));
+  }, [currentScreenshots.length]);
+
+  const handleNext = useCallback(() => {
+    setLightboxState((prev) => ({
+      ...prev,
+      photoIndex: prev.photoIndex < currentScreenshots.length - 1 ? prev.photoIndex + 1 : 0
+    }));
+  }, [currentScreenshots.length]);
+
+  useEffect(() => {
+    if (!lightboxState.isOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxState({ isOpen: false, projectKey: null, photoIndex: 0 });
+      if (e.key === 'ArrowLeft') handlePrev();
+      if (e.key === 'ArrowRight') handleNext();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxState.isOpen, handlePrev, handleNext]);
 
   return (
     <div className="w-full min-h-screen bg-[#05070e] text-white pt-32 pb-24">
@@ -60,7 +121,7 @@ export default function Work() {
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-5xl h-96 bg-blue-600/10 blur-[150px] pointer-events-none rounded-full" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        
+
         {/* Header */}
         <div className="max-w-3xl mb-16">
           <div className="flex items-center gap-3 mb-4">
@@ -76,28 +137,81 @@ export default function Work() {
             </span>
           </h1>
           <p className="mt-6 text-base sm:text-lg text-white/75 leading-relaxed">
-            A selection of production-grade software platforms, retail POS architectures, and digital systems engineered by Corevex.
+            Real production deployments built for retail businesses, restaurants, and digital commerce. Explore 50+ real UI captures and operational interfaces below.
           </p>
         </div>
 
         {/* Case Studies List */}
-        <div className="space-y-16 mb-24">
+        <div className="space-y-20 mb-24">
           {caseStudies.map((study, index) => (
             <div
               key={study.id}
-              className="rounded-3xl glass-panel border border-white/10 p-8 sm:p-12 overflow-hidden relative shadow-2xl group"
+              className="rounded-3xl glass-panel border border-white/10 p-6 sm:p-10 lg:p-12 overflow-hidden relative shadow-2xl group"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                
-                {/* Visual Preview */}
+
+                {/* Visual Preview Device Frame */}
                 <div className={`lg:col-span-6 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl group-hover:border-blue-500/40 transition-colors">
-                    <img
-                      src={study.image}
-                      alt={study.title}
-                      className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#05070e] via-transparent to-transparent opacity-40" />
+                  <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#090d1a] shadow-2xl">
+
+                    {/* Window Title Bar */}
+                    <div className="flex items-center justify-between px-4 py-2.5 bg-[#0d1222] border-b border-white/10 select-none">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80 inline-block" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-green-500/80 inline-block" />
+                        <span className="ml-2 text-[11px] font-mono text-white/50 truncate max-w-[180px] sm:max-w-xs">
+                          {study.title}
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-mono text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
+                        {study.screenshots.length} Real Screens
+                      </span>
+                    </div>
+
+                    {/* Main Featured Image */}
+                    <div
+                      onClick={() => setLightboxState({ isOpen: true, projectKey: study.projectKey, photoIndex: 0 })}
+                      className="relative aspect-[16/10] w-full bg-black/40 overflow-hidden cursor-zoom-in group/img"
+                    >
+                      <img
+                        src={study.image}
+                        alt={study.title}
+                        className="w-full h-full object-cover object-top transform group-hover/img:scale-[1.02] transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#05070e] via-transparent to-transparent opacity-30" />
+
+                      <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 shadow-lg group-hover/img:bg-blue-600 transition-colors">
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        <span>Inspect UI</span>
+                      </div>
+                    </div>
+
+                    {/* Mini Thumbnails Strip */}
+                    <div className="p-3 bg-[#070a14] border-t border-white/5 flex items-center gap-2 overflow-x-auto">
+                      {study.screenshots.slice(0, 5).map((shot, sIdx) => (
+                        <button
+                          key={sIdx}
+                          type="button"
+                          onClick={() => setLightboxState({ isOpen: true, projectKey: study.projectKey, photoIndex: sIdx })}
+                          className="relative flex-shrink-0 w-16 h-10 rounded-md overflow-hidden border border-white/10 hover:border-blue-400 transition-all opacity-80 hover:opacity-100"
+                          title={shot.title}
+                        >
+                          <img src={shot.url} alt={shot.title} className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+
+                      {study.screenshots.length > 5 && (
+                        <button
+                          type="button"
+                          onClick={() => setLightboxState({ isOpen: true, projectKey: study.projectKey, photoIndex: 5 })}
+                          className="flex-shrink-0 px-2.5 h-10 rounded-md bg-white/5 hover:bg-blue-600/30 text-white/80 hover:text-white border border-white/10 text-xs font-mono font-semibold transition-all flex items-center justify-center whitespace-nowrap"
+                        >
+                          +{study.screenshots.length - 5} More
+                        </button>
+                      )}
+                    </div>
+
                   </div>
                 </div>
 
@@ -107,9 +221,12 @@ export default function Work() {
                     <span className="text-xs font-semibold font-mono uppercase text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
                       {study.category}
                     </span>
+                    <span className="text-xs font-mono text-white/40">
+                      Client: {study.client}
+                    </span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-blue-300 transition-colors">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-blue-300 transition-colors leading-snug">
                     {study.title}
                   </h2>
 
@@ -119,8 +236,8 @@ export default function Work() {
 
                   <div className="space-y-2.5 pt-2">
                     {study.features.map((feat, i) => (
-                      <div key={i} className="flex items-center gap-3 text-xs sm:text-sm text-white/85">
-                        <CheckCircle2 className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                      <div key={i} className="flex items-start gap-3 text-xs sm:text-sm text-white/85">
+                        <CheckCircle2 className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -129,20 +246,29 @@ export default function Work() {
                   {/* Tech Tags */}
                   <div className="flex flex-wrap gap-2 pt-2">
                     {study.tags.map((t, i) => (
-                      <span key={i} className="text-xs text-white/50 bg-white/5 px-2.5 py-1 rounded-md border border-white/5 font-mono">
+                      <span key={i} className="text-xs text-white/60 bg-white/5 px-2.5 py-1 rounded-md border border-white/5 font-mono">
                         {t}
                       </span>
                     ))}
                   </div>
 
-                  <div className="pt-4 flex items-center gap-4">
+                  <div className="pt-4 flex flex-wrap items-center gap-4">
                     <Link
                       to={`/products/${study.slug}`}
-                      className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-all shadow-[0_0_15px_rgba(43,127,255,0.4)]"
+                      className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-all shadow-[0_0_15px_rgba(43,127,255,0.4)] hover:scale-[1.02]"
                     >
-                      <span>Explore Platform</span>
+                      <span>Explore Full Platform</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => setLightboxState({ isOpen: true, projectKey: study.projectKey, photoIndex: 0 })}
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/70 hover:text-white bg-white/5 hover:bg-white/10 px-4 py-2.5 rounded-full border border-white/10 transition-colors"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5" />
+                      <span>View All {study.screenshots.length} Screenshots</span>
+                    </button>
                   </div>
                 </div>
 
@@ -169,6 +295,69 @@ export default function Work() {
         </div>
 
       </div>
+
+      {/* Lightbox Full-Screen Modal */}
+      {lightboxState.isOpen && activeScreenshot && (
+        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-8 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between text-white pb-4 border-b border-white/10 z-10">
+            <div className="flex items-center gap-3">
+              <span className="text-xs uppercase font-mono tracking-widest text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded border border-blue-500/20">
+                {currentProject?.name}
+              </span>
+              <h4 className="text-sm sm:text-base font-bold truncate max-w-md sm:max-w-xl">
+                {activeScreenshot.title}
+              </h4>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <span className="text-xs font-mono text-white/50">
+                {lightboxState.photoIndex + 1} of {currentScreenshots.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setLightboxState({ isOpen: false, projectKey: null, photoIndex: 0 })}
+                className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                aria-label="Close fullscreen modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
+            <img
+              src={activeScreenshot.url}
+              alt={activeScreenshot.title}
+              className="max-h-[82vh] max-w-[95vw] object-contain rounded-lg shadow-2xl border border-white/10"
+            />
+
+            {currentScreenshots.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  className="absolute left-2 sm:left-6 p-3 rounded-full bg-black/60 hover:bg-blue-600 text-white backdrop-blur-md border border-white/20 transition-all shadow-2xl"
+                  aria-label="Previous screenshot"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="absolute right-2 sm:right-6 p-3 rounded-full bg-black/60 hover:bg-blue-600 text-white backdrop-blur-md border border-white/20 transition-all shadow-2xl"
+                  aria-label="Next screenshot"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </>
+            )}
+          </div>
+
+          <div className="text-center text-xs sm:text-sm text-white/75 max-w-3xl mx-auto pt-2">
+            {activeScreenshot.caption}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

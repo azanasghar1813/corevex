@@ -1,8 +1,10 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { productsData } from '../data/products';
-import { ArrowLeft, CheckCircle2, Sparkles, ArrowRight } from 'lucide-react';
+import { showcaseProjects } from '../data/showcaseData';
+import { ArrowLeft, CheckCircle2, Sparkles, ArrowRight, Laptop, Monitor, Layers } from 'lucide-react';
 import SEO from '../components/SEO';
+import ShowcaseGallery from '../components/ShowcaseGallery';
 
 export default function ProductDetails() {
   const { slug } = useParams();
@@ -14,15 +16,30 @@ export default function ProductDetails() {
         <h1 className="text-3xl font-bold mb-4">Product Not Found</h1>
         <p className="text-white/60 mb-8">The requested software solution could not be located.</p>
         <Link
-          to="/solutions"
+          to="/work"
           className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-500 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to Solutions</span>
+          <span>Back to Work & Systems</span>
         </Link>
       </div>
     );
   }
+
+  // Lookup showcase project data if available
+  const showcaseData = showcaseProjects[product.showcaseKey || slug];
+  const galleryScreenshots = showcaseData
+    ? showcaseData.screenshots
+    : product.images && product.images.length > 0
+    ? product.images.map((img, i) => ({
+        url: img,
+        title: `${product.name} Preview ${i + 1}`,
+        category: 'Interface',
+        caption: product.description
+      }))
+    : [];
+
+  const galleryCategories = showcaseData ? showcaseData.categories : ['All'];
 
   return (
     <div className="w-full min-h-screen bg-[#05070e] text-white pt-32 pb-24">
@@ -35,11 +52,11 @@ export default function ProductDetails() {
         
         {/* Navigation Breadcrumb */}
         <Link
-          to="/solutions"
+          to="/work"
           className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to All Solutions</span>
+          <span>Back to Work & Systems</span>
         </Link>
 
         {/* Product Hero */}
@@ -73,6 +90,17 @@ export default function ProductDetails() {
             </div>
           </div>
         </div>
+
+        {/* Real Screenshots Interactive Showcase Gallery */}
+        {galleryScreenshots.length > 0 && (
+          <ShowcaseGallery
+            title={`${product.name} — Live System Showcase`}
+            subtitle="Verified real-world software screenshots captured directly from active customer terminals, counter checkouts, and admin consoles."
+            screenshots={galleryScreenshots}
+            categories={galleryCategories}
+            badge="Live UI Captures"
+          />
+        )}
 
         {/* Deep Dive & Features */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">

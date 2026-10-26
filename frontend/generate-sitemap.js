@@ -10,11 +10,8 @@ const slugs = Object.keys(productsData);
 
 const staticPages = [
   { loc: 'https://corevex.tech/', priority: '1.0', changefreq: 'weekly' },
-  { loc: 'https://corevex.tech/solutions', priority: '0.9', changefreq: 'weekly' },
-  { loc: 'https://corevex.tech/products', priority: '0.9', changefreq: 'weekly' },
-  { loc: 'https://corevex.tech/work', priority: '0.8', changefreq: 'monthly' },
+  { loc: 'https://corevex.tech/work', priority: '0.9', changefreq: 'weekly' },
   { loc: 'https://corevex.tech/portfolio', priority: '0.8', changefreq: 'monthly' },
-  { loc: 'https://corevex.tech/services', priority: '0.8', changefreq: 'monthly' },
   { loc: 'https://corevex.tech/about', priority: '0.8', changefreq: 'monthly' },
   { loc: 'https://corevex.tech/contact', priority: '0.9', changefreq: 'monthly' }
 ];
@@ -35,15 +32,8 @@ for (const page of staticPages) {
 `;
 }
 
-// Generate sitemap entries for both /solutions/:slug and /products/:slug for full backward compatibility
+// Generate sitemap entries for /products/:slug
 for (const slug of slugs) {
-  xml += `  <url>
-    <loc>https://corevex.tech/solutions/${slug}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-`;
   xml += `  <url>
     <loc>https://corevex.tech/products/${slug}</loc>
     <lastmod>${today}</lastmod>

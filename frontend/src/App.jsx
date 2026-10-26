@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -8,7 +8,6 @@ import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 // Pages
 import Home from './pages/Home';
-import Solutions from './pages/Solutions';
 import ProductDetails from './pages/ProductDetails';
 import About from './pages/About';
 import Work from './pages/Work';
@@ -34,13 +33,13 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/solutions" element={<Solutions />} />
+          <Route path="/solutions" element={<Navigate to="/work" replace />} />
           <Route path="/solutions/:slug" element={<ProductDetails />} />
-          <Route path="/products" element={<Solutions />} />
+          <Route path="/products" element={<Navigate to="/work" replace />} />
           <Route path="/products/:slug" element={<ProductDetails />} />
           <Route path="/work" element={<Work />} />
           <Route path="/portfolio" element={<Work />} />
-          <Route path="/services" element={<Solutions />} />
+          <Route path="/services" element={<Navigate to="/work" replace />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />

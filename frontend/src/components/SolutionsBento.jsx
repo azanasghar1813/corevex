@@ -433,7 +433,7 @@ export default function SolutionsBento() {
             </div>
             <div className="pt-4 flex justify-end">
               <Link
-                to="/solutions"
+                to="/work"
                 aria-label="Custom Software Engineering"
                 className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/70 group-hover:border-blue-400 group-hover:text-white group-hover:bg-blue-600/20 transition-all"
               >
@@ -466,7 +466,7 @@ export default function SolutionsBento() {
             </div>
             <div className="pt-4 flex justify-end">
               <Link
-                to="/solutions"
+                to="/work"
                 aria-label="Web & Mobile Applications"
                 className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/70 group-hover:border-purple-400 group-hover:text-white group-hover:bg-purple-600/20 transition-all"
               >
@@ -499,7 +499,7 @@ export default function SolutionsBento() {
             </div>
             <div className="pt-4 flex justify-end">
               <Link
-                to="/solutions"
+                to="/work"
                 aria-label="AI & Workflow Automation"
                 className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/70 group-hover:border-cyan-400 group-hover:text-white group-hover:bg-cyan-600/20 transition-all"
               >
