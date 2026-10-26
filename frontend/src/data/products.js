@@ -73,6 +73,32 @@ export const productsData = {
     showcaseKey: 'restaurant-pos',
     price: 'Pricing will be provided on demand'
   },
+  'netcafe-pos': {
+    slug: 'netcafe-pos',
+    category: 'Business Software',
+    name: 'Net Cafe & Gaming Lounge POS',
+    status: 'Live',
+    accent: 'cyan',
+    description: 'Real-time 15-station gaming timer matrix, multi-service counter checkout, customer Udhaar khata, and cash registers for gaming & cyber cafes.',
+    longDescription: 'Engineered specifically for gaming lounges, esports centers, and cyber cafes. Features an interactive 15-station live PC monitor with dynamic per-minute billing packages and guest tracking. Includes a dedicated multi-service POS for online applications, printing, and scanning, paired with a full customer Udhaar khata ledger and daily cash shift reconciliation.',
+    features: ['15-station real-time gaming timer', 'Dynamic package & hourly billing', 'Unified services POS (Govt forms, apply, print)', 'Customer directory & Udhaar ledger', 'Daily shift cash register & expense logging', 'Daily & monthly revenue reporting'],
+    highlights: [
+      { title: '15-Station Live Gaming Grid', desc: 'Real-time countdown timers, package switching, and instant bill generation.' },
+      { title: 'Unified Multi-Service POS', desc: 'Single-click checkout for print jobs, online job applications, Nadra, and utility bills.' },
+      { title: 'Udhaar Khata & Cash Flow Ledger', desc: 'Track customer credit balances, daily cash drawer shifts, and categorized shop expenses.' }
+    ],
+    images: [
+      '/assets/showcase/netcafe-pos/Dashboard.png',
+      '/assets/showcase/netcafe-pos/Gaming Management.png',
+      '/assets/showcase/netcafe-pos/Services POS.png',
+      '/assets/showcase/netcafe-pos/Customers.png',
+      '/assets/showcase/netcafe-pos/Accounts.png',
+      '/assets/showcase/netcafe-pos/Daily Reports.png',
+      '/assets/showcase/netcafe-pos/Monthly Reports.png'
+    ],
+    showcaseKey: 'netcafe-pos',
+    price: 'Pricing will be provided on demand'
+  },
   'pharmacy-management': {
     slug: 'pharmacy-management',
     category: 'Business Software',
@@ -226,13 +252,28 @@ export const productsData = {
   'crm': {
     slug: 'crm',
     category: 'Business Software',
-    name: 'CRM System',
-    status: 'Coming Soon',
-    accent: 'magenta',
-    description: 'Manage leads, customers, follow-ups, sales pipelines, and relationships from one intelligent workspace.',
-    longDescription: 'Supercharge your sales team. CoreVex CRM allows you to visualize your sales pipeline, set automated follow-up reminders, log every customer interaction, and ensure no lead ever falls through the cracks.',
-    features: ['Visual sales pipelines', 'Automated follow-up reminders', 'Interaction & call logging', 'Lead source analytics', 'Email integration', 'Team sales targets'],
-    images: ['https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200', 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200'],
+    name: 'CoreVex CRM & Enterprise Suite',
+    status: 'Live',
+    accent: 'blue',
+    description: 'Privacy-first, 100% offline CRM system with local SQLite storage, 7-stage leads Kanban, deal forecasting, and GST/VAT tax invoicing.',
+    longDescription: 'Supercharge your sales team with complete data independence. CoreVex CRM operates 100% offline with zero cloud tracking, storing your business data in an embedded high-speed SQLite database. Manage prospects across a 7-stage Kanban pipeline, forecast weighted revenue, track linked tasks with overdue alarms, catalogue products, and issue official GST/VAT invoices with one-click PDF generation.',
+    features: ['100% Offline with embedded SQLite', '7-stage visual Kanban pipeline', 'Weighted probability deal forecasting', 'Client directory & deal history', 'Overdue task reminders & OS alerts', 'GST/VAT PDF tax invoices & quotations'],
+    highlights: [
+      { title: '100% Offline SQLite Privacy', desc: 'Zero cloud latency, zero external data leakage, and total client confidentiality.' },
+      { title: 'Kanban Lead & Deal Pipeline', desc: 'Drag-and-drop opportunity cards with weighted probability revenue forecasting.' },
+      { title: 'Integrated Invoicing & Quotations', desc: 'Turn won deals directly into GST/VAT compliant PDF tax invoices in seconds.' }
+    ],
+    images: [
+      '/assets/showcase/corevex-crm/Dashboard.png',
+      '/assets/showcase/corevex-crm/Leads Pipeline.png',
+      '/assets/showcase/corevex-crm/Customer Directory.png',
+      '/assets/showcase/corevex-crm/Deals Pipeline.png',
+      '/assets/showcase/corevex-crm/Task Management.png',
+      '/assets/showcase/corevex-crm/Product Catalogue.png',
+      '/assets/showcase/corevex-crm/Tax Invoicing.png',
+      '/assets/showcase/corevex-crm/Analytics Reports.png'
+    ],
+    showcaseKey: 'corevex-crm',
     price: 'Pricing will be provided on demand'
   },
   'invoice-expense-management': {

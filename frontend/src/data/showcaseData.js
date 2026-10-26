@@ -367,5 +367,128 @@ export const showcaseProjects = {
         caption: 'Set delivery zones, minimum order limits, sales tax, and WhatsApp alert integration.'
       }
     ]
+  },
+
+  'corevex-crm': {
+    id: 'corevex-crm',
+    name: 'CoreVex CRM & Local-First Enterprise Suite',
+    slug: 'crm',
+    client: 'B2B Sales & Service Enterprises',
+    category: '100% Offline SQLite CRM & Invoicing Platform',
+    description: 'Privacy-first, 100% offline CRM system engineered with embedded SQLite storage and zero cloud dependency. Features complete 7-stage leads Kanban, deals pipeline forecasting, customer interaction directories, task reminders, product catalog, and GST/VAT PDF invoicing.',
+    featuredImage: '/assets/showcase/corevex-crm/Dashboard.png',
+    categories: ['All', 'Pipeline & Sales', 'Billing & Catalog', 'Analytics & Settings'],
+    screenshots: [
+      {
+        url: '/assets/showcase/corevex-crm/Dashboard.png',
+        title: 'Executive CRM Overview & KPI Dashboard',
+        category: 'Pipeline & Sales',
+        caption: 'Consolidated view of active leads, total business customers, pipeline deals, monthly revenue, overdue tasks, and monthly revenue trends.'
+      },
+      {
+        url: '/assets/showcase/corevex-crm/Leads Pipeline.png',
+        title: 'Multi-Stage Leads Conversion Pipeline',
+        category: 'Pipeline & Sales',
+        caption: 'Visual Kanban and tabular prospect management across 7 stages (New, Contacted, Qualified, Proposal, Negotiation, Won, Lost) with quick CSV export.'
+      },
+      {
+        url: '/assets/showcase/corevex-crm/Customer Directory.png',
+        title: 'Customer Directory & Relationship Records',
+        category: 'Pipeline & Sales',
+        caption: 'Central client registry detailing contact info, linked deals, historical quotations, issued invoices, and interaction logs.'
+      },
+      {
+        url: '/assets/showcase/corevex-crm/Deals Pipeline.png',
+        title: 'Deals Pipeline & Weighted Revenue Forecast',
+        category: 'Pipeline & Sales',
+        caption: '6-stage sales deal matrix calculating weighted pipeline revenue based on conversion probabilities from Prospect (10%) to Won (100%).'
+      },
+      {
+        url: '/assets/showcase/corevex-crm/Task Management.png',
+        title: 'Task Deliverables & Action Item Tracker',
+        category: 'Pipeline & Sales',
+        caption: 'Actionable follow-up scheduler linked to customer records with priority filters, overdue alert triggers, and completion tracking.'
+      },
+      {
+        url: '/assets/showcase/corevex-crm/Product Catalogue.png',
+        title: 'Product & Service Master Catalogue',
+        category: 'Billing & Catalog',
+        caption: 'Unified inventory and service item management with custom pricing, categories, stock levels, and instant quote inclusion.'
+      },
+      {
+        url: '/assets/showcase/corevex-crm/Tax Invoicing.png',
+        title: 'GST/VAT Compliant Invoicing Engine',
+        category: 'Billing & Catalog',
+        caption: 'Generate official tax invoices, record payment statuses (Paid/Unpaid/Partial), and download branded PDF receipts with a single click.'
+      },
+      {
+        url: '/assets/showcase/corevex-crm/Analytics Reports.png',
+        title: 'Sales Performance & Financial Analytics',
+        category: 'Analytics & Settings',
+        caption: 'Granular business performance telemetry showing total invoiced volume, collected payments, outstanding receivables, and top customers by revenue.'
+      },
+      {
+        url: '/assets/showcase/corevex-crm/Settings Management.png',
+        title: 'Company Branding & Local SQLite Engine',
+        category: 'Analytics & Settings',
+        caption: 'Local data security settings with embedded SQLite database, custom logo uploads, tax rates, and one-click database backup/export.'
+      }
+    ]
+  },
+
+  'netcafe-pos': {
+    id: 'netcafe-pos',
+    name: 'Greenway Net Cafe & Gaming Lounge POS',
+    slug: 'netcafe-pos',
+    client: 'Greenway Gaming & Cyber Lounge',
+    category: 'Gaming Station Controller & Multi-Service POS',
+    description: 'Turnkey point-of-sale and terminal station manager built for gaming centers, cyber cafes, and public service shops. Features real-time multi-PC session billing, multi-service checkout (Nadra, jobs, tax, utilities), customer credit ledgers, and daily cash shift management.',
+    featuredImage: '/assets/showcase/netcafe-pos/Dashboard.png',
+    categories: ['All', 'Gaming & Stations', 'Services POS', 'Accounts & Reports'],
+    screenshots: [
+      {
+        url: '/assets/showcase/netcafe-pos/Dashboard.png',
+        title: 'Shop Command Center & Real-time Telemetry',
+        category: 'Gaming & Stations',
+        caption: 'Executive dashboard tracking live active PCs (e.g. 0/15), daily sales, shop expenses, net profit, and fast-action shortcuts.'
+      },
+      {
+        url: '/assets/showcase/netcafe-pos/Gaming Management.png',
+        title: 'Live 15-Station Gaming Timer & Bill Generator',
+        category: 'Gaming & Stations',
+        caption: 'Interactive real-time PC matrix displaying live session countdowns, guest/customer packages, rate calculation, and one-click bill generation.'
+      },
+      {
+        url: '/assets/showcase/netcafe-pos/Services POS.png',
+        title: 'Unified Multi-Service POS Checkout',
+        category: 'Services POS',
+        caption: 'Rapid service order punch for Jobs Apply, University Admissions, Nadra/CNIC, Driving License, FBR Tax, and utility bills.'
+      },
+      {
+        url: '/assets/showcase/netcafe-pos/Customers.png',
+        title: 'Customer Directory & Udhaar Khata Ledger',
+        category: 'Services POS',
+        caption: 'Complete customer profiles tracking contact details, total lifetime spend, unpaid Udhaar balance, and historical transaction log.'
+      },
+      {
+        url: '/assets/showcase/netcafe-pos/Accounts.png',
+        title: 'Cash Register & Shop Expense Tracking',
+        category: 'Accounts & Reports',
+        caption: 'Daily shift register for recording opening cash drawer balances and categorized operational outflows (Electricity, Food, Repairs).'
+      },
+      {
+        url: '/assets/showcase/netcafe-pos/Daily Reports.png',
+        title: 'Daily Sales Ledger & Receipt Archive',
+        category: 'Accounts & Reports',
+        caption: 'Itemized transaction stream detailing receipt numbers, timestamps, service breakdown, and instant print/export options.'
+      },
+      {
+        url: '/assets/showcase/netcafe-pos/Monthly Reports.png',
+        title: 'Monthly Financial Audit & Performance Metrics',
+        category: 'Accounts & Reports',
+        caption: 'Monthly revenue overview showing total gross sales, operational expenses, net profit, and revenue breakdown by department.'
+      }
+    ]
   }
 };
+

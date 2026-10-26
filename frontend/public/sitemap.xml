@@ -49,6 +49,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://corevex.tech/products/netcafe-pos</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://corevex.tech/products/pharmacy-management</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>

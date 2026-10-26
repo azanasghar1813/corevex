@@ -24,6 +24,42 @@ export default function Work() {
 
   const caseStudies = [
     {
+      id: 'corevex-offline-crm',
+      projectKey: 'corevex-crm',
+      title: 'CoreVex CRM & Local-First Enterprise Suite',
+      category: '100% Offline SQLite B2B CRM & Financial Engine',
+      image: '/assets/showcase/corevex-crm/Dashboard.png',
+      slug: 'crm',
+      client: 'B2B Sales & Service Enterprises',
+      tags: ['100% Offline SQLite', '7-Stage Lead Kanban', 'Weighted Deal Forecast', 'GST/VAT PDF Invoicing', 'Task Reminders'],
+      overview: 'Privacy-first, zero-cloud dependency CRM system built with embedded SQLite storage. Empower sales teams to track multi-stage lead conversion funnels, forecast weighted revenue, manage client directories, and generate official GST/VAT invoices.',
+      features: [
+        '100% offline security with local SQLite storage — zero cloud tracking or external leaks',
+        'Visual 7-stage leads pipeline with Kanban card movements and instant customer conversion',
+        'Weighted probability sales forecasting from prospect identification to contract signing',
+        'Built-in product catalogue, quotation engine, and one-click PDF invoice generation'
+      ],
+      screenshots: showcaseProjects['corevex-crm'].screenshots
+    },
+    {
+      id: 'greenway-netcafe-pos',
+      projectKey: 'netcafe-pos',
+      title: 'Greenway Net Cafe & Gaming Lounge POS',
+      category: 'Cyber Cafe & Gaming Station Management / Services POS',
+      image: '/assets/showcase/netcafe-pos/Dashboard.png',
+      slug: 'netcafe-pos',
+      client: 'Greenway Gaming & Cyber Lounge',
+      tags: ['15-Station Live Timer Grid', 'Multi-Service POS', 'Customer Udhaar Khata', 'Daily Cash Register', 'Expense Tracking'],
+      overview: 'Turnkey point-of-sale and terminal controller engineered for gaming zones and internet service centers. Combines live per-minute station timer billing with an instant digital checkout for government and online applications.',
+      features: [
+        'Live 15-station gaming timer matrix with dynamic pricing packages and instant bill checkout',
+        'Unified Services POS for rapid billing of govt forms, printing, scanning, and online applications',
+        'Comprehensive customer directory with balance tracking and Udhaar credit ledgers',
+        'Daily shift closing cash register, instant expense logging, and monthly revenue analytics'
+      ],
+      screenshots: showcaseProjects['netcafe-pos'].screenshots
+    },
+    {
       id: 'mobiles-retail-pos',
       projectKey: 'mobile-pos',
       title: 'Mobiles & High-Speed Retail POS',
@@ -114,7 +150,7 @@ export default function Work() {
     <div className="w-full min-h-screen bg-[#05070e] text-white pt-32 pb-24">
       <SEO
         title="Our Work & Portfolio"
-        description="Explore production-grade software platforms, retail POS architectures, and digital systems engineered by Corevex."
+        description="Explore production-grade software platforms, retail POS architectures, offline CRMs, and digital systems engineered by Corevex."
         canonical="/work"
       />
       {/* Background Ambience */}
@@ -137,7 +173,7 @@ export default function Work() {
             </span>
           </h1>
           <p className="mt-6 text-base sm:text-lg text-white/75 leading-relaxed">
-            Real production deployments built for retail businesses, restaurants, and digital commerce. Explore 50+ real UI captures and operational interfaces below.
+            Real production deployments built for retail businesses, gaming lounges, restaurants, and enterprise sales. Explore 65+ real UI captures and operational interfaces below.
           </p>
         </div>
 
