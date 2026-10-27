@@ -13,6 +13,7 @@ import {
   Calendar,
   Sparkles,
   Mail,
+  Phone,
   MapPin,
   Clock
 } from 'lucide-react';
@@ -337,11 +338,18 @@ export default function Home() {
                 </h4>
                 <div className="space-y-3 text-sm">
                   <a
-                    href="mailto:hello@corevex.tech"
+                    href="mailto:azan@corevex.tech"
                     className="flex items-center gap-3 text-white/80 hover:text-white transition-colors"
                   >
                     <Mail className="w-4 h-4 text-blue-400 flex-shrink-0" />
-                    <span>hello@corevex.tech</span>
+                    <span>azan@corevex.tech</span>
+                  </a>
+                  <a
+                    href="tel:+923427066034"
+                    className="flex items-center gap-3 text-white/80 hover:text-white transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                    <span>03427066034</span>
                   </a>
                   <div className="flex items-center gap-3 text-white/80">
                     <MapPin className="w-4 h-4 text-blue-400 flex-shrink-0" />

@@ -12,7 +12,7 @@ const seedAdmin = async () => {
         await mongoose.connect(process.env.MONGODB_URI);
         console.log('MongoDB connected.');
 
-        const adminExists = await User.findOne({ email: 'admin@corevex.com' });
+        const adminExists = await User.findOne({ email: 'azan@corevex.tech' });
 
         if (adminExists) {
             console.log('Admin user already exists.');
@@ -24,14 +24,14 @@ const seedAdmin = async () => {
             }
 
             const admin = new User({
-                name: 'System Admin',
-                email: 'admin@corevex.com',
+                name: 'Azan Asghar',
+                email: 'azan@corevex.tech',
                 password: adminPassword, // Will be hashed by the pre-save hook
                 role: 'superadmin'
             });
 
             await admin.save();
-            console.log('Admin user created successfully: admin@corevex.com');
+            console.log('Admin user created successfully: azan@corevex.tech');
         }
 
         process.exit();

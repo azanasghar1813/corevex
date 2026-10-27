@@ -98,7 +98,7 @@ export default function Terms() {
             <p className="text-sm text-white/60">Our legal and commercial operations team is ready to assist you.</p>
           </div>
           <a
-            href="mailto:legal@corevex.tech"
+            href="mailto:azan@corevex.tech"
             className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-full text-sm transition-all shadow-[0_0_20px_rgba(43,127,255,0.4)] hover:scale-[1.02]"
           >
             <Mail className="w-4 h-4" />

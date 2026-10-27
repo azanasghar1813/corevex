@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Terminal, Shield, Cpu, Layers, Sparkles, ArrowRight, HeartHandshake, CheckCircle } from 'lucide-react';
+import { Terminal, Shield, Cpu, Layers, Sparkles, ArrowRight, HeartHandshake, CheckCircle, Mail, Phone } from 'lucide-react';
 import SEO from '../components/SEO';
 
 export default function About() {
@@ -98,9 +98,25 @@ export default function About() {
               </div>
               <h3 className="text-xl font-bold text-white mb-1">Azan Asghar</h3>
               <p className="text-xs text-blue-400 font-mono uppercase tracking-wider mb-3">Founder & Lead Engineer</p>
-              <p className="text-xs text-white/60 leading-relaxed">
+              <p className="text-xs text-white/60 leading-relaxed mb-4">
                 Dedicated to engineering robust business systems, POS architectures, and modern web platforms.
               </p>
+              <div className="pt-3 border-t border-white/10 w-full flex flex-col gap-2 text-xs">
+                <a
+                  href="mailto:azan@corevex.tech"
+                  className="inline-flex items-center justify-center gap-2 text-white/75 hover:text-blue-400 transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-blue-400" />
+                  <span>azan@corevex.tech</span>
+                </a>
+                <a
+                  href="tel:+923427066034"
+                  className="inline-flex items-center justify-center gap-2 text-white/75 hover:text-blue-400 transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-blue-400" />
+                  <span>03427066034</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -434,8 +434,20 @@ export default function Contact() {
                   </div>
                   <div>
                     <span className="text-xs text-white/40 block font-mono">Email Inquiries</span>
-                    <a href="mailto:hello@corevex.tech" className="text-white hover:text-blue-400 transition-colors font-semibold">
-                      hello@corevex.tech
+                    <a href="mailto:azan@corevex.tech" className="text-white hover:text-blue-400 transition-colors font-semibold">
+                      azan@corevex.tech
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-xs text-white/40 block font-mono">Call / WhatsApp</span>
+                    <a href="tel:+923427066034" className="text-white hover:text-blue-400 transition-colors font-semibold">
+                      03427066034
                     </a>
                   </div>
                 </div>

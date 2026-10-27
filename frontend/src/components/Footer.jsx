@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -59,8 +59,14 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-white/70">
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-blue-400 flex-shrink-0" />
-                <a href="mailto:hello@corevex.tech" className="hover:text-white transition-colors">
-                  hello@corevex.tech
+                <a href="mailto:azan@corevex.tech" className="hover:text-white transition-colors">
+                  azan@corevex.tech
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                <a href="tel:+923427066034" className="hover:text-white transition-colors">
+                  03427066034
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
