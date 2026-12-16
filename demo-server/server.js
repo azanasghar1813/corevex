@@ -9,6 +9,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { recordEvent, getAnalyticsSummary } from './analytics.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,7 +46,12 @@ const backendStatus = new Map();
 async function mountExpressBackend(slug, name, loader) {
   try {
     const subApp = await loader();
-    app.use(`/${slug}`, subApp);
+    app.use(`/${slug}`, (req, res, next) => {
+      if (!req.path.endsWith('/health') && req.path !== '/services') {
+        recordEvent(req, { eventType: 'api_hit', target: `/${slug}${req.path}`, label: name });
+      }
+      next();
+    }, subApp);
     backendStatus.set(slug, { name, status: 'online', mountedAt: `/${slug}` });
     console.log(`✅ Mounted [${name}] -> /${slug}`);
   } catch (err) {
@@ -359,6 +365,23 @@ app.get('/api/demos', (req, res) => {
   });
 });
 
+app.post('/api/track', hubJson, (req, res) => {
+  const { eventType = 'page_view', target = '/', label = '' } = req.body || {};
+  recordEvent(req, { eventType, target, label });
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/analytics', pinLimiter, hubJson, (req, res) => {
+  const submitted = String(req.body?.pin || '');
+  const a = Buffer.from(submitted);
+  const b = Buffer.from(PORTAL_PIN);
+  const valid = a.length === b.length && crypto.timingSafeEqual(a, b);
+  if (!valid) {
+    return res.status(401).json({ ok: false, error: 'Invalid admin PIN' });
+  }
+  return res.json({ ok: true, analytics: getAnalyticsSummary() });
+});
+
 app.post('/api/admin/verify', pinLimiter, hubJson, (req, res) => {
   const submitted = String(req.body?.pin || '');
   const a = Buffer.from(submitted);
@@ -389,6 +412,7 @@ app.use(
   })
 );
 app.get('/', (req, res) => {
+  recordEvent(req, { eventType: 'page_view', target: 'app.corevex.tech', label: 'Engine Console' });
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');

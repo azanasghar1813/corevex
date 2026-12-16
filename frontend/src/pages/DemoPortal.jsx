@@ -148,6 +148,13 @@ export default function DemoPortal() {
 
   useEffect(() => {
     let active = true;
+    fetch(`${HUB_ORIGIN}/api/track`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'page_view', target: 'corevex.tech/demos', label: 'Demo Portal' }),
+      keepalive: true,
+    }).catch(() => {});
+
     fetch(`${HUB_ORIGIN}/api/demos`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -170,6 +177,15 @@ export default function DemoPortal() {
     () => (activeCategory === 'All' ? demos : demos.filter((d) => d.category === activeCategory)),
     [demos, activeCategory]
   );
+
+  const trackDemoOpen = (demo) => {
+    fetch(`${HUB_ORIGIN}/api/track`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'demo_open', target: demo.id, label: demo.name }),
+      keepalive: true,
+    }).catch(() => {});
+  };
 
   const handleCopy = (demo) => {
     if (!demo.apiBase) return;
@@ -377,6 +393,7 @@ export default function DemoPortal() {
                           href={demo.webUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackDemoOpen(demo)}
                           className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 hover:brightness-110 transition"
                         >
                           Open Demo
