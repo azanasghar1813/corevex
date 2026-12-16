@@ -1,9 +1,67 @@
-const sqlite3 = require('sqlite3').verbose();
+const Database = require('better-sqlite3');
 const path = require('path');
-const fs = require('fs');
 
 const dbPath = process.env.DB_PATH || path.resolve(__dirname, 'netcafe.sqlite');
-const db = new sqlite3.Database(dbPath);
+const rawDb = new Database(dbPath);
+
+// Lightweight sqlite3-compatible wrapper around better-sqlite3 for Linux/Render GLIBC compatibility
+function normalizeArgs(params, cb) {
+  if (typeof params === 'function') return [[], params];
+  return [Array.isArray(params) ? params : params !== undefined ? [params] : [], cb];
+}
+
+const db = {
+  serialize(fn) {
+    if (typeof fn === 'function') fn();
+  },
+  run(sql, params, cb) {
+    const [args, callback] = normalizeArgs(params, cb);
+    try {
+      const info = rawDb.prepare(sql).run(...args);
+      if (callback) callback.call({ lastID: Number(info.lastInsertRowid), changes: info.changes }, null);
+    } catch (err) {
+      if (callback) callback(err);
+    }
+    return this;
+  },
+  get(sql, params, cb) {
+    const [args, callback] = normalizeArgs(params, cb);
+    try {
+      const row = rawDb.prepare(sql).get(...args);
+      if (callback) callback(null, row);
+    } catch (err) {
+      if (callback) callback(err);
+    }
+    return this;
+  },
+  all(sql, params, cb) {
+    const [args, callback] = normalizeArgs(params, cb);
+    try {
+      const rows = rawDb.prepare(sql).all(...args);
+      if (callback) callback(null, rows);
+    } catch (err) {
+      if (callback) callback(err);
+    }
+    return this;
+  },
+  prepare(sql) {
+    const stmt = rawDb.prepare(sql);
+    return {
+      run(params, cb) {
+        const [args, callback] = normalizeArgs(params, cb);
+        try {
+          const info = stmt.run(...args);
+          if (callback) callback.call({ lastID: Number(info.lastInsertRowid), changes: info.changes }, null);
+        } catch (err) {
+          if (callback) callback(err);
+        }
+      },
+      finalize(cb) {
+        if (typeof cb === 'function') cb(null);
+      }
+    };
+  }
+};
 
 db.serialize(() => {
   // 1. Settings Table
