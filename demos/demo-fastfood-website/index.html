@@ -1,0 +1,2130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#080707" />
+<link rel="icon" type="image/webp" href="images/taste-hub-logo.webp" />
+<title>Corevex Bites — Roasted Chicken Sajji, Pizza, Burgers | Lahore</title>
+<meta name="description" content="Corevex Bites, Lahore — Roasted Chicken Sajji, pizza, burgers, shawarma & deals. Free home delivery, 1 PM – 1 AM. Order on WhatsApp +92 342 7066034." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --red:#E11B22; --red-dark:#B30F16; --red-grad:linear-gradient(135deg, #FF383E 0%, #E11B22 55%, #B30F16 100%);
+  --black:#080707; --surface:#110F0F; --card:#151313; --card-hover:#1A1717;
+  --cream:#FFF7EA; --cream-2:#FAF5ED;
+  --amber:#FC9809; --amber-soft:#FFD48E; --gold:#F5B81F; --gold-light:#FFE28A;
+  --grey:#8F867A; --hair:rgba(255,255,255,0.08); --border-card:rgba(255,255,255,0.08);
+  --border-card-hover:rgba(245,184,31,0.35);
+  --radius:20px;
+  --shadow:0 10px 30px rgba(0,0,0,.60);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.85);
+  --glow-gold:0 0 28px rgba(245,184,31,.22);
+  --glow-red:0 0 28px rgba(225,27,34,.30);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,sans-serif;
+  background-color:#080707;
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% -5%, rgba(225,27,34,.10) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 85% 30%, rgba(245,184,31,.05) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 15% 70%, rgba(225,27,34,.06) 0%, transparent 60%);
+  background-attachment:fixed;
+  color:#FAF5ED;
+  overflow-x:hidden;
+}
+img{display:block; max-width:100%;}
+button{font-family:inherit; cursor:pointer; border:none; background:none;}
+input{font-family:inherit;}
+::selection{background:var(--red); color:#fff;}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar{width:10px; height:10px;}
+::-webkit-scrollbar-track{background:#080707;}
+::-webkit-scrollbar-thumb{background:#231F1F; border-radius:999px; border:2px solid #080707;}
+::-webkit-scrollbar-thumb:hover{background:#383232;}
+
+/* ---------- Header ---------- */
+.site-header{
+  background:rgba(8,7,7,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  height:84px;
+  position:relative;
+  z-index:55;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 26px;
+  gap:10px;
+}
+.header-nav{display:flex; gap:34px; align-items:center; flex:1;}
+.header-nav.right{justify-content:flex-end; gap:30px;}
+.nav-link{
+  color:#DDD5C7; font-family:'Poppins',sans-serif; font-size:13.5px; font-weight:600;
+  letter-spacing:2.4px; text-transform:uppercase; padding:8px 2px;
+  transition:color .2s ease, text-shadow .2s ease;
+}
+.nav-link:hover{color:var(--gold); text-shadow:0 0 14px rgba(245,184,31,.45);}
+.logo-center{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:56;}
+.cart-pill{
+  position:relative; display:inline-flex; align-items:center; gap:8px;
+  background:var(--red); background-image:var(--red-grad); color:#fff; font-weight:700;
+  font-size:15px; padding:11px 24px; border-radius:999px;
+  box-shadow:0 4px 18px rgba(225,27,34,.45);
+  transition:filter .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.cart-pill:hover{filter:brightness(1.12); transform:translateY(-1px); box-shadow:0 6px 24px rgba(225,27,34,.65);}
+.cart-count{background:#fff; color:var(--red-dark); font-size:11.5px; font-weight:800; min-width:20px; height:20px; border-radius:999px; display:none; place-items:center; padding:0 5px;}
+.cart-count.bump{animation:bump .35s ease;}
+@keyframes bump{40%{transform:scale(1.45);}}
+
+/* Corevex Bites brand mark */
+.logo{display:inline-flex; align-items:center; gap:10px; font-family:'Nunito','Poppins',sans-serif; font-weight:800; font-size:30px; color:#ffffff; line-height:1; position:relative; user-select:none; text-decoration:none;}
+.logo-txt{display:inline-block; letter-spacing:-0.01em; white-space:nowrap;}
+.logo-img{height:46px; width:auto; object-fit:contain; vertical-align:middle; filter:drop-shadow(0 2px 8px rgba(0,0,0,.45)); transition:transform .2s ease;}
+.logo:hover .logo-img{transform:scale(1.05);}
+
+/* ---------- Hero (Seamless Integrated Luxury) ---------- */
+.hero{max-width:1320px; margin:0 auto; padding:8px 20px 0;}
+.hero-frame{
+  position:relative; overflow:hidden;
+  background:transparent;
+  border:none;
+  min-height:480px;
+  box-shadow:none;
+}
+.hero-slide{
+  position:absolute; inset:0; display:none; align-items:stretch;
+  background:
+    radial-gradient(circle at 10% 25%, rgba(225,27,34,.14) 0%, transparent 45%),
+    radial-gradient(circle at 45% 85%, rgba(245,184,31,.04) 0%, transparent 40%),
+    linear-gradient(110deg, rgba(20,11,10,.7) 0%, rgba(14,9,9,.4) 48%, transparent 100%);
+}
+.hero-slide.active{display:flex; position:relative; animation:heroIn .65s cubic-bezier(.2,.8,.3,1); pointer-events:auto;}
+@keyframes heroIn{from{opacity:0; transform:translateX(20px);} to{opacity:1; transform:translateX(0);}}
+
+/* Left Column: Editorial Typography */
+.hero-copy{
+  flex:1 1 54%; padding:36px 32px 38px 36px; position:relative; z-index:3;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.hero-kicker-row{position:relative; z-index:2; margin-bottom:8px;}
+.hero-kicker-track{
+  font-family:'Poppins',sans-serif; font-size:11.5px; font-weight:700;
+  letter-spacing:3px; color:#E3D6C3; text-transform:uppercase;
+  display:inline-block;
+}
+.hero-brand-sub{
+  position:relative; z-index:2;
+  font-family:'Poppins',sans-serif; font-style:italic; font-size:12.5px; font-weight:600;
+  letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin-bottom:8px;
+}
+.hero-hl{
+  position:relative; z-index:2;
+  font-family:'Anton',sans-serif; font-size:clamp(42px,5.4vw,76px);
+  line-height:.92; margin:0 0 14px; text-transform:uppercase;
+  color:#FFFDF8; letter-spacing:.6px; text-shadow:0 6px 24px rgba(0,0,0,.85);
+}
+.hero-hl-gold{
+  color:var(--gold);
+  text-shadow:0 0 35px rgba(245,184,31,.35);
+}
+.hero-story{
+  position:relative; z-index:2;
+  color:#D0C7BB; font-size:14px; line-height:1.65; max-width:440px; margin:0 0 16px; font-weight:400;
+}
+.hero-divider{
+  position:relative; z-index:2;
+  width:100%; max-width:460px; height:1px;
+  background:linear-gradient(to right, rgba(255,255,255,.14) 0%, rgba(245,184,31,.22) 50%, rgba(255,255,255,.03) 100%);
+  margin:4px 0 16px;
+}
+.hero-price-row{
+  position:relative; z-index:2;
+  display:flex; align-items:center; justify-content:space-between;
+  max-width:460px; margin-bottom:22px; gap:12px;
+}
+.hero-spec{
+  font-size:11px; font-weight:700; letter-spacing:2px; color:#9E9689; text-transform:uppercase;
+}
+.hero-price{
+  font-family:'Anton',sans-serif; font-size:28px; color:#FFFDF8; letter-spacing:.8px;
+}
+.hero-cta-wrap{position:relative; z-index:2;}
+.hero-cta-editorial{
+  display:inline-flex; align-items:center; gap:10px;
+  background:#FFFDF8; color:#0A0703; font-weight:800; font-size:13px; letter-spacing:1px;
+  padding:13px 24px; border-radius:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);
+  transition:all .2s ease;
+}
+.hero-cta-editorial:hover{
+  background:var(--gold); color:#000; transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(245,184,31,.45);
+}
+.hero-cta-editorial svg{transition:transform .2s ease;}
+.hero-cta-editorial:hover svg{transform:translate(2px, -2px);}
+
+/* Right Column: Cinematic Photo with Soft Vignette Bleed */
+.hero-photo-wrap{
+  flex:1 1 46%; position:relative; min-height:420px;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; background:transparent;
+}
+.hero-photo-wrap img,
+.hero-photo-wrap video{
+  width:100%; height:100%; object-fit:cover; display:block;
+  pointer-events:none;
+  transition:transform .7s cubic-bezier(.2,.8,.3,1);
+}
+.hero-slide:hover .hero-photo-wrap img,
+.hero-slide:hover .hero-photo-wrap video{transform:scale(1.04);}
+.hero-photo-vignette{
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(to right, #080707 0%, rgba(8,7,7,.5) 20%, transparent 55%),
+    linear-gradient(to left, #080707 0%, transparent 12%),
+    linear-gradient(to top, #080707 0%, rgba(8,7,7,.4) 18%, transparent 45%),
+    linear-gradient(to bottom, #080707 0%, rgba(8,7,7,.4) 18%, transparent 45%);
+}
+
+/* Minimalist Floating Arrow Controls (No Box, Pure Icon) */
+.hero-nav{
+  position:absolute; z-index:10; top:50%; transform:translateY(-50%);
+  width:40px; height:40px;
+  background:transparent;
+  border:none;
+  padding:0;
+  color:rgba(255,255,255,0.45);
+  display:grid; place-items:center;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  cursor:pointer;
+  transition:color .25s ease, filter .25s ease;
+}
+.hero-nav svg{
+  transition:transform .25s cubic-bezier(.2,.8,.3,1);
+}
+.hero-nav:hover{
+  background:transparent;
+  border:none;
+  color:var(--gold);
+  filter:drop-shadow(0 0 10px rgba(245,184,31,0.65));
+}
+.hero-nav.prev{left:2px;}
+.hero-nav.next{right:2px;}
+.hero-nav.prev:hover svg{transform:translateX(-4px) scale(1.1);}
+.hero-nav.next:hover svg{transform:translateX(4px) scale(1.1);}
+.hero-dots{position:absolute; z-index:5; left:36px; bottom:16px; display:flex; gap:7px;}
+.hero-dots button{width:8px; height:8px; border-radius:99px; background:rgba(255,255,255,.24); padding:0; transition:all .3s ease;}
+.hero-dots button.on{width:26px; background:var(--gold); box-shadow:0 0 10px rgba(245,184,31,.65);}
+
+/* ---------- Sticky category bar + search ---------- */
+.sticky-zone{
+  position:sticky; top:0; z-index:50;
+  background:rgba(8,7,7,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  box-shadow:0 10px 30px rgba(0,0,0,.60);
+  margin-top:28px;
+}
+.cat-bar{max-width:1280px; margin:0 auto; display:flex; gap:9px; padding:14px 16px 4px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+.cat-bar::-webkit-scrollbar{display:none;}
+.cat-pill{
+  flex:none; padding:9px 19px; border-radius:999px;
+  background:#141212; border:1px solid rgba(255,255,255,.10);
+  font-weight:600; font-size:13.5px; color:#CDC5BA;
+  transition:all .2s ease; white-space:nowrap;
+}
+.cat-pill:hover{border-color:var(--gold); color:#fff; background:#1C1818;}
+.cat-pill.on{
+  background:linear-gradient(135deg, #F5B81F, #E0980A);
+  color:#0B0702; border-color:transparent; font-weight:700;
+  box-shadow:0 4px 16px rgba(245,184,31,.38);
+}
+.search-row{max-width:1280px; margin:0 auto; padding:10px 16px 14px; display:flex; justify-content:center;}
+.search-box{
+  width:min(620px,100%); display:flex; align-items:center; gap:10px;
+  background:#131111; border:1px solid rgba(255,255,255,.12);
+  border-radius:999px; padding:11px 20px;
+  box-shadow:0 4px 16px rgba(0,0,0,.45);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.search-box:focus-within{
+  border-color:var(--gold);
+  box-shadow:0 4px 20px rgba(0,0,0,.6), 0 0 0 3px rgba(245,184,31,.16);
+}
+.search-box svg{flex:none; color:var(--grey);}
+.search-box input{
+  border:none; outline:none; flex:1; font-size:14.5px;
+  background:transparent; color:#FFFDF8; min-width:0;
+}
+.search-box input::placeholder{color:#6D655A;}
+.search-clear{display:none; font-size:12px; font-weight:700; color:var(--gold); padding:2px 6px;}
+
+/* ---------- Sections ---------- */
+main{max-width:1280px; margin:0 auto; padding:0 16px 30px;}
+.section{margin-top:38px; scroll-margin-top:140px;}
+.cat-banner{
+  position:relative; border-radius:18px;
+  background:
+    radial-gradient(circle at 85% 50%, rgba(245,184,31,.08) 0%, transparent 60%),
+    linear-gradient(115deg, #16110D 0%, #100D0A 50%, #0A0806 100%);
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+  overflow:hidden; padding:22px 26px; display:flex; align-items:center; justify-content:space-between; gap:14px;
+}
+.cat-banner.red{
+  background:
+    radial-gradient(circle at 85% 50%, rgba(225,27,34,.16) 0%, transparent 60%),
+    linear-gradient(115deg, #22090B 0%, #140506 50%, #0B0304 100%);
+  border:1px solid rgba(225,27,34,.28);
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+.cat-banner.dark{
+  background:
+    radial-gradient(circle at 85% 50%, rgba(245,184,31,.08) 0%, transparent 60%),
+    linear-gradient(115deg, #151214 0%, #0E0C0E 50%, #080708 100%);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+.cat-banner h2{
+  font-family:'Anton',sans-serif; font-size:clamp(30px,4.5vw,56px);
+  line-height:.95; margin:0; text-transform:uppercase;
+  color:#FFFDF8; letter-spacing:.5px; text-shadow:0 3px 14px rgba(0,0,0,.7);
+}
+.cat-banner.red h2,.cat-banner.dark h2{color:#FFFDF8;}
+.cat-banner .banner-tag{
+  flex:none; background:rgba(245,184,31,.12); border:1px solid rgba(245,184,31,.32);
+  color:#FFD56B; font-weight:700; font-size:12px; padding:7px 16px; border-radius:999px;
+  box-shadow:0 4px 14px rgba(0,0,0,.35); max-width:300px; text-align:center;
+  backdrop-filter:blur(8px);
+}
+.cat-banner.red .banner-tag{
+  background:rgba(225,27,34,.16); border:1px solid rgba(225,27,34,.38); color:#FFAFB3;
+}
+.cat-banner.dark .banner-tag{
+  background:linear-gradient(135deg, #F5B81F, #E0980A); color:#0B0702; border:none; font-weight:800;
+  box-shadow:0 4px 14px rgba(245,184,31,.35);
+}
+.cat-banner .banner-img{flex:none; width:80px; height:80px; border-radius:50%; object-fit:cover; border:3px solid rgba(245,184,31,.35); box-shadow:0 6px 18px rgba(0,0,0,.6);}
+@media(max-width:640px){.cat-banner .banner-img{display:none;} .cat-banner .banner-tag{display:none;}}
+
+/* Popular carousel (Compact & Integrated) */
+.pop-track{display:flex; gap:16px; overflow-x:auto; padding:18px 2px 8px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+.pop-track::-webkit-scrollbar{display:none;}
+.pop-item{flex:0 0 176px; text-align:center; position:relative;}
+.pop-item .pop-photo{
+  position:relative; border-radius:16px; overflow:hidden;
+  background:#121010; border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 6px 18px rgba(0,0,0,.4); transition:border-color .25s ease, box-shadow .25s ease;
+}
+.pop-item:hover .pop-photo{
+  border-color:rgba(245,184,31,.35);
+  box-shadow:0 10px 24px rgba(0,0,0,.65), 0 0 16px rgba(245,184,31,.12);
+}
+.pop-item img{width:176px; height:135px; object-fit:cover; transition:transform .4s ease;}
+.pop-item:hover img{transform:scale(1.07);}
+.pop-badge{
+  position:absolute; top:8px; left:8px;
+  background:linear-gradient(135deg, #E11B22, #B30F16);
+  border:1px solid rgba(255,255,255,.2);
+  color:#fff; font-size:9.5px; font-weight:800; letter-spacing:1px; padding:4px 8px; border-radius:999px; z-index:2;
+  box-shadow:0 3px 10px rgba(225,27,34,.4);
+}
+.pop-item h3{font-size:13.5px; font-weight:700; text-transform:uppercase; color:#FFFDF8; margin:10px 4px 2px; line-height:1.25;}
+.pop-item .pop-variant{font-size:11.5px; color:var(--grey); font-weight:500;}
+.pop-price{color:var(--gold); font-weight:800; font-size:16px; margin-top:2px;}
+.pop-add{
+  position:absolute; right:10px; bottom:44px; width:36px; height:36px; border-radius:50%;
+  background:linear-gradient(135deg, #E11B22, #B30F16); color:#fff; font-size:20px; line-height:1;
+  display:grid; place-items:center; box-shadow:0 6px 16px rgba(225,27,34,.4);
+  transition:transform .2s ease, filter .2s ease; z-index:3;
+}
+.pop-add:hover{transform:scale(1.12); filter:brightness(1.15);}
+
+/* ---------- Cards (Compact Height & Merged UI) ---------- */
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px;}
+.card{
+  background:rgba(18,15,15,.65);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  overflow:hidden; display:flex; flex-direction:column;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+.card:hover{
+  transform:translateY(-3px);
+  background:rgba(24,20,20,.85);
+  border-color:rgba(245,184,31,.32);
+  box-shadow:0 14px 34px rgba(0,0,0,.65), 0 0 20px rgba(245,184,31,.10);
+}
+.card-photo{position:relative; height:135px; overflow:hidden; flex:none; background:#0B0909;}
+.card-photo img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease;}
+.card:hover .card-photo img{transform:scale(1.06);}
+.card-badge{
+  position:absolute; top:9px; left:9px;
+  background:rgba(10,8,8,.85); border:1px solid rgba(245,184,31,.4);
+  backdrop-filter:blur(6px);
+  color:#FFD770; font-size:9.5px; font-weight:800; letter-spacing:1px; padding:4px 9px; border-radius:999px; z-index:2;
+}
+.card-badge.red{
+  background:linear-gradient(135deg, #E11B22, #B30F16);
+  border:1px solid rgba(255,255,255,.2); color:#fff;
+  box-shadow:0 3px 10px rgba(225,27,34,.4);
+}
+.card-body{padding:13px 15px 14px; display:flex; flex-direction:column; flex:1;}
+.card-body h3{margin:0 0 4px; font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:.25px; line-height:1.25; color:#FFFDF8;}
+.card-desc{margin:0; font-size:12px; color:#9E9689; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.variant-row{margin-top:9px;}
+.variant-label{font-size:10px; font-weight:700; letter-spacing:1px; color:#9E9689; text-transform:uppercase; margin-bottom:5px;}
+.seg{display:flex; flex-wrap:wrap; gap:5px;}
+.seg button{
+  padding:5px 10px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.09);
+  background:#181515; font-size:11.5px; font-weight:600; color:#CDC5BA;
+  transition:all .15s ease;
+}
+.seg button:hover{border-color:var(--gold); color:#fff; background:#201C1C;}
+.seg button.on{
+  background:linear-gradient(135deg, #F5B81F, #E0980A);
+  color:#0B0702; border-color:transparent; font-weight:700;
+  box-shadow:0 3px 10px rgba(245,184,31,.3);
+}
+.seg button.on.amber{
+  background:linear-gradient(135deg, #FC9809, #DE7E00);
+  color:#0B0702; border-color:transparent; font-weight:700;
+}
+.card-foot{margin-top:auto; padding-top:11px; display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.price{font-size:18px; font-weight:800; color:var(--gold); letter-spacing:.2px;}
+.price small{font-size:11px; font-weight:700; color:#847C70; margin-right:3px;}
+.add-btn{
+  width:38px; height:38px; flex:none; border-radius:50%;
+  background:linear-gradient(135deg, #E11B22, #B30F16);
+  color:#fff; font-size:22px; line-height:1; display:grid; place-items:center;
+  transition:transform .18s ease, filter .18s ease;
+  box-shadow:0 4px 14px rgba(225,27,34,.4);
+}
+.add-btn:hover{filter:brightness(1.15); transform:scale(1.1);}
+.add-btn.added{background:#1E9E4A; box-shadow:0 4px 14px rgba(30,158,74,.4);}
+.watch-btn{
+  margin-top:10px; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  background:linear-gradient(115deg, #8E0C12, #D8131B);
+  border:1px solid rgba(255,255,255,.12);
+  color:#fff; font-weight:700; font-size:12px; padding:9px 12px; border-radius:9px;
+  transition:transform .15s ease, filter .15s ease;
+  box-shadow:0 4px 14px rgba(225,27,34,.35);
+}
+.watch-btn:hover{transform:translateY(-1px); filter:brightness(1.1);}
+.deal-card .card-photo{height:120px;}
+.no-results{display:none; text-align:center; padding:36px 20px; color:#A49C90; font-weight:600;}
+.no-results.show{display:block;}
+
+/* Platter feature (Compact & Integrated) */
+.platter-card{grid-column:1/-1; display:flex; flex-direction:row;}
+.platter-card .card-photo{height:auto; flex:1 1 44%; min-height:190px;}
+.platter-card .card-body{flex:1 1 56%; padding:18px 22px;}
+.platter-card h3{font-size:18px;}
+.platter-includes{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+.platter-includes span{
+  background:#181515; border:1px solid rgba(255,255,255,.08);
+  color:#DDD5CA; font-size:11.5px; font-weight:600; padding:4px 11px; border-radius:999px;
+}
+@media(max-width:760px){.platter-card{flex-direction:column;} .platter-card .card-photo{min-height:160px;}}
+
+/* Info strip */
+.info-strip{
+  margin-top:56px;
+  background:linear-gradient(135deg, #141111 0%, #0D0A0A 100%);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:26px; color:#fff; display:grid; grid-template-columns:repeat(3,1fr); gap:0; overflow:hidden;
+  box-shadow:0 16px 45px rgba(0,0,0,.60);
+}
+.info-cell{padding:28px 24px; text-align:center;}
+.info-cell + .info-cell{border-left:1px solid rgba(255,255,255,.08);}
+.info-cell .ic{font-size:26px; margin-bottom:9px;}
+.info-cell h4{margin:0 0 6px; font-family:'Fredoka',sans-serif; font-size:17px; letter-spacing:.4px; color:#FFFDF8;}
+.info-cell p{margin:0; font-size:13px; color:#A89F94; line-height:1.6;}
+.info-cell a{color:var(--gold); text-decoration:none; font-weight:600;}
+.info-cell a:hover{text-decoration:underline;}
+@media(max-width:760px){.info-strip{grid-template-columns:1fr;} .info-cell + .info-cell{border-left:none; border-top:1px solid rgba(255,255,255,.08);}}
+
+/* Footer */
+footer{background:#060505; border-top:1px solid rgba(255,255,255,.08); color:#EDE6DA; margin-top:60px;}
+.footer-inner{max-width:1280px; margin:0 auto; padding:52px 20px 10px; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:36px;}
+footer h5{font-family:'Fredoka',sans-serif; font-size:16.5px; margin:0 0 16px; color:#FFFDF8; letter-spacing:.4px;}
+footer p, footer li{font-size:13.5px; line-height:1.75; color:#A89F93;}
+footer ul{list-style:none; margin:0; padding:0;}
+footer a{color:var(--gold); text-decoration:none; transition:color .15s ease;}
+footer a:hover{text-decoration:underline; color:#FFD56B;}
+.footer-logo{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+.footer-logo .mini{
+  width:58px; height:58px; border-radius:50%;
+  background:radial-gradient(circle at 34% 28%, #FF3E33 0%, var(--red) 58%, #180507 100%);
+  border:2px solid var(--gold); display:grid; place-items:center; flex:none;
+  box-shadow:0 0 22px rgba(246,196,83,.45), 0 4px 18px rgba(225,27,34,.5);
+  transition:transform .3s ease, box-shadow .3s ease;
+  overflow:hidden;
+  padding:5px;
+}
+.footer-logo:hover .mini{
+  transform:scale(1.06);
+  box-shadow:0 0 28px rgba(246,196,83,.7), 0 6px 24px rgba(225,27,34,.7);
+}
+.footer-logo .mini img, .footer-logo .mini svg{
+  width:100%; height:100%; object-fit:contain;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.65));
+}
+.footer-logo b{font-family:'Anton',sans-serif; font-size:25px; color:#fff; letter-spacing:.6px; display:block; line-height:1;}
+.footer-logo span{font-size:10.5px; letter-spacing:2.4px; color:#FFD56B; font-weight:700;}
+.hours-table{width:100%; border-collapse:collapse; font-size:13px;}
+.hours-table td{padding:6px 0; color:#A89F93; border-bottom:1px dashed rgba(255,255,255,.10);}
+.hours-table td:last-child{text-align:right; color:#FFD56B; font-weight:600;}
+.footer-bottom-bar{
+  border-top:1px solid rgba(255,255,255,.08);
+  margin-top:38px;
+  padding:24px 20px 32px;
+  max-width:1280px;
+  margin-left:auto;
+  margin-right:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:20px;
+}
+.footer-bottom-left{
+  font-size:12.5px;
+  color:#787066;
+  line-height:1.55;
+  letter-spacing:.15px;
+}
+.footer-bottom-left .copy-line-1{color:#8C8478;}
+.footer-bottom-left .copy-line-2{color:#6E665C; margin-top:1px;}
+.footer-bottom-right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  text-align:right;
+  gap:2px;
+}
+.dev-crafted-label{
+  font-size:12px;
+  color:#DDD4C7;
+  font-weight:500;
+  letter-spacing:.25px;
+  line-height:1.2;
+}
+.dev-smiley-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  cursor:pointer;
+  padding:2px 0;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.dev-smiley-link:hover{
+  transform:translateY(-1px);
+}
+.dev-domain{
+  color:var(--gold,#F6C453);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:.35px;
+  transition:color .25s ease, text-shadow .25s ease;
+}
+.dev-smiley-link:hover .dev-domain{
+  color:#FFE6A3;
+  text-shadow:0 0 14px rgba(246,196,83,.65);
+}
+.smiley-widget{
+  position:relative;
+  width:58px;
+  height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.smiley-svg{
+  overflow:visible;
+}
+.eye{
+  fill:var(--gold,#F6C453);
+  animation:eyeBlink 3.6s infinite ease-in-out;
+  transform-box:fill-box;
+  transform-origin:center;
+  transition:fill .25s ease, filter .25s ease;
+}
+.eye-left{animation-delay:0s;}
+.eye-right{animation-delay:.08s;}
+@keyframes eyeBlink{
+  0%, 86%, 94%, 100%{transform:scaleY(1);}
+  90%{transform:scaleY(0.08);}
+}
+.mouth-path{
+  fill:none;
+  stroke:var(--gold,#F6C453);
+  stroke-width:2.6;
+  stroke-linecap:round;
+  transition:d .38s cubic-bezier(.34,1.56,.64,1), stroke .25s ease, filter .25s ease;
+}
+.mouth-head{
+  fill:none;
+  stroke:var(--gold,#F6C453);
+  stroke-width:2.4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:d .38s cubic-bezier(.34,1.56,.64,1), stroke .25s ease, filter .25s ease;
+}
+.dev-smiley-link:hover .mouth-path{
+  d:path("M 2 13 Q 30 30 54 16");
+  stroke:#FFE6A3;
+  filter:drop-shadow(0 0 7px rgba(246,196,83,.7));
+}
+.dev-smiley-link:hover .mouth-head{
+  d:path("M 45 10 L 54 16 L 46 22");
+  stroke:#FFE6A3;
+  filter:drop-shadow(0 0 7px rgba(246,196,83,.7));
+}
+.dev-smiley-link:hover .eye{
+  fill:#FFE6A3;
+  filter:drop-shadow(0 0 7px rgba(246,196,83,.8));
+}
+@media(max-width:760px){
+  .footer-bottom-bar{
+    flex-direction:column-reverse;
+    align-items:flex-start;
+    gap:16px;
+    padding:20px 16px 28px;
+  }
+  .footer-bottom-right{
+    align-items:flex-start;
+    text-align:left;
+  }
+}
+@media(max-width:860px){.footer-inner{grid-template-columns:1fr;}}
+
+/* Floating cart button */
+.fab-cart{
+  position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translate(-50%,90px); z-index:70;
+  background:linear-gradient(135deg, #FFD25F 0%, #F5B81F 50%, #C98B06 100%);
+  color:#0B0702; border-radius:999px; padding:14px 30px; font-weight:800; font-size:15.5px; letter-spacing:.2px;
+  white-space:nowrap; box-shadow:0 14px 40px rgba(0,0,0,.75), 0 0 25px rgba(245,184,31,.35);
+  opacity:0; pointer-events:none; transition:transform .35s cubic-bezier(.32,.72,.24,1), opacity .3s ease, filter .2s ease;
+}
+.fab-cart.show{transform:translate(-50%,0); opacity:1; pointer-events:auto;}
+.fab-cart:hover{filter:brightness(1.08);}
+
+/* Cart drawer (Compact & Sleek) */
+.overlay{position:fixed; inset:0; background:rgba(0,0,0,.75); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:80;}
+.overlay.show{opacity:1; pointer-events:auto;}
+.cart-drawer{
+  position:fixed; top:0; right:0; height:100dvh; width:min(420px,100vw);
+  background:#0C0A0A; border-left:1px solid rgba(255,255,255,.08);
+  color:#FAF5ED; z-index:90; transform:translateX(105%); visibility:hidden;
+  transition:transform .32s cubic-bezier(.32,.72,.24,1), visibility 0s linear .32s;
+  display:flex; flex-direction:column; box-shadow:-20px 0 60px rgba(0,0,0,.85);
+}
+.cart-drawer.open{transform:translateX(0); visibility:visible; transition:transform .32s cubic-bezier(.32,.72,.24,1), visibility 0s;}
+.cart-head{
+  color:#fff; padding:16px 20px 14px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.cart-head h3{
+  margin:0; font-family:'Fredoka','Poppins',sans-serif; font-weight:600;
+  font-size:20px; letter-spacing:.3px; color:#FFFDF8;
+}
+.drawer-close{width:32px; height:32px; background:rgba(255,255,255,.07); border-radius:50%; color:#fff; font-size:15px; display:grid; place-items:center; transition:background .15s ease;}
+.drawer-close:hover{background:rgba(255,255,255,.16);}
+.cart-items{flex:1; overflow-y:auto; padding:12px 18px;}
+.cart-empty{text-align:center; padding:48px 16px; color:#8E8578; font-size:14px;}
+.cart-line{
+  display:flex; gap:12px; align-items:center;
+  padding:10px 12px; margin-bottom:8px;
+  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;
+  transition:border-color .15s ease, background .15s ease;
+}
+.cart-line:hover{
+  background:rgba(255,255,255,.05);
+  border-color:rgba(245,184,31,.2);
+}
+.cart-line-main{flex:1; min-width:0;}
+.cart-line-main h4{margin:0 0 2px; font-size:13.5px; font-weight:600; color:#FFFDF8; line-height:1.25;}
+.cart-line-main .line-price{font-size:12.5px; font-weight:700; color:var(--gold);}
+.cart-line-sub{display:flex; align-items:center; gap:9px; margin-top:2px;}
+.cart-remove-btn{
+  display:inline-grid; place-items:center;
+  width:22px; height:22px; border-radius:5px;
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+  color:#8E8578; cursor:pointer; padding:0;
+  transition:all .18s ease;
+}
+.cart-remove-btn:hover{
+  background:rgba(225,27,34,0.18);
+  border-color:rgba(225,27,34,0.45);
+  color:#FF4A50;
+  transform:scale(1.1);
+}
+.qty{display:flex; align-items:center; gap:8px; flex:none;}
+.qty button{
+  width:26px; height:26px; border-radius:50%;
+  background:#181515; border:1px solid rgba(255,255,255,.1);
+  color:#fff; font-size:14px; line-height:1; display:grid; place-items:center;
+  transition:background .15s ease, border-color .15s ease;
+}
+.qty button:hover{background:#262121; border-color:var(--gold);}
+.qty b{min-width:14px; text-align:center; font-size:13.5px; color:#fff;}
+.cart-foot{border-top:1px solid rgba(255,255,255,.07); padding:14px 18px calc(14px + env(safe-area-inset-bottom)); background:#080707;}
+.checkout-fields{display:flex; flex-direction:column; gap:5px; margin-bottom:10px;}
+.checkout-fields input{
+  background:#121010; border:1px solid rgba(255,255,255,.08); border-radius:8px;
+  color:#FAF5ED; font-size:12px; padding:7px 11px; outline:none; font-family:inherit;
+  transition:border-color .15s ease;
+}
+.checkout-fields input:focus{border-color:var(--gold);}
+.checkout-fields .note-compact{
+  font-size:11px; padding:5px 10px; background:rgba(255,255,255,.02); border-color:rgba(255,255,255,.05); color:#A89F94;
+}
+.checkout-fields .note-compact::placeholder{color:#6D655A; font-size:11px;}
+.total-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
+.total-row span{font-size:14.5px; color:#DDD5CA; font-weight:500;}
+.total-row b{font-family:'Anton',sans-serif; font-weight:400; font-size:24px; color:var(--gold); letter-spacing:.4px;}
+.whatsapp-btn{
+  width:100%; display:flex; align-items:center; justify-content:center; gap:8px;
+  background:linear-gradient(135deg, #25D366, #1EAA52);
+  color:#fff; font-weight:700; font-size:14px; padding:12px; border-radius:10px;
+  box-shadow:0 4px 16px rgba(37,211,102,.3);
+  transition:filter .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.whatsapp-btn:hover{filter:brightness(1.1); transform:translateY(-1px); box-shadow:0 6px 20px rgba(37,211,102,.45);}
+.whatsapp-btn:disabled{background:#201D1D; color:rgba(255,255,255,.25); box-shadow:none; cursor:not-allowed; transform:none;}
+
+/* Floating cart impact bounce */
+.fab-cart.cart-pop{
+  animation:fabImpact .52s cubic-bezier(.22,1.2,.36,1);
+}
+@keyframes fabImpact{
+  0%{transform:translate(-50%,0) scale(1);}
+  28%{transform:translate(-50%,-7px) scale(1.18); box-shadow:0 0 45px rgba(246,196,83,.95), 0 0 70px rgba(225,27,34,.5), 0 16px 45px rgba(0,0,0,.9);}
+  60%{transform:translate(-50%,2px) scale(0.96);}
+  100%{transform:translate(-50%,0) scale(1);}
+}
+.cart-pill.cart-pop{
+  animation:cartPillImpact .52s cubic-bezier(.22,1.2,.36,1);
+}
+@keyframes cartPillImpact{
+  0%{transform:scale(1);}
+  28%{transform:scale(1.22); box-shadow:0 0 35px rgba(246,196,83,.95), 0 0 50px rgba(225,27,34,.6);}
+  60%{transform:scale(0.94);}
+  100%{transform:scale(1);}
+}
+
+
+/* Trust badge in cart */
+.cart-trust-badge{
+  text-align:center; font-size:11px; font-weight:600; color:#D6C4AA;
+  background:rgba(246,196,83,0.06); border:1px dashed rgba(246,196,83,0.22);
+  border-radius:8px; padding:6px 10px; margin:9px 0 11px; letter-spacing:0.3px;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.clear-search-btn{
+  margin-top:12px; background:rgba(246,196,83,0.12); border:1px solid rgba(246,196,83,0.3);
+  color:var(--gold); border-radius:999px; padding:7px 18px; font-size:12px; font-weight:600;
+  cursor:pointer; transition:all .18s ease; display:inline-block;
+}
+.clear-search-btn:hover{background:rgba(246,196,83,0.22); transform:scale(1.04);}
+.hero-progress-line{
+  position:absolute; bottom:0; left:0; right:0; height:2.5px;
+  background:rgba(255,255,255,0.06); overflow:hidden; z-index:10;
+}
+.hero-progress-fill{
+  height:100%; width:0%;
+  background:linear-gradient(90deg, var(--gold) 0%, #FFE28A 100%);
+  box-shadow:0 0 10px rgba(246,196,83,0.8);
+}
+.hero-progress-fill.running{animation:heroFill 8s linear forwards;}
+@keyframes heroFill{from{width:0%;} to{width:100%;}}
+
+/* ================= LEVEL FLYING T & IMPACT EFFECTS ================= */
+.flying-t-icon{
+  position:fixed;
+  z-index:999999;
+  pointer-events:none;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(255,224,122,0.45) 0%, rgba(246,196,83,0.25) 45%, rgba(14,10,10,0.96) 88%);
+  border:1.6px solid #F6C453;
+  box-shadow:
+    0 0 28px rgba(246,196,83,0.95),
+    0 0 55px rgba(225,27,34,0.55),
+    inset 0 0 14px rgba(246,196,83,0.5),
+    0 10px 25px rgba(0,0,0,0.85);
+  display:grid;
+  place-items:center;
+  will-change:transform, opacity;
+}
+.flying-t-icon img, .flying-t-icon svg{
+  filter:drop-shadow(0 0 4px #FFE07A);
+}
+
+/* Stardust sparkle trail dropped along flight */
+.t-sparkle-trail{
+  position:fixed;
+  z-index:999998;
+  pointer-events:none;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:radial-gradient(circle, #FFF2B2 0%, #FFE07A 50%, #F5B81F 100%);
+  box-shadow:0 0 14px #F6C453, 0 0 22px rgba(225,27,34,.6);
+  will-change:transform, opacity;
+  animation:sparkleFade .6s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes sparkleFade{
+  0%{transform:translate(-50%,-50%) scale(1.5); opacity:1;}
+  100%{transform:translate(-50%,-50%) scale(0.15) translateY(12px); opacity:0;}
+}
+
+/* Impact Gold Shockwave Ring */
+.cart-shockwave{
+  position:fixed;
+  z-index:999997;
+  pointer-events:none;
+  border-radius:999px;
+  border:2px solid #F6C453;
+  box-shadow:0 0 22px rgba(246,196,83,0.9), inset 0 0 15px rgba(246,196,83,0.6);
+  will-change:transform, opacity;
+  animation:shockwaveExpand .55s cubic-bezier(.1,.8,.25,1) forwards;
+}
+@keyframes shockwaveExpand{
+  0%{transform:translate(-50%,-50%) scale(0.3); opacity:1;}
+  100%{transform:translate(-50%,-50%) scale(2.3); opacity:0;}
+}
+
+/* Floating +1 Badge on Cart Impact */
+.cart-plus-one{
+  position:fixed;
+  z-index:999999;
+  pointer-events:none;
+  font-family:'Poppins',sans-serif;
+  font-weight:800;
+  font-size:15px;
+  letter-spacing:1px;
+  color:#FFE28A;
+  text-shadow:0 0 14px rgba(246,196,83,1), 0 2px 6px rgba(0,0,0,0.9);
+  will-change:transform, opacity;
+  animation:plusOneFloat .65s cubic-bezier(.18,.9,.3,1) forwards;
+}
+@keyframes plusOneFloat{
+  0%{transform:translate(-50%, 0) scale(0.4); opacity:0;}
+  25%{transform:translate(-50%, -10px) scale(1.35); opacity:1;}
+  75%{transform:translate(-50%, -24px) scale(1.1); opacity:0.95;}
+  100%{transform:translate(-50%, -36px) scale(0.8); opacity:0;}
+}
+/* Toast */
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
+  transform:translate(-50%,80px); background:#181515; border:1px solid rgba(245,184,31,.35);
+  color:#fff; font-size:13.5px; font-weight:600; padding:13px 24px; border-radius:999px; z-index:120;
+  transition:transform .35s ease; box-shadow:0 12px 35px rgba(0,0,0,.85), 0 0 20px rgba(245,184,31,.18);
+  max-width:92vw; text-align:center;
+}
+.toast.show{transform:translate(-50%,0);}
+.toast b{color:var(--gold);}
+
+/* Sajji modal */
+.modal{position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:16px;}
+.modal.open{display:flex;}
+.modal-backdrop{position:absolute; inset:0; background:rgba(0,0,0,.88); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);}
+.modal-box{
+  position:relative; width:min(560px,100%);
+  background:#0E0C0C; border:1.5px solid rgba(245,184,31,.30);
+  border-radius:26px; overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.85), 0 0 40px rgba(245,184,31,.15);
+  max-height:94dvh; overflow-y:auto;
+}
+.modal-close{position:absolute; top:12px; right:12px; z-index:6; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:17px; display:grid; place-items:center; transition:background .15s ease;}
+.modal-close:hover{background:rgba(255,255,255,.25);}
+.stage{position:relative; height:400px; background:radial-gradient(ellipse 90% 62% at 50% 88%, #3A2410 0%, #160D06 55%, #060302 100%); overflow:hidden;}
+.stage video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; background:#000;}
+.stage.has-video video{display:block;}
+.stage.has-video .stage-anim{display:none;}
+.stage-caption{position:absolute; top:16px; left:0; right:0; text-align:center; z-index:5; pointer-events:none;}
+.stage-step{display:inline-block; background:rgba(0,0,0,.65); border:1px solid rgba(245,184,31,.45); color:var(--gold); font-size:11.5px; font-weight:700; letter-spacing:2.2px; padding:6px 15px; border-radius:999px; text-transform:uppercase; opacity:0; transform:translateY(-6px); transition:all .4s ease;}
+.stage-step.show{opacity:1; transform:translateY(0);}
+.plate-wrap{position:absolute; left:50%; bottom:44px; width:320px; height:320px; transform:translateX(-50%);}
+.plate-ring{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, #2E2A26 58%, #45403A 72%, #191512 88%); box-shadow:0 34px 50px rgba(0,0,0,.75), inset 0 0 0 3px rgba(255,255,255,.06); opacity:0; transform:scale(.7);}
+.plate-ring.in{animation:plateIn .7s cubic-bezier(.2,.8,.3,1) forwards;}
+@keyframes plateIn{to{opacity:1; transform:scale(1);}}
+.dish-img{position:absolute; inset:14px; width:calc(100% - 28px); height:calc(100% - 28px); object-fit:cover; border-radius:50%; opacity:0; transform:translateY(-360px) scale(.92);}
+.dish-img.drop{animation:dishDrop .85s cubic-bezier(.25,.9,.35,1.15) forwards;}
+@keyframes dishDrop{0%{opacity:0; transform:translateY(-360px) scale(.92);}18%{opacity:1;}72%{transform:translateY(6px) scale(1.01);}100%{opacity:1; transform:translateY(0) scale(1);}}
+.dish-img.settled{opacity:1; transform:translateY(0);}
+#fxCanvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+.stage-glow{position:absolute; left:50%; bottom:26px; width:340px; height:60px; transform:translateX(-50%); background:radial-gradient(ellipse, rgba(252,152,9,.35), transparent 70%); opacity:0; transition:opacity 1s ease;}
+.stage-glow.on{opacity:1;}
+.modal-info{padding:20px 24px 24px; text-align:center; color:#fff;}
+.modal-info h3{font-family:'Anton',sans-serif; font-size:30px; margin:0 0 6px; letter-spacing:.6px; text-transform:uppercase; color:#FFFDF8; opacity:0; transform:translateY(10px); transition:all .5s ease .05s;}
+.modal-info p{margin:0 auto 14px; font-size:13.5px; color:#A89F94; line-height:1.6; max-width:420px; opacity:0; transform:translateY(10px); transition:all .5s ease .12s;}
+.modal-info .mi-price{font-size:22px; font-weight:800; color:var(--gold); margin-bottom:16px; opacity:0; transform:translateY(10px); transition:all .5s ease .18s;}
+.modal-info.reveal h3,.modal-info.reveal p,.modal-info.reveal .mi-price{opacity:1; transform:translateY(0);}
+.modal-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+.btn-add-cart{
+  background:linear-gradient(135deg, #E11B22, #B30F16); color:#fff; font-weight:700; font-size:14.5px;
+  padding:13px 24px; border-radius:999px; display:inline-flex; gap:8px; align-items:center;
+  box-shadow:0 6px 18px rgba(225,27,34,.4); transition:filter .15s ease, transform .15s ease;
+}
+.btn-add-cart:hover{filter:brightness(1.12); transform:translateY(-1px);}
+.btn-replay{background:rgba(255,255,255,.10); color:#fff; font-weight:600; font-size:14.5px; padding:13px 22px; border-radius:999px; border:1px solid rgba(255,255,255,.2); display:inline-flex; gap:8px; align-items:center; transition:background .15s ease;}
+.btn-replay:hover{background:rgba(255,255,255,.18);}
+.video-note{margin-top:14px; font-size:11.5px; color:#787066; line-height:1.5;}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:880px){
+  .hero-frame{min-height:auto;}
+  .hero-slide.active{flex-direction:column-reverse; align-items:stretch;}
+  .hero-photo-wrap{min-height:240px; max-height:290px;}
+  .hero-photo-vignette{
+    background:
+      linear-gradient(to top, #080707 0%, transparent 60%),
+      linear-gradient(to bottom, rgba(8,7,7,.6) 0%, transparent 40%);
+  }
+  .hero-copy{padding:24px 18px 30px;}
+  .hero-dots{left:50%; transform:translateX(-50%); bottom:12px;}
+  .hero-nav{display:none;}
+  .nav-visit, .nav-deals{display:none !important;}
+  .header-nav.right{gap:0;}
+  .cat-bar{-webkit-mask-image:linear-gradient(to right, black 85%, transparent 100%); mask-image:linear-gradient(to right, black 85%, transparent 100%);}
+}
+@media(max-width:760px){
+  .site-header{height:72px; padding:0 14px;}
+  .header-nav{gap:18px;}
+  .header-nav.right{gap:16px;}
+  .nav-link{font-size:11.5px; letter-spacing:1.6px;}
+  .logo{font-size:22px; gap:8px;}
+  .logo-img{height:34px;}
+  .cart-pill{font-size:13.5px; padding:9px 17px;}
+  .grid{grid-template-columns:repeat(2,1fr); gap:14px;}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
+  .pop-item{flex-basis:160px;}
+  .pop-item img{width:160px; height:120px;}
+  .hero-copy{padding:20px 14px 26px;}
+  .hero-hl{font-size:34px;}
+  .hero-photo-wrap{min-height:190px; max-height:230px;}
+  .hero-price{font-size:22px;}
+  .hero-cta-editorial{width:100%; justify-content:center;}
+  .stage{height:340px;}
+  .plate-wrap{width:264px; height:264px; bottom:38px;}
+  .nav-deals{display:none;}
+  .logo{font-size:19px; gap:6px;}
+  .logo-img{height:28px;}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important;}
+  html{scroll-behavior:auto;}
+}
+
+/* ================= PREMIUM 2026 LAYER ================= */
+:root{
+  --gold:#F6C453; --gold-light:#FFE6A3; --red:#E3262E;
+  --surface:#100D0D; --card:#171313; --hair:rgba(255,255,255,.09);
+  --premium-ease:cubic-bezier(.22,.75,.25,1);
+}
+html{scroll-padding-top:150px}
+body{font-feature-settings:"ss01" on; text-rendering:optimizeLegibility}
+.site-header{position:sticky;top:0;background:rgba(8,7,7,.82);z-index:75}
+.site-header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(246,196,83,.45),transparent)}
+.hero{padding-top:20px}
+.hero-frame{min-height:520px}
+.hero-slide{border-radius:28px;isolation:isolate}
+.hero-slide:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:1px solid rgba(255,255,255,.07);border-radius:28px;background:linear-gradient(115deg,rgba(8,7,7,.25),transparent 65%)}
+.hero-copy{padding-left:clamp(24px,4vw,58px)}
+.hero-hl{font-size:clamp(48px,6vw,88px);letter-spacing:-.5px}
+.hero-photo-wrap img, .hero-photo-wrap video{filter:saturate(1.08) contrast(1.04)}
+.hero-kicker-track{color:var(--gold-light)}
+.hero-cta-editorial{border-radius:999px;padding:15px 26px}
+.sticky-zone{top:84px;margin-top:12px}
+.cat-bar{padding-top:12px}
+.cat-pill{padding:10px 20px}
+.search-box{max-width:680px;background:rgba(24,20,20,.82);border-color:rgba(246,196,83,.14)}
+.section{margin-top:48px}
+.cat-banner{min-height:112px;padding:24px 30px;border-radius:22px}
+.cat-banner h2{letter-spacing:.8px}
+.grid{gap:20px}
+.card{border-radius:20px;background:linear-gradient(145deg,rgba(27,22,22,.96),rgba(13,11,11,.96));border-color:rgba(255,255,255,.075);transition:transform .35s var(--premium-ease),border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-7px);border-color:rgba(246,196,83,.42);box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 1px rgba(246,196,83,.06)}
+.card-photo{height:180px}
+.card-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.22));pointer-events:none}
+.card-photo img{transition:transform .65s var(--premium-ease),filter .4s}
+.card:hover .card-photo img{transform:scale(1.075);filter:saturate(1.12)}
+.card-body{padding:17px 18px 18px}
+.card-body h3{font-size:15px;letter-spacing:.45px}
+.card-desc{font-size:12.5px;line-height:1.6}
+.price{font-size:20px}
+.add-btn,.pop-add{width:42px;height:42px;font-size:23px}
+.seg button{padding:7px 11px}
+.watch-btn{border-radius:999px;padding:11px}
+.pop-track{gap:20px;padding:22px 2px 12px}
+.pop-item{flex-basis:190px}
+.pop-item img{width:190px;height:145px}
+.pop-photo{border-radius:20px!important}
+.info-strip{border-radius:24px}
+.info-cell{padding:32px 24px}
+footer{margin-top:76px}
+.footer-inner{padding-top:60px}
+.fab-cart{bottom:calc(24px + env(safe-area-inset-bottom));padding:15px 30px}
+.cart-drawer{width:min(470px,100vw)}
+.cart-foot{padding-top:18px}
+.checkout-fields{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.checkout-fields input{width:100%;background:#141111;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 13px;color:#fff;outline:none;font:500 12.5px Poppins,sans-serif}
+.checkout-fields input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,196,83,.1)}
+.checkout-fields input::placeholder{color:#82796e}
+.checkout-fields .note-compact{padding:7px 12px;font-size:11.5px}
+.cart-line{align-items:center}
+.cart-remove{border:0;background:transparent;color:#a69b8d;font-size:11px;text-decoration:underline;padding:5px 0;margin-top:4px}
+.cart-remove:hover{color:#ff7777}
+.qty{gap:10px}
+.qty button{width:32px;height:32px}
+.whatsapp-btn{border-radius:14px}
+#scrollProgress{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#E3262E,#F6C453);z-index:200;box-shadow:0 0 12px rgba(246,196,83,.5)}
+#backTop{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(25,20,20,.92);border:1px solid rgba(246,196,83,.35);color:var(--gold);font-size:20px;z-index:65;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;box-shadow:0 8px 24px #0008}
+#backTop.visible{opacity:1;visibility:visible;transform:none}
+.toast{border-radius:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:880px){.sticky-zone{top:72px}.hero-frame{min-height:auto}.hero-slide{border-radius:20px}.hero-slide:before{border-radius:20px}}
+@media(max-width:560px){
+ .site-header{position:sticky;top:0}
+ .hero{padding:10px 12px 0}
+ .hero-copy{padding:20px 18px 34px}
+ .hero-hl{font-size:clamp(38px,10vw,54px)}
+ .sticky-zone{margin-top:8px;top:72px}
+ .section{margin-top:32px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{border-radius:15px}
+ .card-photo{height:118px}
+ .card-body{padding:11px 10px 12px}
+ .card-body h3{font-size:12px;min-height:30px}
+ .card-desc{font-size:10.5px}
+ .variant-label{font-size:9px}
+ .seg{gap:4px}
+ .seg button{font-size:9px;padding:5px 7px}
+ .price{font-size:16px}
+ .price small{font-size:9px}
+ .add-btn{width:34px;height:34px}
+ .watch-btn{font-size:10px;padding:8px 5px}
+ .cat-banner{min-height:82px;padding:17px;border-radius:16px}
+ .cat-banner h2{font-size:32px}
+ .pop-item{flex-basis:150px}
+ .pop-item img{width:150px;height:112px}
+ .pop-item h3{font-size:11px}
+ .pop-price{font-size:14px}
+ .cart-foot{padding:14px}
+ #backTop{right:12px;bottom:18px}
+}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card-photo{height:118px}}
+
+</style>
+</head>
+<body>
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <nav class="header-nav" aria-label="Main">
+    <button class="nav-link" data-scrollto="cat-popular">Menu</button>
+    <button class="nav-link nav-deals" data-scrollto="cat-deals">Deals</button>
+  </nav>
+
+  <div class="logo-center">
+    <span class="logo" aria-label="Corevex Bites">
+      <span class="logo-txt">Corevex Bites</span>
+      <img src="images/taste-hub-logo.webp" class="logo-img" alt="Corevex Bites Logo" />
+    </span>
+  </div>
+
+  <div class="header-nav right">
+    <button class="nav-link nav-visit" data-scrollto="visit">Visit</button>
+    <button class="cart-pill" id="cartBtn" aria-label="Open cart">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<!-- HERO (Editorial Luxury Layout) -->
+<section class="hero" aria-label="Featured">
+  <div class="hero-frame" id="heroFrame">
+    <!-- Slide 1: Sajji -->
+    <div class="hero-slide active">
+      <div class="hero-copy">
+        <div class="hero-kicker-row">
+          <span class="hero-kicker-track">01 — THE HOUSE SPECIAL</span>
+        </div>
+        <div class="hero-brand-sub">A TASTE HUB ORIGINAL</div>
+        <h1 class="hero-hl">THE <span class="hero-hl-gold">SAJJI</span><br />RITUAL.</h1>
+        <p class="hero-story">Slow-roasted to golden perfection, loaded with secret house masala and served over steaming fragrant rice. The dish Lahore keeps coming back for.</p>
+        <div class="hero-divider"></div>
+        <div class="hero-price-row">
+          <span class="hero-spec">FULL SAJJI WITH RICE</span>
+          <b class="hero-price">PKR 1,999</b>
+        </div>
+        <div class="hero-cta-wrap">
+          <button class="hero-cta-editorial" data-scrollto="cat-sajji">
+            <span>EXPERIENCE THE SAJJI</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <video class="hero-video" autoplay muted playsinline loop preload="auto" poster="images/sajji.webp">
+          <source src="videos/sajji_opt.webm" type="video/webm">
+          <source src="videos/sajji_opt.mp4" type="video/mp4">
+        </video>
+        <div class="hero-photo-vignette"></div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Special Pizza -->
+    <div class="hero-slide">
+      <div class="hero-copy">
+        <div class="hero-kicker-row">
+          <span class="hero-kicker-track">02 — ARTISAN BAKED</span>
+        </div>
+        <div class="hero-brand-sub">CRAFTED FOR CHEESE LOVERS</div>
+        <h1 class="hero-hl">THE <span class="hero-hl-gold">SPECIAL</span><br />CRUST.</h1>
+        <p class="hero-story">Loaded spiced chicken chunks, rich secret sauces, and pure stringy melted mozzarella baked fresh to golden bubbling perfection.</p>
+        <div class="hero-divider"></div>
+        <div class="hero-price-row">
+          <span class="hero-spec">XL FAMILY SPECIAL</span>
+          <b class="hero-price">PKR 2,199</b>
+        </div>
+        <div class="hero-cta-wrap">
+          <button class="hero-cta-editorial" data-scrollto="cat-special-pizza">
+            <span>DISCOVER THE PIZZA</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <video class="hero-video" muted playsinline loop preload="none" poster="images/pizza.webp">
+          <source src="videos/pizza_opt.webm" type="video/webm">
+          <source src="videos/pizza_opt.mp4" type="video/mp4">
+        </video>
+        <div class="hero-photo-vignette"></div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Grand Platter -->
+    <div class="hero-slide">
+      <div class="hero-copy">
+        <div class="hero-kicker-row">
+          <span class="hero-kicker-track">03 — THE TABLE FEAST</span>
+        </div>
+        <div class="hero-brand-sub">MADE FOR THE ENTIRE FAMILY</div>
+        <h1 class="hero-hl">THE <span class="hero-hl-gold">GRAND</span><br />PLATTER.</h1>
+        <p class="hero-story">Sajji, crispy bucket chicken, loaded roasted burger, fresh shawarma, signature dips and 1.5L drink — one giant platter built for the whole crew.</p>
+        <div class="hero-divider"></div>
+        <div class="hero-price-row">
+          <span class="hero-spec">FEAST FOR 5–6 PERSONS</span>
+          <b class="hero-price">PKR 3,599</b>
+        </div>
+        <div class="hero-cta-wrap">
+          <button class="hero-cta-editorial" data-scrollto="cat-roasted">
+            <span>EXPLORE THE PLATTER</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <video class="hero-video" muted playsinline loop preload="none" poster="images/burger.webp">
+          <source src="videos/platter_opt.webm" type="video/webm">
+          <source src="videos/platter_opt.mp4" type="video/mp4">
+        </video>
+        <div class="hero-photo-vignette"></div>
+      </div>
+    </div>
+
+    <!-- Carousel Nav -->
+    <button class="hero-nav prev" id="heroPrev" aria-label="Previous slide">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    </button>
+    <button class="hero-nav next" id="heroNext" aria-label="Next slide">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
+    <div class="hero-dots" id="heroDots"></div>
+    <div class="hero-progress-line"><div class="hero-progress-fill running" id="heroProgressFill"></div></div>
+  </div>
+</section>
+
+<!-- STICKY CATEGORY BAR + SEARCH -->
+<div class="sticky-zone">
+  <nav class="cat-bar" id="catBar" aria-label="Menu categories"></nav>
+  <div class="search-row">
+    <div class="search-box">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input type="search" id="searchInput" placeholder="Search the menu…" autocomplete="off" />
+      <button class="search-clear" id="searchClear">Clear</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- POPULAR -->
+  <section class="section" id="cat-popular">
+    <div class="cat-banner dark">
+      <h2>Popular Items</h2>
+      <span class="banner-tag">Loved most in Lahore 🔥</span>
+    </div>
+    <div class="pop-track" id="popTrack"></div>
+  </section>
+
+  <div id="sectionsRoot"></div>
+  <div class="no-results" id="noResults"><div>No items match your search. Try “sajji”, “pizza” or “zinger”.</div><button class="clear-search-btn" id="clearSearchBtn">Clear Search &amp; Show All Items</button></div>
+
+  <!-- INFO STRIP -->
+  <section class="info-strip" aria-label="Good to know">
+    <div class="info-cell">
+      <div class="ic">🚚</div>
+      <h4>Free Home Delivery</h4>
+      <p>Hot and fresh to your doorstep across Lahore. Call <a href="tel:+923427066034">0342-7066034</a> or order on WhatsApp.</p>
+    </div>
+    <div class="info-cell">
+      <div class="ic">🕐</div>
+      <h4>Open Every Day</h4>
+      <p>1:00 PM – 1:00 AM, seven days a week. Late-night sajji and pizza, sorted.</p>
+    </div>
+    <div class="info-cell">
+      <div class="ic">📍</div>
+      <h4>Find Us</h4>
+      <p> Main Boulevard, Lahore. Dine in or take away.</p>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer id="visit">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">
+        <div class="mini" aria-label="Corevex Bites Logo">
+          <img src="images/taste-hub-logo.webp" class="footer-logo-img" alt="Corevex Bites Logo" />
+        </div>
+        <div><b>Corevex Bites</b><span>ENJOY EVERY BITE</span></div>
+      </div>
+      <p>Corevex Bites — home of the original Roasted Chicken Sajji in Lahore. Sajji, roasted chicken, pizza, burgers, shawarma and family deals, made fresh all day.</p>
+      <p>TikTok: <a href="https://www.tiktok.com/@tastehub" target="_blank" rel="noopener">@tastehub</a></p>
+    </div>
+    <div>
+      <h5>Contact Us</h5>
+      <ul>
+        <li>📍Main Boulevard,<br />Lahore, Pakistan</li>
+        <li style="margin-top:8px;">📞 <a href="tel:+923427066034">0342-7066034</a></li>
+        <li>📞 <a href="tel:+923427066034">0342-7066034</a></li>
+        <li style="margin-top:8px;">✉️ <a href="mailto:tastehub@gmail.com">tastehub@gmail.com</a></li>
+        <li style="margin-top:8px;">💬 <a href="https://wa.me/923088020784" target="_blank" rel="noopener">Order on WhatsApp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Delivery Timings</h5>
+      <table class="hours-table">
+        <tr><td>Monday – Friday</td><td>1:00 PM – 1:00 AM</td></tr>
+        <tr><td>Saturday</td><td>1:00 PM – 1:00 AM</td></tr>
+        <tr><td>Sunday</td><td>1:00 PM – 1:00 AM</td></tr>
+      </table>
+      <p style="margin-top:10px;">Free home delivery within Lahore.</p>
+    </div>
+  </div>
+  <div class="footer-bottom-bar">
+    <div class="footer-bottom-left">
+      <div class="copy-line-1">© 2026 Corevex Bites, Lahore.</div>
+      <div class="copy-line-2">All rights reserved.</div>
+    </div>
+    <div class="footer-bottom-right">
+      <div class="dev-crafted-label">Crafted by Azan Asghar</div>
+      <a href="https://azanasghar.me" target="_blank" rel="noopener noreferrer" class="dev-smiley-link" aria-label="Visit Azan Asghar portfolio">
+        <span class="dev-domain">azanasghar.me</span>
+        <div class="smiley-widget" aria-hidden="true">
+          <svg class="smiley-svg" viewBox="0 0 58 32" width="58" height="32">
+            <circle class="eye eye-left" cx="26" cy="4.5" r="2.3" />
+            <circle class="eye eye-right" cx="40" cy="4.5" r="2.3" />
+            <path class="mouth-path" id="devMouthPath" d="M 2 25 Q 32 10 54 17" />
+            <path class="mouth-head" id="devMouthHead" d="M 45 10 L 54 17 L 46 24" />
+          </svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating View Cart pill (appears once the cart has items) -->
+<button class="fab-cart" id="fabCart"><span id="fabText">View Cart</span></button>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Your cart">
+  <div class="cart-head">
+    <h3>Your Order</h3>
+    <button class="drawer-close" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="checkout-fields">
+      <input id="customerName" type="text" autocomplete="name" placeholder="Your name *" maxlength="60" />
+      <input id="customerPhone" type="tel" autocomplete="tel" placeholder="Mobile number * (03XX-XXXXXXX)" maxlength="12" />
+      <input id="orderNote" type="text" placeholder="Order note (optional)" maxlength="150" class="note-compact" />
+    </div>
+    <div class="total-row"><span>Total</span><b id="cartTotal">Rs 0</b></div>
+    <div class="cart-trust-badge">⚡ Freshly Prepared &bull; Free Delivery in Lahore</div>
+    <button class="whatsapp-btn" id="waOrder">Send Order on WhatsApp</button>
+  </div>
+</aside>
+
+<!-- SAJJI MODAL -->
+<div class="modal" id="sajjiModal" role="dialog" aria-modal="true" aria-label="Watch the sajji build">
+  <div class="modal-backdrop" id="sajjiBackdrop"></div>
+  <div class="modal-box">
+    <button class="modal-close" id="sajjiClose" aria-label="Close">✕</button>
+    <div class="stage" id="sajjiStage">
+      <video id="sajjiVideo" playsinline muted loop preload="metadata"></video>
+      <div class="stage-anim">
+        <div class="stage-caption"><span class="stage-step" id="stageStep">The plate is set</span></div>
+        <div class="stage-glow" id="stageGlow"></div>
+        <div class="plate-wrap">
+          <div class="plate-ring" id="plateRing"></div>
+          <img class="dish-img" id="dishImg" src="images/sajji.webp" alt="Roasted Chicken Sajji building up on the plate" />
+        </div>
+        <canvas id="fxCanvas" width="560" height="400"></canvas>
+      </div>
+    </div>
+    <div class="modal-info" id="modalInfo">
+      <h3>Roasted Chicken Sajji</h3>
+      <p>First the roasted chicken lands on the plate, then our masala rains down, then a shower of rice — finished with rising steam, just like at the counter.</p>
+      <div class="mi-price" id="modalPrice">Full • Rs. 1,999</div>
+      <div class="modal-actions">
+        <button class="btn-add-cart" id="modalAdd">＋ Add Full Sajji to Cart</button>
+        <button class="btn-replay" id="modalReplay">↻ Replay</button>
+      </div>
+      <p class="video-note" id="videoNote">Showing the built-in animation. To use your own video instead, save it as <b>assets/sajji-video.mp4</b> next to this page and it will play here automatically.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+/* ================= MENU DATA (real Corevex Bites menu & prices, Rs.) ================= */
+var IMG = {
+  sajji: 'images/sajji.webp',
+  pizza: 'images/pizza.webp',
+  burger: 'images/burger.webp',
+  shawarma: 'images/shawarma.webp'
+};
+var REG = {S:599, M:1099, L:1499, XL:1999};
+var SPEC = {S:699, M:1299, L:1799, XL:2199};
+function specPlus(add){ var o={}; for (var k in SPEC) o[k]=SPEC[k]+add; return o; }
+
+var CATEGORIES = [
+  {id:'sajji', title:'Sajji', tag:'The one we are famous for 🍗', style:'red'},
+  {id:'roasted', title:'Roasted Chicken', tag:'Straight off the roast 🔥', style:''},
+  {id:'pizza', title:'Regular Pizza', tag:'Seven classic flavours 🍕', style:''},
+  {id:'special-pizza', title:'Special Pizza', tag:'Loaded the Corevex Bites way 👑', style:'red'},
+  {id:'burgers', title:'Burgers', tag:'Stacked, sauced, smashed 🍔', style:''},
+  {id:'shawarma', title:'Shawarma', tag:'Wrapped fresh, all day 🌯', style:''},
+  {id:'deals', title:'Deals', tag:'More food, less money 💸', style:'dark'},
+  {id:'rolls', title:'Rolls & Wings', tag:'Crispy, juicy, snacky 🍗', style:''},
+  {id:'pasta', title:'Pasta', tag:'Cheesy comfort bowls 🍝', style:''},
+  {id:'sandwich', title:'Sandwich & Fries', tag:'Golden and loaded 🍟', style:''},
+  {id:'extras', title:'Extras', tag:'The finishing touches ✨', style:''}
+];
+
+var ITEMS = [
+  /* Sajji — variant cards */
+  {id:'sajji-rice', cat:'sajji', name:'Sajji — With Rice', desc:'Slow-roasted chicken sajji served over fragrant masala rice — the full Corevex Bites experience.', img:'menu_pics/Roasted_chicken_sajji_with_rice_7248c324.webp?v=1', badge:'BEST SELLER', sajji:true,
+   sel:{label:'Pick your size', options:[{label:'Quarter', price:599},{label:'Half', price:1199},{label:'Full', price:1999}]}},
+  {id:'sajji-plain', cat:'sajji', name:'Sajji — Without Rice', desc:'The same fire-roasted sajji, served straight with raita and sajji sauce. All chicken, no fillers.', img:'menu_pics/Roasted_chicken_on_platter_49f8d0b1.webp?v=1', sajji:true,
+   sel:{label:'Pick your size', options:[{label:'Quarter', price:499},{label:'Half', price:999},{label:'Full', price:1599}]}},
+  /* Roasted chicken */
+  {id:'platter', cat:'roasted', name:'Corevex Bites Platter', desc:'The full table on one board — sajji, bucket, burger, shawarma, two sauces and a 1.5 litre cold drink.', img:'menu_pics/tastehub_Platter_royal_feast_ddccc3df.webp?v=1', price:3599, badge:'FAMILY FEAST', platter:true,
+   includes:['Roasted Chicken Sajji','Roasted Chicken Bucket','Roasted Chicken Burger','Roasted Chicken Shawarma','2 Types of Sauce','Cold Drink 1.5 Ltr']},
+  {id:'roast-burger', cat:'roasted', name:'Roasted Chicken Burger', desc:'Juicy roasted chicken stacked in a soft bun with our house sauce and fresh crunch.', img:'menu_pics/Roasted_chicken_burger_on_board_313950e1.webp?v=1', price:399},
+  {id:'roast-shawarma', cat:'roasted', name:'Roasted Chicken Shawarma', desc:'Roasted chicken strips wrapped warm with garlic sauce, pickles and fries inside.', img:'menu_pics/Roasted_chicken_shawarma_wrap_abee1d2a.webp?v=1', price:299},
+  {id:'roast-bucket', cat:'roasted', name:'Roasted Chicken Bucket', desc:'A bucket of crispy roasted chicken pieces — built for sharing, rarely shared.', img:'menu_pics/Roasted_chicken_bucket_served_abf15bfa.webp?v=1', price:799, badge:'HOT'},
+  /* Regular pizza */
+  {id:'rp-tikka', cat:'pizza', name:'Chicken Tikka Pizza', desc:'Desi-style tikka chicken, onions and mozzarella on a fresh hand-tossed base.', img:'menu_pics/Chicken_tikka_pizza_6e87910d.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(REG)}},
+  {id:'rp-fajita', cat:'pizza', name:'Chicken Fajita Pizza', desc:'Fajita chicken with capsicum, onions and a gentle smoky kick.', img:'menu_pics/Chicken_fajita_pizza_on_peel_132bf879.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(REG)}},
+  {id:'rp-achari', cat:'pizza', name:'Chicken Achari Pizza', desc:'Tangy achari-spiced chicken for the ones who like a pickle punch.', img:'menu_pics/Chicken_Achari_pizza_on_pan_c7fd814c.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(REG)}},
+  {id:'rp-bbq', cat:'pizza', name:'Chicken BBQ Pizza', desc:'BBQ chicken with sweet-smoky sauce under a blanket of cheese.', img:'menu_pics/Chicken_BBQ_pizza_on_tray_afeb09da.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(REG)}},
+  {id:'rp-supreme', cat:'pizza', name:'Chicken Supreme Pizza', desc:'Loaded chicken supreme — extra toppings, extra cheese, zero regrets.', img:'menu_pics/Chicken_Supreme_Pizza_on_platter_475b0809.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(REG)}, badge:'POPULAR'},
+  {id:'rp-veg', cat:'pizza', name:'Vegetable Pizza', desc:'Garden vegetables, sweetcorn and mozzarella — fresh and fully loaded.', img:'menu_pics/Vegetable_pizza_on_slate_tray_7798cb1a.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(REG)}},
+  {id:'rp-spicy', cat:'pizza', name:'Hot N Spicy Pizza', desc:'Spicy chicken, chillies and a hot sauce drizzle. Handle with care.', img:'menu_pics/Hot_N_Spicy_pizza_on_ad4ef3d5.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(REG)}},
+  /* Special pizza */
+  {id:'sp-special', cat:'special-pizza', name:'Corevex Bites Special Pizza', desc:'Our signature special — the best-selling pizza on the menu, loaded the Corevex Bites way.', img:'menu_pics/Special_pizza_on_black_platter_9999272c.webp?v=1', badge:'BEST SELLER', sel:{label:'Pick your size', options:sizeOpts(SPEC)}},
+  {id:'sp-malai', cat:'special-pizza', name:'Malai Boti Pizza', desc:'Creamy malai boti chunks over a cheesy base — rich, mild and indulgent.', img:'menu_pics/Chicken_malai_boti_pizza_on_2d53707b.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(SPEC)}},
+  {id:'sp-crown', cat:'special-pizza', name:'Crown Crust Pizza', desc:'A crown-style crust stuffed and baked golden around a loaded centre.', img:'menu_pics/Crown_Crust_Pizza_on_slate_2fa44d08.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(SPEC)}},
+  {id:'sp-lazania', cat:'special-pizza', name:'Loaded Lazania Pizza', desc:'Lasagna-style loaded layers on a pizza base. Rs. 200 extra, worth every rupee.', img:'menu_pics/Loaded_lasagna_pizza_baking_2a2e4d1c.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(specPlus(200))}},
+  {id:'sp-kabab', cat:'special-pizza', name:'Kabab Stuffed Pizza', desc:'Stuffed with smoky chicken kabab pieces and double cheese.', img:'menu_pics/Kabab_stuffed_crust_pizza_4552b007.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(SPEC)}},
+  {id:'sp-cheese', cat:'special-pizza', name:'Cheese Lover Pizza', desc:'For the cheese-obsessed — an extra-deep layer of mozzarella pull.', img:'menu_pics/Cheese_Lover_pizza_slice_lifting_42e90cdb.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(SPEC)}},
+  {id:'sp-deepdish', cat:'special-pizza', name:'Deep Dish Pizza', desc:'Thick, deep and fully loaded Chicago-style. Rs. 300 extra for the deep dish base.', img:'menu_pics/Deep_dish_pizza_baking_10b7ded5.webp?v=1', sel:{label:'Pick your size', options:sizeOpts(specPlus(300))}},
+  /* Burgers */
+  {id:'b-ft', cat:'burgers', name:'Corevex Bites Special Burger', desc:'The Corevex Bites special — signature sauce, juicy patty and the full works.', img:'menu_pics/Double-decker_burger_commercial_…_1665bd98.webp?v=1', price:450, badge:'POPULAR'},
+  {id:'b-zinger', cat:'burgers', name:'Zinger Burger', desc:'Crispy fried chicken thigh, crunchy coating, cool mayo in a toasted bun.', img:'menu_pics/Zinger_Burger_on_black_surface_9a135a63.webp?v=1', price:350},
+  {id:'b-cheese', cat:'burgers', name:'Cheese Burger', desc:'A molten cheese slice over a seasoned patty with house sauce.', img:'menu_pics/Loaded_cheese_burger_on_board_c0b45211.webp?v=1', price:450},
+  {id:'b-pizza', cat:'burgers', name:'Pizza Burger', desc:'Burger meets pizza — pizza sauce, cheese and oregano on a loaded patty.', img:'menu_pics/Pizza_burger_with_cheese_pulling_c50b901d.webp?v=1', price:550},
+  {id:'b-patty', cat:'burgers', name:'Patty Burger', desc:'The classic — simple, juicy and straight to the point.', img:'menu_pics/Chicken_patty_burger_on_surface_713e5e90.webp?v=1', price:250},
+  {id:'b-chapli', cat:'burgers', name:'Chapli Burger', desc:'Desi chapli kabab in a bun with chutney and onions. Proper local flavour.', img:'menu_pics/Chapli_burger_on_slate_aed709da.webp?v=1', price:300},
+  /* Shawarma */
+  {id:'s-roasted', cat:'shawarma', name:'Roasted Shawarma', desc:'Our roasted chicken, shaved and wrapped with fries and garlic sauce.', img:'menu_pics/Roasted_shawarma_wrap_cut_diagon…_601afd79.webp?v=1', price:300},
+  {id:'s-chicken', cat:'shawarma', name:'Chicken Shawarma', desc:'The everyday classic — chicken, pickles and sauce in a warm wrap.', img:'menu_pics/Chicken_shawarma_wrap_on_platter_bd87ae60.webp?v=1', price:200},
+  {id:'s-zinger', cat:'shawarma', name:'Zinger Shawarma', desc:'Crispy zinger strips rolled up shawarma-style with a spicy sauce kick.', img:'menu_pics/Zinger_Shawarma_wrap_sliced_2380b868.webp?v=1', price:300},
+  {id:'s-cheese', cat:'shawarma', name:'Chicken Cheese Shawarma', desc:'Chicken shawarma finished with melted cheese in every bite.', img:'menu_pics/Chicken_Cheese_Shawarma_cut_0e9e1df2.webp?v=1', price:350},
+  /* Deals */
+  {id:'deal1', cat:'deals', name:'Deal 1', desc:'1 Zinger Burger • 1 Regular Fries • 1 Regular Pack Drink.', img:'menu_pics/Combo_meal_food_photography_3b43960b.webp?v=1', price:670, deal:true},
+  {id:'deal2', cat:'deals', name:'Deal 2', desc:'1 Small Pizza • 2 Chicken Shawarma • 1 Regular Fries • 1.5 Ltr Drink.', img:'menu_pics/Combo_meal_food_photography_d6953e24.webp?v=1', price:1400, deal:true, badge:'POPULAR'},
+  {id:'deal3', cat:'deals', name:'Deal 3', desc:'1 Medium Pizza • 6 Hot Wings • 1.5 Ltr Drink.', img:'menu_pics/Pizza_and_wings_combo_meal_73ae1ec9.webp?v=1', price:1700, deal:true},
+  {id:'deal4', cat:'deals', name:'Deal 4', desc:'2 Corevex Bites Special Burger • 6 Oven Baked Wings • 1 Loaded Fries • 1.5 Ltr Drink.', img:'menu_pics/Gourmet_combo_meal_food_photography_7d0bfdbc.webp?v=1', price:2080, deal:true},
+  {id:'deal5', cat:'deals', name:'Deal 5', desc:'1 Large Pizza • 1 Zinger Burger • 1 Chicken Shawarma • 1.5 Ltr Drink.', img:'menu_pics/Combo_meal_food_photography_prompt_44b91a2d.webp?v=1', price:2180, deal:true},
+  {id:'deal6', cat:'deals', name:'Deal 6', desc:'1 Large Pizza • 2 Zinger Burger • 6 Hot Wings • 1.5 Ltr Drink.', img:'menu_pics/Family_feast_food_photography_b4447667.webp?v=1', price:2790, deal:true, badge:'FAMILY'},
+  /* Rolls & wings */
+  {id:'r-special', cat:'rolls', name:'Special Roll', desc:'The loaded special roll — generous filling, signature sauces, wrapped tight.', img:'menu_pics/Special_roll_chicken_item_852adc31.webp?v=1', price:900},
+  {id:'r-ovenwings', cat:'rolls', name:'Oven Baked Wings (6 pc)', desc:'Six oven-baked wings, seasoned and roasted till the edges crisp.', img:'menu_pics/Oven_baked_wings_served_on_b2b32b90.webp?v=1', price:500},
+  {id:'r-hotwings', cat:'rolls', name:'Hot Wings (6 pc)', desc:'Six fiery hot wings with our spicy glaze. Napkins recommended.', img:'menu_pics/Hot_wings_with_red_dip_a376b79a.webp?v=1', price:450},
+  {id:'r-drumstick', cat:'rolls', name:'Drumstick', desc:'One golden, juicy chicken drumstick — the perfect add-on.', img:'menu_pics/Crispy_chicken_drumstick_on_plate_69565cfd.webp?v=1', price:200},
+  {id:'r-nuggets', cat:'rolls', name:'Nuggets (6 pc)', desc:'Six crispy chicken nuggets, golden outside and tender inside.', img:'menu_pics/Chicken_nuggets_on_plate_518b330d.webp?v=1', price:360},
+  {id:'r-zingerroll', cat:'rolls', name:'Zinger Roll', desc:'Crispy zinger strips rolled in a soft paratha-style wrap.', img:'menu_pics/Zinger_roll_on_dark_slate_5d7f439e.webp?v=1', price:500},
+  {id:'r-chickenroll', cat:'rolls', name:'Chicken Roll', desc:'Classic chicken roll with onions, chutney and a warm flaky wrap.', img:'menu_pics/Chicken_roll_on_platter_4bdd6d2c.webp?v=1', price:400},
+  /* Pasta */
+  {id:'p-cheese', cat:'pasta', name:'Cheese Pasta', desc:'Penne folded through a rich, molten cheese sauce.', img:'menu_pics/Oven_baked_cheese_pasta_8f202350.webp?v=1', price:800},
+  {id:'p-alfredo', cat:'pasta', name:'Alfredo Pasta', desc:'Creamy white alfredo sauce with chicken and herbs.', img:'menu_pics/Alfredo_pasta_with_chicken_771c54df.webp?v=1', price:700},
+  {id:'p-zingo', cat:'pasta', name:'Zingo Pasta', desc:'Our zingo-style pasta — crispy chicken over saucy, spicy penne.', img:'menu_pics/Zingo_Pasta_in_baking_dish_7910a2a0.webp?v=1', price:900, badge:'POPULAR'},
+  /* Sandwich & fries */
+  {id:'sf-chsand', cat:'sandwich', name:'Chicken Sandwich', desc:'Grilled chicken sandwich with fresh salad and house sauce.', img:'menu_pics/Chicken_sandwich_on_wooden_board_c861449c.webp?v=1', price:600},
+  {id:'sf-grill', cat:'sandwich', name:'Grill Sandwich', desc:'Triple-layer grilled sandwich, golden and fully loaded.', img:'menu_pics/Grill_sandwich_cut_and_stacked_2bde998f.webp?v=1', price:650},
+  {id:'sf-pizzafries', cat:'sandwich', name:'Pizza Fries', desc:'Fries baked pizza-style — sauce, cheese and toppings all over.', img:'menu_pics/Pizza_fries_in_skillet_95bfe21c.webp?v=1', price:800},
+  {id:'sf-regfries', cat:'sandwich', name:'Regular Fries', desc:'Golden, salted and crispy — the side that goes with everything.', img:'menu_pics/French_fries_and_ketchup_91a92206.webp?v=1', price:250},
+  {id:'sf-loadedfries', cat:'sandwich', name:'Loaded Fries', desc:'Fries loaded with cheese sauce, chicken chunks and jalapeño kick.', img:'menu_pics/Loaded_fries_on_black_platter_d773ca71.webp?v=1', price:650, badge:'POPULAR'},
+  /* Extras */
+  {id:'x-drink', cat:'extras', name:'Drink Pack', desc:'Chilled soft drink pack to wash it all down.', img:'menu_pics/Cola_drink_pack_commercial_photo…_16a8e239.webp?v=1', price:80},
+  {id:'x-raita', cat:'extras', name:'Raita', desc:'Cool mint raita — the sajji\u2019s best friend.', img:'menu_pics/Bowl_of_raita_with_garnish_0201651b.webp?v=1', price:50},
+  {id:'x-sajjisauce', cat:'extras', name:'Sajji Sauce', desc:'Extra pot of our signature sajji sauce.', img:'menu_pics/Sajji_sauce_in_bowl_110b5f52.webp?v=1', price:80},
+  {id:'x-dip', cat:'extras', name:'Corevex Bites Special Dip Sauce', desc:'The house special dip — creamy, tangy and a little bit secret.', img:'menu_pics/Special_dip_sauce_in_bowl_652cabb7.webp?v=1', price:80, badge:'RS. 80'}
+];
+function sizeOpts(map){ return Object.keys(map).map(function(k){ return {label:k, price:map[k]}; }); }
+
+var POPULAR = [
+  {item:'sajji-rice', variant:'Full', label:'Sajji (With Rice)', price:1999},
+  {item:'sp-special', variant:'XL', label:'Special Pizza', price:2199},
+  {item:'platter', variant:'', label:'Corevex Bites Platter', price:3599},
+  {item:'b-zinger', variant:'', label:'Zinger Burger', price:350},
+  {item:'roast-bucket', variant:'', label:'Roasted Bucket', price:799},
+  {item:'b-ft', variant:'', label:'Corevex Bites Special Burger', price:450},
+  {item:'deal2', variant:'', label:'Deal 2', price:1400},
+  {item:'sf-loadedfries', variant:'', label:'Loaded Fries', price:650}
+];
+function byId(id){ for (var i=0;i<ITEMS.length;i++) if (ITEMS[i].id===id) return ITEMS[i]; return null; }
+function fmt(n){ return 'Rs. ' + n.toLocaleString('en-PK'); }
+
+/* ================= RENDER ================= */
+var selState = {}; /* itemId -> selected option index */
+function currentOpt(item){
+  if (!item.sel) return null;
+  var i = selState[item.id] || 0;
+  return item.sel.options[i];
+}
+function currentPrice(item){ var o = currentOpt(item); return o ? o.price : item.price; }
+
+function cardHTML(item){
+  var h = '<article class="card' + (item.platter ? ' platter-card' : '') + (item.deal ? ' deal-card' : '') + '" data-name="' + item.name.toLowerCase() + '" data-item="' + item.id + '">';
+  h += '<div class="card-photo">' + (item.badge ? '<span class="card-badge' + (item.id==='sajji-rice' || item.id==='sp-special' ? ' red' : '') + '">' + item.badge + '</span>' : '') +
+       '<img loading="lazy" src="' + (IMG[item.img] || item.img) + '" alt="' + item.name + ' at Corevex Bites" /></div>';
+  h += '<div class="card-body"><h3>' + item.name + '</h3><p class="card-desc">' + item.desc + '</p>';
+  if (item.includes) h += '<div class="platter-includes">' + item.includes.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>';
+  if (item.sel){
+    h += '<div class="variant-row"><div class="variant-label">' + item.sel.label + '</div><div class="seg" data-seg="' + item.id + '">' +
+      item.sel.options.map(function(o, i){ return '<button data-opt="' + i + '" class="' + (i===0 ? 'on' : '') + '">' + o.label + ' • ' + o.price.toLocaleString('en-PK') + '</button>'; }).join('') + '</div></div>';
+  }
+  h += '<div class="card-foot"><div class="price"><small>Rs.</small><span data-price="' + item.id + '">' + currentPrice(item).toLocaleString('en-PK') + '</span></div>' +
+       '<button class="add-btn" data-add="' + item.id + '" aria-label="Add ' + item.name + ' to cart">+</button></div>';
+  h += '</div></article>';
+  return h;
+}
+
+var root = document.getElementById('sectionsRoot');
+CATEGORIES.forEach(function(cat){
+  var items = ITEMS.filter(function(i){ return i.cat === cat.id; });
+  if (!items.length) return;
+  var sec = document.createElement('section');
+  sec.className = 'section'; sec.id = 'cat-' + cat.id; sec.dataset.cat = cat.id;
+  sec.innerHTML = '<div class="cat-banner ' + cat.style + '"><h2>' + cat.title + '</h2><span class="banner-tag">' + cat.tag + '</span></div>' +
+    '<div class="grid">' + items.map(cardHTML).join('') + '</div>';
+  root.appendChild(sec);
+});
+
+/* Popular track */
+var popTrack = document.getElementById('popTrack');
+popTrack.innerHTML = POPULAR.map(function(p){
+  var item = byId(p.item);
+  return '<div class="pop-item"><div class="pop-photo"><span class="pop-badge">POPULAR</span>' +
+    '<img loading="lazy" src="' + (IMG[item.img] || item.img) + '" alt="' + item.name + '" /></div>' +
+    '<button class="pop-add" data-popadd="' + p.item + '" data-variant="' + p.variant + '" data-price="' + p.price + '" aria-label="Add ' + item.name + '">+</button>' +
+    '<h3>' + item.name + '</h3>' + (p.variant ? '<div class="pop-variant">' + p.variant + '</div>' : '') +
+    '<div class="pop-price">' + fmt(p.price) + '</div></div>';
+}).join('');
+
+/* Category pills */
+var catBar = document.getElementById('catBar');
+var pillDefs = [{id:'popular', title:'Popular'}].concat(CATEGORIES);
+catBar.innerHTML = pillDefs.map(function(c, i){
+  return '<button class="cat-pill' + (i===0 ? ' on' : '') + '" data-pill="' + c.id + '">' + c.title + '</button>';
+}).join('');
+catBar.addEventListener('click', function(e){
+  var b = e.target.closest('[data-pill]'); if (!b) return;
+  document.getElementById('cat-' + b.dataset.pill).scrollIntoView({behavior:'smooth'});
+});
+var spy = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (en.isIntersecting){
+      var id = en.target.id.replace('cat-','');
+      document.querySelectorAll('.cat-pill').forEach(function(p){ p.classList.toggle('on', p.dataset.pill === id); });
+    }
+  });
+}, {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.section').forEach(function(s){ spy.observe(s); });
+
+/* Segmented selectors (event delegation) */
+document.addEventListener('click', function(e){
+  var segBtn = e.target.closest('[data-seg] button');
+  if (segBtn){
+    var seg = segBtn.parentElement, id = seg.dataset.seg;
+    selState[id] = parseInt(segBtn.dataset.opt, 10);
+    seg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b === segBtn); });
+    var item = byId(id);
+    document.querySelectorAll('[data-price="' + id + '"]').forEach(function(el){ el.textContent = currentPrice(item).toLocaleString('en-PK'); });
+    return;
+  }
+  var addBtn = e.target.closest('[data-add]');
+  if (addBtn){ addToCart(addBtn.dataset.add, addBtn); flashBtn(addBtn); return; }
+  var popBtn = e.target.closest('[data-popadd]');
+  if (popBtn){
+    var it = byId(popBtn.dataset.popadd);
+    addLine(it, popBtn.dataset.variant, parseInt(popBtn.dataset.price, 10), popBtn);
+    return;
+  }
+  var watchBtn = e.target.closest('[data-watch]');
+  if (watchBtn){ openSajji(watchBtn.dataset.watch); return; }
+  var scrollBtn = e.target.closest('[data-scrollto]');
+  if (scrollBtn){ document.getElementById(scrollBtn.dataset.scrollto).scrollIntoView({behavior:'smooth'}); }
+});
+function flashBtn(btn){ btn.classList.add('added'); btn.textContent = '✓'; setTimeout(function(){ btn.classList.remove('added'); btn.textContent = '+'; }, 900); }
+
+/* ================= CART (saved in this browser) ================= */
+var CART_KEY = 'tastehub_cart_v1';
+var cart = [];
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || localStorage.getItem('tastehub_cart_v1') || '[]'); } catch(e){ cart = []; }
+function saveCart(){ try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch(e){} }
+function addToCart(itemId, sourceEl){
+  var item = byId(itemId); if (!item) return;
+  var opt = currentOpt(item);
+  addLine(item, opt ? opt.label : '', currentPrice(item), sourceEl);
+}
+function addLine(item, variant, price, sourceEl){
+  var key = item.id + '|' + variant;
+  var line = null;
+  for (var i=0;i<cart.length;i++) if (cart[i].key === key) line = cart[i];
+  if (line) line.qty++;
+  else cart.push({key:key, id:item.id, name:item.name, variant:variant, price:price, img:item.img, qty:1});
+  saveCart(); renderCart();
+  flyTToCart(sourceEl);
+}
+
+function flyTToCart(sourceEl){
+  var startX = window.innerWidth / 2;
+  var startY = window.innerHeight / 2;
+  if (sourceEl && sourceEl.getBoundingClientRect){
+    var srcRect = sourceEl.getBoundingClientRect();
+    startX = srcRect.left + srcRect.width / 2;
+    startY = srcRect.top + srcRect.height / 2;
+  }
+
+  var targetCart = document.getElementById('fabCart');
+  var headerCart = document.getElementById('cartBtn');
+  var destEl = (targetCart && targetCart.classList.contains('show')) ? targetCart : (headerCart || targetCart);
+  var targetRect = destEl ? destEl.getBoundingClientRect() : { width:0, height:0, left: window.innerWidth/2, top: window.innerHeight - 45 };
+  var endX = targetRect.width ? (targetRect.left + targetRect.width / 2) : (window.innerWidth / 2);
+  var endY = targetRect.height ? (targetRect.top + targetRect.height / 2) : (window.innerHeight - 45);
+
+  var fly = document.createElement('div');
+  fly.className = 'flying-t-icon';
+  fly.innerHTML = '<img src="images/taste-hub-logo.webp" width="26" height="26" style="object-fit:contain; filter:drop-shadow(0 2px 8px rgba(246,196,83,.8));" />';
+
+  fly.style.left = (startX - 21) + 'px';
+  fly.style.top = (startY - 21) + 'px';
+  document.body.appendChild(fly);
+
+  // Parabolic arc peak
+  var deltaX = endX - startX;
+  var deltaY = endY - startY;
+  var arcHeight = Math.max(65, Math.min(190, Math.abs(deltaX) * 0.38 + 45));
+  var midX = startX + deltaX * 0.45 + (deltaX > 0 ? -28 : 28);
+  var midY = Math.min(startY, endY) - arcHeight;
+
+  // Stardust trail interval during flight
+  var trailInterval = setInterval(function(){
+    if (!fly.parentNode){ clearInterval(trailInterval); return; }
+    var rect = fly.getBoundingClientRect();
+    var sp = document.createElement('div');
+    sp.className = 't-sparkle-trail';
+    sp.style.left = (rect.left + rect.width / 2) + 'px';
+    sp.style.top = (rect.top + rect.height / 2) + 'px';
+    document.body.appendChild(sp);
+    setTimeout(function(){ sp.remove(); }, 600);
+  }, 55);
+
+  if (fly.animate){
+    var keyframes = [
+      { transform: 'translate(0px, 0px) scale(0.35) rotate(-20deg)', opacity: 0 },
+      { transform: 'translate(0px, -24px) scale(1.38) rotate(-10deg)', opacity: 1, offset: 0.14 },
+      { transform: 'translate(' + (midX - startX) + 'px, ' + (midY - startY) + 'px) scale(1.2) rotate(16deg)', opacity: 0.98, offset: 0.48 },
+      { transform: 'translate(' + (deltaX * 0.82) + 'px, ' + (deltaY * 0.82) + 'px) scale(0.78) rotate(8deg)', opacity: 0.96, offset: 0.78 },
+      { transform: 'translate(' + (deltaX * 0.95) + 'px, ' + (deltaY * 0.95) + 'px) scale(0.42) rotate(2deg)', opacity: 0.9, offset: 0.92 },
+      { transform: 'translate(' + deltaX + 'px, ' + deltaY + 'px) scale(0.12) rotate(0deg)', opacity: 0 }
+    ];
+
+    var anim = fly.animate(keyframes, {
+      duration: 950,
+      easing: 'cubic-bezier(0.22, 0.85, 0.32, 1)'
+    });
+
+    anim.onfinish = function(){
+      clearInterval(trailInterval);
+      fly.remove();
+      triggerCartImpact(destEl, endX, endY);
+    };
+  } else {
+    setTimeout(function(){
+      clearInterval(trailInterval);
+      fly.remove();
+      triggerCartImpact(destEl, endX, endY);
+    }, 950);
+  }
+}
+
+function triggerCartImpact(destEl, x, y){
+  if (!destEl) return;
+
+  var rect = destEl.getBoundingClientRect();
+  var cx = (x !== undefined) ? x : (rect.left + rect.width / 2);
+  var cy = (y !== undefined) ? y : (rect.top + rect.height / 2);
+
+  // 1. Cart pop bounce animation
+  destEl.classList.remove('cart-pop');
+  void destEl.offsetWidth;
+  destEl.classList.add('cart-pop');
+
+  var fab = document.getElementById('fabCart');
+  if (fab && fab !== destEl){
+    fab.classList.remove('cart-pop');
+    void fab.offsetWidth;
+    fab.classList.add('cart-pop');
+  }
+
+  // 2. Golden Shockwave ring
+  var shock = document.createElement('div');
+  shock.className = 'cart-shockwave';
+  shock.style.left = cx + 'px';
+  shock.style.top = cy + 'px';
+  var shockSize = Math.max(46, Math.min(90, rect.width * 0.65));
+  shock.style.width = shockSize + 'px';
+  shock.style.height = shockSize + 'px';
+  document.body.appendChild(shock);
+  setTimeout(function(){ shock.remove(); }, 550);
+
+  // 3. Floating +1 gold badge
+  var plusOne = document.createElement('div');
+  plusOne.className = 'cart-plus-one';
+  plusOne.textContent = '+1';
+  plusOne.style.left = cx + 'px';
+  plusOne.style.top = (cy - (rect.height ? rect.height / 2 : 20)) + 'px';
+  document.body.appendChild(plusOne);
+  setTimeout(function(){ plusOne.remove(); }, 650);
+
+  // 4. Sparkle burst around impact (6 radiant sparks)
+  for (var i = 0; i < 6; i++){
+    (function(idx){
+      var sp = document.createElement('div');
+      sp.className = 't-sparkle-trail';
+      sp.style.left = cx + 'px';
+      sp.style.top = cy + 'px';
+      document.body.appendChild(sp);
+      var angle = (idx * 60) * Math.PI / 180;
+      var dist = 24 + Math.random() * 16;
+      if (sp.animate){
+        sp.animate([
+          { transform: 'translate(-50%,-50%) scale(1.4)', opacity: 1 },
+          { transform: 'translate(' + (-50 + Math.cos(angle)*dist) + '%, ' + (-50 + Math.sin(angle)*dist) + '%) scale(0.1)', opacity: 0 }
+        ], { duration: 420, easing: 'ease-out' }).onfinish = function(){ sp.remove(); };
+      } else {
+        setTimeout(function(){ sp.remove(); }, 400);
+      }
+    })(i);
+  }
+
+  bumpCart();
+}
+
+function cartTotal(){ return cart.reduce(function(s,l){ return s + l.price * l.qty; }, 0); }
+function cartQty(){ return cart.reduce(function(s,l){ return s + l.qty; }, 0); }
+function renderCart(){
+  var wrap = document.getElementById('cartItems');
+  var q = cartQty(), t = cartTotal();
+  var countEl = document.getElementById('cartCount');
+  countEl.textContent = q;
+  countEl.style.display = q ? 'grid' : 'none';
+  document.getElementById('fabCart').classList.toggle('show', q > 0);
+  document.getElementById('fabText').textContent = 'View Cart • ' + q + ' • Rs ' + t.toLocaleString('en-PK');
+  document.getElementById('cartTotal').textContent = 'Rs ' + t.toLocaleString('en-PK');
+  var waBtn = document.getElementById('waOrder');
+  waBtn.disabled = cart.length === 0;
+  waBtn.textContent = q > 0 ? ('Send Order on WhatsApp • ' + q + (q === 1 ? ' Item' : ' Items') + ' (Rs ' + t.toLocaleString('en-PK') + ')') : 'Send Order on WhatsApp';
+  if (!cart.length){
+    wrap.innerHTML = '<div class="cart-empty">Cart is empty. Add something tasty.</div>';
+    return;
+  }
+  wrap.innerHTML = cart.map(function(l, i){
+    return '<div class="cart-line">' +
+      '<div class="cart-line-main"><h4>' + l.name + (l.variant ? ' (' + l.variant + ')' : '') + '</h4>' +
+      '<div class="cart-line-sub"><span class="line-price">Rs ' + l.price.toLocaleString('en-PK') + '</span>' +
+      '<button class="cart-remove-btn" data-remove="' + i + '" aria-label="Delete item" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></button></div></div>' +
+      '<div class="qty"><button data-dec="' + i + '" aria-label="Decrease">−</button><b>' + l.qty + '</b><button data-inc="' + i + '" aria-label="Increase">+</button></div></div>';
+  }).join('');
+}
+document.getElementById('cartItems').addEventListener('click', function(e){
+  var inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), rem = e.target.closest('[data-remove]');
+  if (inc){ cart[+inc.dataset.inc].qty++; }
+  else if (dec){ var i = +dec.dataset.dec; cart[i].qty--; if (cart[i].qty <= 0) cart.splice(i,1); }
+  else if (rem){ cart.splice(+rem.dataset.remove, 1); }
+  else return;
+  saveCart(); renderCart();
+});
+function bumpCart(){
+  var c = document.getElementById('cartCount');
+  c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+}
+var drawer = document.getElementById('cartDrawer'), overlay = document.getElementById('overlay');
+function openCart(){ drawer.classList.add('open'); overlay.classList.add('show'); document.body.style.overflow = 'hidden'; }
+function closeCart(){ drawer.classList.remove('open'); overlay.classList.remove('show'); document.body.style.overflow = ''; }
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('fabCart').addEventListener('click', openCart);
+document.getElementById('cartClose').addEventListener('click', closeCart);
+overlay.addEventListener('click', closeCart);
+
+/* Pakistani phone number auto-formatting: 03XX-XXXXXXX */
+var phoneInput = document.getElementById('customerPhone');
+if (phoneInput){
+  phoneInput.addEventListener('input', function(){
+    var raw = this.value.replace(/\D/g, '');
+    if (raw.startsWith('923')) raw = '0' + raw.substring(2);
+    if (raw.length > 11) raw = raw.substring(0, 11);
+    if (raw.length > 4){
+      this.value = raw.substring(0, 4) + '-' + raw.substring(4);
+    } else {
+      this.value = raw;
+    }
+  });
+  phoneInput.addEventListener('keydown', function(e){
+    if (e.key === 'Backspace' && this.value.length === 5 && this.value.endsWith('-')){
+      this.value = this.value.slice(0, 4);
+    }
+  });
+}
+
+document.getElementById('waOrder').addEventListener('click', function(){
+  if (!cart.length) return;
+  var customerName = document.getElementById('customerName').value.trim();
+  var customerPhone = document.getElementById('customerPhone').value.trim();
+  var orderNote = document.getElementById('orderNote') ? document.getElementById('orderNote').value.trim() : '';
+
+  if (!customerName || !customerPhone){
+    showToast('Please enter your name and mobile number.');
+    (!customerName ? document.getElementById('customerName') : document.getElementById('customerPhone')).focus();
+    return;
+  }
+  var rawPhone = customerPhone.replace(/\D/g, '');
+  if (!/^03\d{9}$/.test(rawPhone)){
+    showToast('Please enter a valid Pakistani mobile number (03XX-XXXXXXX).');
+    document.getElementById('customerPhone').focus();
+    return;
+  }
+
+  var lines = [
+    'Assalam-o-Alaikum Corevex Bites! I want to place an order:',
+    '',
+    'Name: ' + customerName,
+    'Phone: ' + customerPhone
+  ];
+  if (orderNote) lines.push('Note: ' + orderNote);
+  lines.push('');
+  cart.forEach(function(l){
+    lines.push('• ' + l.qty + ' × ' + l.name + (l.variant ? ' (' + l.variant + ')' : '') + ' — ' + fmt(l.price * l.qty));
+  });
+  lines.push('', 'Total: ' + fmt(cartTotal()), 'Delivery: FREE');
+  window.open('https://wa.me/923088020784?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+});
+renderCart();
+
+/* Toast */
+var toastTimer = null;
+function showToast(html){
+  var t = document.getElementById('toast');
+  t.innerHTML = html; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+/* ================= SEARCH ================= */
+var searchInput = document.getElementById('searchInput');
+var placeholders = ['Try "Sajji"…', 'Try "Zinger Burger"…', 'Try "Corevex Bites Special Pizza"…', 'Try "Loaded Fries"…', 'Try "Deal 2"…', 'Try "Malai Boti"…'];
+var phIdx = 0;
+setInterval(function(){
+  if (document.activeElement === searchInput || searchInput.value) return;
+  phIdx = (phIdx + 1) % placeholders.length;
+  searchInput.placeholder = placeholders[phIdx];
+}, 2600);
+function applySearch(){
+  var q = searchInput.value.trim().toLowerCase();
+  document.getElementById('searchClear').style.display = q ? 'block' : 'none';
+  var anyVisible = false;
+  document.querySelectorAll('#sectionsRoot .section').forEach(function(sec){
+    var visible = 0;
+    sec.querySelectorAll('.card').forEach(function(card){
+      var hit = !q || (card.dataset.name + ' ' + (card.querySelector('.card-desc') ? card.querySelector('.card-desc').textContent.toLowerCase() : '')).indexOf(q) !== -1;
+      card.style.display = hit ? '' : 'none';
+      if (hit) visible++;
+    });
+    sec.style.display = visible ? '' : 'none';
+    if (visible) anyVisible = true;
+  });
+  document.getElementById('cat-popular').style.display = q ? 'none' : '';
+  document.getElementById('noResults').classList.toggle('show', q && !anyVisible);
+}
+searchInput.addEventListener('input', applySearch);
+var clearBtn = document.getElementById('clearSearchBtn');
+if (clearBtn){ clearBtn.addEventListener('click', function(){ searchInput.value = ''; applySearch(); searchInput.focus(); }); }
+document.getElementById('searchClear').addEventListener('click', function(){
+  searchInput.value = ''; applySearch(); searchInput.focus();
+});
+
+/* ================= HERO CAROUSEL (8s Video Synchronized) ================= */
+var slides = document.querySelectorAll('.hero-slide');
+var dotsWrap = document.getElementById('heroDots');
+var heroIdx = 0, heroTimer = null;
+
+slides.forEach(function(_, i){
+  var d = document.createElement('button');
+  if (i === 0) d.className = 'on';
+  d.setAttribute('aria-label', 'Slide ' + (i + 1));
+  d.addEventListener('click', function(){ goSlide(i); });
+  dotsWrap.appendChild(d);
+});
+
+function goSlide(i){
+  heroIdx = (i + slides.length) % slides.length;
+  slides.forEach(function(s, j){
+    var isActive = (j === heroIdx);
+    s.classList.toggle('active', isActive);
+    var v = s.querySelector('video');
+    if (v){
+      if (isActive){
+        if (v.preload !== 'auto'){
+          v.preload = 'auto';
+          try { v.load(); } catch(e){}
+        }
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){});
+      } else {
+        try { v.pause(); } catch(e){}
+      }
+    }
+  });
+
+  // Silently buffer next slide video in advance so transition is instant
+  var nextIdx = (heroIdx + 1) % slides.length;
+  var nextV = slides[nextIdx].querySelector('video');
+  if (nextV && nextV.preload !== 'auto'){
+    nextV.preload = 'auto';
+    try { nextV.load(); } catch(e){}
+  }
+
+  dotsWrap.querySelectorAll('button').forEach(function(d, j){
+    d.classList.toggle('on', j === heroIdx);
+  });
+  var prog = document.getElementById('heroProgressFill');
+  if (prog){ prog.classList.remove('running'); void prog.offsetWidth; prog.classList.add('running'); }
+  restartHero();
+}
+
+function restartHero(){
+  if (heroTimer) clearTimeout(heroTimer);
+  // Auto loop: 8 seconds per video
+  heroTimer = setTimeout(function(){
+    goSlide(heroIdx + 1);
+  }, 8000);
+}
+
+// When active video reaches the end (8s), advance immediately
+slides.forEach(function(s, idx){
+  var v = s.querySelector('video');
+  if (v){
+    v.addEventListener('ended', function(){
+      if (heroIdx === idx){
+        goSlide(heroIdx + 1);
+      }
+    });
+  }
+});
+
+document.getElementById('heroPrev').addEventListener('click', function(){ goSlide(heroIdx - 1); });
+document.getElementById('heroNext').addEventListener('click', function(){ goSlide(heroIdx + 1); });
+
+// Start Slide 0 video immediately on page load
+goSlide(0);</script>
+<script>
+/* ================= SAJJI BUILD ANIMATION =================
+   Original canvas/CSS animation in the layer-by-layer style:
+   plate → chicken drops → masala rains → rice rains → steam → name + price.
+   If assets/sajji-video.mp4 exists next to this page, it plays instead. */
+var sajjiModal = document.getElementById('sajjiModal');
+var sajjiStage = document.getElementById('sajjiStage');
+var sajjiVideo = document.getElementById('sajjiVideo');
+var plateRing = document.getElementById('plateRing');
+var dishImg = document.getElementById('dishImg');
+var stageStep = document.getElementById('stageStep');
+var stageGlow = document.getElementById('stageGlow');
+var modalInfo = document.getElementById('modalInfo');
+var fx = document.getElementById('fxCanvas');
+var fxCtx = fx.getContext('2d');
+var animTimers = [], rafId = null, particles = [], steamPuffs = [], animStart = 0;
+var videoReady = false, sajjiCtxItem = null;
+
+function fitCanvas(){
+  var r = sajjiStage.getBoundingClientRect();
+  fx.width = Math.max(300, Math.round(r.width));
+  fx.height = Math.max(260, Math.round(r.height));
+}
+/* Check for the owner's own video without ever requesting it as a page
+   asset: a plain fetch resolves quietly whether or not the file exists. */
+(function probeVideo(){
+  if (!window.fetch) return;
+  fetch('assets/sajji-video.mp4', { method:'HEAD' }).then(function(r){
+    if (r.ok){
+      videoReady = true;
+      sajjiVideo.src = 'assets/sajji-video.mp4';
+      document.getElementById('videoNote').innerHTML = 'Playing your video from <b>assets/sajji-video.mp4</b>. Remove that file to switch back to the built-in animation.';
+    }
+  }).catch(function(){ videoReady = false; });
+})();
+
+function setStep(text){
+  stageStep.classList.remove('show');
+  setTimeout(function(){ stageStep.textContent = text; stageStep.classList.add('show'); }, 180);
+}
+function later(fn, ms){ animTimers.push(setTimeout(fn, ms)); }
+function clearAnim(){
+  animTimers.forEach(clearTimeout); animTimers = [];
+  if (rafId) cancelAnimationFrame(rafId); rafId = null;
+  particles = []; steamPuffs = [];
+  fxCtx.clearRect(0, 0, fx.width, fx.height);
+}
+function spawnMasala(n){
+  for (var i = 0; i < n; i++){
+    particles.push({ type:'masala', x: fx.width * (0.28 + Math.random() * 0.44), y: -10 - Math.random() * 130,
+      vx:(Math.random() - .5) * .6, vy: 1.6 + Math.random() * 2.4, r: 1.4 + Math.random() * 2.6,
+      rot: Math.random() * Math.PI, vr:(Math.random() - .5) * .2,
+      color: ['#FC9809','#E11B22','#F5B81F','#C1440E','#FFD48E'][Math.floor(Math.random() * 5)], life: 1 });
+  }
+}
+function spawnRice(n){
+  for (var i = 0; i < n; i++){
+    particles.push({ type:'rice', x: fx.width * (0.30 + Math.random() * 0.40), y: -10 - Math.random() * 150,
+      vx:(Math.random() - .5) * .5, vy: 1.3 + Math.random() * 2.0, r: 2.6 + Math.random() * 2.2,
+      rot: Math.random() * Math.PI, vr:(Math.random() - .5) * .16, color:'#FFF6E3', life: 1 });
+  }
+}
+function spawnSteam(){
+  for (var i = 0; i < 3; i++){
+    steamPuffs.push({ x: fx.width * (0.36 + Math.random() * 0.28), y: fx.height * 0.52, r: 9 + Math.random() * 12,
+      vy: .55 + Math.random() * .5, drift:(Math.random() - .5) * .3, life: 1 });
+  }
+}
+function fxLoop(){
+  var now = performance.now();
+  var t = (now - animStart) / 1000;
+  fxCtx.clearRect(0, 0, fx.width, fx.height);
+  var targetY = fx.height * 0.60;
+  /* particles */
+  particles = particles.filter(function(p){ return p.life > 0; });
+  particles.forEach(function(p){
+    p.x += p.vx; p.y += p.vy; p.vy += 0.015; p.rot += p.vr;
+    if (p.y > targetY - Math.random() * 26){ p.y = targetY - Math.random() * 10; p.vy = 0; p.vx = 0; p.life -= 0.012; }
+    fxCtx.save(); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot); fxCtx.globalAlpha = Math.max(0, p.life);
+    fxCtx.fillStyle = p.color;
+    if (p.type === 'rice'){ fxCtx.beginPath(); fxCtx.ellipse(0, 0, p.r, p.r * 0.36, 0, 0, Math.PI * 2); fxCtx.fill(); }
+    else { fxCtx.beginPath(); fxCtx.arc(0, 0, p.r, 0, Math.PI * 2); fxCtx.fill(); }
+    fxCtx.restore();
+  });
+  /* steam */
+  if (t > 5.4 && steamPuffs.length < 26 && Math.random() < 0.3) spawnSteam();
+  steamPuffs = steamPuffs.filter(function(s){ return s.life > 0; });
+  steamPuffs.forEach(function(s){
+    s.y -= s.vy; s.x += s.drift + Math.sin((now / 600) + s.r) * .25; s.r += .22; s.life -= 0.006;
+    var g = fxCtx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+    g.addColorStop(0, 'rgba(255,250,240,' + (0.20 * s.life) + ')');
+    g.addColorStop(1, 'rgba(255,250,240,0)');
+    fxCtx.fillStyle = g;
+    fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); fxCtx.fill();
+  });
+  if (sajjiModal.classList.contains('open')) rafId = requestAnimationFrame(fxLoop);
+}
+function playSajjiAnim(){
+  clearAnim();
+  fitCanvas();
+  plateRing.classList.remove('in');
+  dishImg.classList.remove('drop', 'settled');
+  stageGlow.classList.remove('on');
+  modalInfo.classList.remove('reveal');
+  void plateRing.offsetWidth;
+  animStart = performance.now();
+  setStep('Step 1 — The plate is set');
+  plateRing.classList.add('in');
+  later(function(){
+    setStep('Step 2 — The roasted chicken lands');
+    dishImg.classList.add('drop');
+    stageGlow.classList.add('on');
+  }, 800);
+  later(function(){
+    setStep('Step 3 — Masala rains down');
+    var count = 0;
+    var iv = setInterval(function(){ spawnMasala(16); if (++count > 9) clearInterval(iv); }, 130);
+    animTimers.push(iv);
+  }, 1900);
+  later(function(){
+    setStep('Step 4 — A shower of rice');
+    var count = 0;
+    var iv = setInterval(function(){ spawnRice(13); if (++count > 10) clearInterval(iv); }, 130);
+    animTimers.push(iv);
+  }, 3600);
+  later(function(){
+    setStep('Step 5 — Steam rises. Ready!');
+    dishImg.classList.add('settled');
+  }, 5400);
+  later(function(){ modalInfo.classList.add('reveal'); }, 5900);
+  fxLoop();
+}
+function openSajji(itemId){
+  var item = byId(itemId) || byId('sajji-rice');
+  sajjiCtxItem = item;
+  var opt = currentOpt(item);
+  var variant = opt ? opt.label : 'Full';
+  var price = opt ? opt.price : 1999;
+  document.getElementById('modalPrice').textContent = variant + ' • ' + fmt(price);
+  document.getElementById('modalAdd').textContent = '＋ Add ' + variant + ' Sajji to Cart';
+  sajjiModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (videoReady){
+    sajjiStage.classList.add('has-video');
+    sajjiVideo.currentTime = 0;
+    var pr = sajjiVideo.play(); if (pr && pr.catch) pr.catch(function(){});
+    modalInfo.classList.add('reveal');
+  } else {
+    sajjiStage.classList.remove('has-video');
+    playSajjiAnim();
+  }
+}
+function closeSajji(){
+  sajjiModal.classList.remove('open');
+  document.body.style.overflow = '';
+  clearAnim();
+  try { sajjiVideo.pause(); } catch(e){}
+}
+document.getElementById('sajjiClose').addEventListener('click', closeSajji);
+document.getElementById('sajjiBackdrop').addEventListener('click', closeSajji);
+document.getElementById('modalReplay').addEventListener('click', function(){
+  if (videoReady){ sajjiVideo.currentTime = 0; var pr = sajjiVideo.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  else playSajjiAnim();
+});
+document.getElementById('modalAdd').addEventListener('click', function(){
+  if (sajjiCtxItem) addToCart(sajjiCtxItem.id, document.getElementById('modalAdd'));
+  closeSajji(); openCart();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){ closeSajji(); closeCart(); }
+});
+</script>
+
+<script>
+/* ================= POLISH + ACCESSIBILITY ================= */
+(function(){
+  var progress = document.getElementById('scrollProgress');
+  var backTop = document.getElementById('backTop');
+  function updateScrollUI(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progress.style.width = pct + '%';
+    backTop.classList.toggle('visible', window.scrollY > 520);
+  }
+  window.addEventListener('scroll', updateScrollUI, {passive:true});
+  window.addEventListener('resize', updateScrollUI);
+  backTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  updateScrollUI();
+
+  // Pause the hero carousel while the visitor is interacting with the page.
+  // Hero video rotates smoothly every 8 seconds in a continuous loop
+
+  // Restore body scrolling correctly when either overlay is closed.
+  var originalCloseCart = window.closeCart;
+  if (typeof originalCloseCart === 'function'){
+    window.closeCart = function(){
+      originalCloseCart();
+      if (!document.getElementById('sajjiModal').classList.contains('open')) document.body.style.overflow = '';
+    };
+  }
+
+  // Interactive Smiley Arrow Face Animation
+  var devLink = document.querySelector('.dev-smiley-link');
+  var mouthPath = document.getElementById('devMouthPath');
+  var mouthHead = document.getElementById('devMouthHead');
+  if (devLink && mouthPath){
+    var defaultMouth = 'M 2 25 Q 32 10 54 17';
+    var smileMouth   = 'M 2 13 Q 30 30 54 16';
+    var defaultHead  = 'M 45 10 L 54 17 L 46 24';
+    var smileHead    = 'M 45 10 L 54 16 L 46 22';
+    function setFaceSmile(smile){
+      mouthPath.setAttribute('d', smile ? smileMouth : defaultMouth);
+      if (mouthHead) mouthHead.setAttribute('d', smile ? smileHead : defaultHead);
+    }
+    devLink.addEventListener('mouseenter', function(){ setFaceSmile(true); });
+    devLink.addEventListener('mouseleave', function(){ setFaceSmile(false); });
+    devLink.addEventListener('touchstart', function(){ setFaceSmile(true); }, {passive:true});
+    devLink.addEventListener('touchend', function(){ setTimeout(function(){ setFaceSmile(false); }, 1400); }, {passive:true});
+  }
+})();
+</script>
+
+</body>
+</html>

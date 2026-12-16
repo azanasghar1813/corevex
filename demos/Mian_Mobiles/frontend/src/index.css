@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-slate-950, #0b0f19);
+    color: var(--color-slate-100, #f1f5f9);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  #root {
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border: none;
+  }
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* 80mm Thermal Receipt Print Specific Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #thermal-receipt-printable,
+  #thermal-receipt-printable * {
+    visibility: visible;
+  }
+
+  #thermal-receipt-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 76mm !important;
+    margin: 0 !important;
+    padding: 4mm 2mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}
+
+/* Receipt Screen View Preview */
+.receipt-paper {
+  width: 74mm !important;
+  max-width: 74mm !important;
+  min-height: 120mm;
+  margin: 0 auto !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+  font-family: 'JetBrains Mono', 'Courier New', Courier, monospace !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+  padding: 14px 10px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 4px !important;
+  box-sizing: border-box !important;
+}
+
+.receipt-divider {
+  border-top: 1px dashed #4b5563;
+  margin: 6px 0;
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.5px solid #111827;
+  font-size: 10.5px;
+}
+
+.receipt-table th {
+  border: 1.5px solid #111827;
+  padding: 4px 4px;
+  background-color: #f3f4f6;
+  font-weight: 700;
+  text-align: left;
+}
+
+.receipt-table td {
+  border: 1px solid #111827;
+  padding: 4px 4px;
+  vertical-align: top;
+}
+
+/* Subtle glow and glass styles */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ========================================================
+   LIGHT MODE THEME
+   High-Contrast Executive Retail POS Palette & Crisp Styling
+   Strictly scoped under html.light — Dark Mode is 100% untouched
+   ======================================================== */
+html.light {
+  color-scheme: light;
+
+  /* Executive Light Palette Tokens */
+  --color-slate-950: #F3F6F9; /* Main page background */
+  --color-slate-900: #FFFFFF; /* Cards and panel surfaces */
+  --color-slate-800: #F8FAFC; /* Subtle card headers / sub-surfaces */
+  --color-slate-700: #DCE5EC; /* Subtle clean borders */
+  --color-slate-600: #94A3B8; /* Muted borders & accents */
+  --color-slate-500: #65778A; /* Secondary text & placeholders */
+  --color-slate-400: #475569; /* Secondary labels */
+  --color-slate-300: #293845; /* Body text */
+  --color-slate-200: #172B3A; /* Headings and primary text */
+  --color-slate-100: #172B3A; /* Main text */
+
+  /* Primary Action Green Tokens */
+  --color-emerald-400: #079669;
+  --color-emerald-500: #079669;
+  --color-emerald-600: #05825B;
+  --color-teal-700: #123C42;
+  --color-teal-800: #0E3035;
+}
+
+html.light body,
+html.light #root,
+html.light .app-container {
+  background-color: #F3F6F9 !important;
+  color: #172B3A !important;
+}
+
+/* Light Mode Cards & Surfaces */
+html.light .pos-card,
+html.light .bg-slate-900,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/60 {
+  background-color: #FFFFFF !important;
+  border-color: #DCE5EC !important;
+  box-shadow: 0 4px 16px rgba(20, 45, 60, 0.07) !important;
+  color: #172B3A;
+}
+
+/* Header in Light Mode */
+html.light header.bg-slate-900 {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #DCE5EC !important;
+  box-shadow: 0 2px 8px rgba(20, 45, 60, 0.04) !important;
+}
+
+html.light header .border-slate-800\/80,
+html.light header .border-slate-800 {
+  border-color: #DCE5EC !important;
+}
+
+/* Navigation Row in Light Mode */
+html.light nav.bg-slate-900\/60,
+html.light .pos-nav-bar {
+  background-color: #123C42 !important;
+  border-bottom: 1px solid #0E3035 !important;
+}
+
+html.light nav button:not(.bg-emerald-500):not(.active-nav-tab) {
+  color: #FFFFFF !important;
+}
+
+html.light nav button:not(.bg-emerald-500):not(.active-nav-tab):hover {
+  background-color: #1A4F57 !important;
+  color: #FFFFFF !important;
+}
+
+html.light nav button.bg-emerald-500,
+html.light nav button.active-nav-tab {
+  background-color: #079669 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(7, 150, 105, 0.3) !important;
+}
+
+html.light nav button.bg-emerald-500 *,
+html.light nav button.active-nav-tab * {
+  color: #FFFFFF !important;
+}
+
+/* Counter Switcher & Badges in Top Header */
+html.light .counter-pill {
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCE5EC !important;
+  color: #172B3A !important;
+}
+
+html.light .theme-pill {
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCE5EC !important;
+  color: #172B3A !important;
+}
+
+html.light .theme-pill span {
+  color: #172B3A !important;
+  font-weight: 700 !important;
+}
+
+html.light .lan-pill {
+  background-color: #E4F7EF !important;
+  border: 1px solid #A7F3D0 !important;
+  color: #079669 !important;
+}
+
+html.light .lan-pill * {
+  color: #079669 !important;
+}
+
+html.light .user-pill {
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCE5EC !important;
+  color: #172B3A !important;
+}
+
+/* Barcode Scanner Box in Light Mode */
+html.light .pos-search-box {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid #10B981 !important;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.12) !important;
+}
+
+html.light .pos-search-box:focus-within {
+  border-color: #079669 !important;
+  box-shadow: 0 0 0 3px rgba(7, 150, 105, 0.2) !important;
+}
+
+html.light .pos-search-box input,
+html.light input.pos-scan-input {
+  background-color: transparent !important;
+  color: #172B3A !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html.light .pos-search-box input:focus,
+html.light input.pos-scan-input:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html.light .pos-search-box input::placeholder,
+html.light input.pos-scan-input::placeholder {
+  color: #65778A !important;
+  font-weight: 500 !important;
+}
+
+/* Cart & Data Table Header in Light Mode */
+html.light .pos-table-header,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/80 {
+  background-color: #F8FAFC !important;
+  border-color: #DCE5EC !important;
+}
+
+html.light .pos-table-header div,
+html.light .bg-slate-950\/60 > div,
+html.light .bg-slate-950\/80 th {
+  color: #65778A !important;
+  font-weight: 700 !important;
+}
+
+/* Cart Row hover and dividers */
+html.light .divide-slate-800\/60 > div {
+  border-color: #DCE5EC !important;
+}
+
+html.light .divide-slate-800\/60 > div:hover {
+  background-color: #F8FAFC !important;
+}
+
+/* Quantity stepper container in table */
+html.light .qty-stepper {
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCE5EC !important;
+}
+
+html.light .qty-stepper button {
+  color: #65778A !important;
+}
+
+html.light .qty-stepper button:hover {
+  background-color: #F1F5F9 !important;
+  color: #172B3A !important;
+}
+
+html.light .qty-stepper span {
+  color: #172B3A !important;
+}
+
+/* Light mode input fields & selects */
+html.light input:not([type="checkbox"]):not([type="radio"]):not(.pos-scan-input),
+html.light select,
+html.light textarea {
+  background-color: #FFFFFF !important;
+  color: #172B3A !important;
+  border: 1.5px solid #DCE5EC !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+  font-weight: 500;
+}
+
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+  border-color: #079669 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(7, 150, 105, 0.18) !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #65778A !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+}
+
+/* Payment Method Buttons in Light Mode */
+html.light .pos-payment-btn {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid #DCE5EC !important;
+  color: #172B3A !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 2px rgba(20, 45, 60, 0.03) !important;
+}
+
+html.light .pos-payment-btn:hover:not(.is-selected) {
+  background-color: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+}
+
+html.light .pos-payment-btn.is-selected {
+  background-color: #E4F7EF !important;
+  border: 2px solid #079669 !important;
+  color: #065F46 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(7, 150, 105, 0.15) !important;
+}
+
+html.light .pos-payment-btn.is-selected svg {
+  color: #079669 !important;
+}
+
+/* Summary Numbers & Total in Light Mode */
+html.light .pos-total-amount,
+html.light .text-2xl.text-emerald-400 {
+  color: #079669 !important;
+  font-weight: 900 !important;
+}
+
+/* Pay & Print Button in Light Mode */
+html.light .pos-pay-print-btn,
+html.light button.bg-gradient-to-r.from-emerald-500 {
+  background: #079669 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(7, 150, 105, 0.3) !important;
+  font-weight: 800 !important;
+}
+
+html.light .pos-pay-print-btn:hover:not(:disabled),
+html.light button.bg-gradient-to-r.from-emerald-500:hover:not(:disabled) {
+  background: #06835B !important;
+}
+
+html.light .pos-pay-print-btn *,
+html.light button.bg-gradient-to-r.from-emerald-500 * {
+  color: #FFFFFF !important;
+}
+
+/* Modals in Light Mode */
+html.light .bg-slate-900.border-slate-800 {
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCE5EC !important;
+  box-shadow: 0 20px 40px -8px rgba(20, 45, 60, 0.18) !important;
+}
+
+/* Cart Footer Shortcuts */
+html.light .pos-footer-bar {
+  background-color: #F8FAFC !important;
+  border-top: 1px solid #DCE5EC !important;
+  color: #65778A !important;
+}
+
+html.light .pos-shortcut-badge {
+  background-color: #EBF1F6 !important;
+  border: 1px solid #DCE5EC !important;
+  color: #172B3A !important;
+}
+
+/* Text overrides in Light Mode containers */
+html.light .text-white:not(button):not(button *):not([class*="bg-emerald"]):not([class*="bg-blue"]):not([class*="bg-rose"]):not([class*="bg-amber"]):not([class*="badge-white"]):not(.active-nav-tab):not(.active-nav-tab *) {
+  color: #172B3A !important;
+}
+
+html.light .text-slate-100 {
+  color: #172B3A !important;
+}
+
+html.light .text-slate-200 {
+  color: #172B3A !important;
+}
+
+html.light .text-slate-300 {
+  color: #293845 !important;
+}
+
+html.light .text-slate-400 {
+  color: #65778A !important;
+}
+
+html.light .text-slate-500 {
+  color: #65778A !important;
+}
+
+/* Light Mode Scrollbars */
+html.light ::-webkit-scrollbar-track {
+  background: #F3F6F9;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #DCE5EC;
+  border-radius: 4px;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+/* Glass styling in light mode */
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #DCE5EC !important;
+  box-shadow: 0 8px 24px -4px rgba(20, 45, 60, 0.08) !important;
+}
+
+html.light .glass-card {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid #DCE5EC !important;
+  box-shadow: 0 4px 14px rgba(20, 45, 60, 0.06) !important;
+}
+
+

@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+/* Crisp Modern Light Theme */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F6F4;
+  --surface: #FFFFFF;
+  --surface2: #EDF1ED;
+  --text: #111814;
+  --dim: #5E6B61;
+  --border: #DCE3DC;
+  --accent: #65A30D;
+  --accent-strong: #3F6212;
+  --profit: #4D7C0F;
+  --loss: #DC2626;
+  --amber: #D97706;
+  --hero-bg: #F5E8D5;
+  --hero-text: #1F1812;
+  --hero-dim: #6E5A47;
+  --hero-lime: #2F6B12;
+  --hero-box: rgba(31, 24, 18, 0.06);
+  --hero-track: rgba(31, 24, 18, 0.14);
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0F0C;
+  --surface: #1C2420;
+  --surface2: #232D27;
+  --text: #EEF3EE;
+  --dim: #9AA99E;
+  --border: #2E3A32;
+  --accent: #65A30D;
+  --accent-strong: #B6F09C;
+  --profit: #A3E635;
+  --loss: #F87171;
+  --amber: #F5B544;
+  --hero-bg: #060807;
+  --hero-text: #F4F7F2;
+  --hero-dim: #8FA393;
+  --hero-lime: #B6F09C;
+  --hero-box: rgba(255, 255, 255, 0.07);
+  --hero-track: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+}

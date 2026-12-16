@@ -32,5 +32,20 @@ dist-ssr
 # Vercel
 .vercel
 
-.vercel
-.env*
+# Python / Flutter / Mobile / Electron build artifacts
+.venv/
+.dart_tool/
+build/
+release/
+dist-sh-pos/
+*.apk
+*.exe
+*.dmg
+*.AppImage
+
+# Runtime uploads, temp & local databases
+temp_uploads/
+storage/
+*.sqlite
+*.sqlite3
+*.db

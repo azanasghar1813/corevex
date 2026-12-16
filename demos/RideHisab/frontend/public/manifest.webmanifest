@@ -1,0 +1,17 @@
+{
+  "name": "RideHisab — Bike Profit Tracker",
+  "short_name": "RideHisab",
+  "description": "Bike ride earnings, per-ride profit/loss, petrol and daily expense tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#F5E8D5",
+  "icons": [
+    {
+      "src": "/icon.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
