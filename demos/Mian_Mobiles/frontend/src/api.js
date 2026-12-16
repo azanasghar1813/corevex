@@ -1,5 +1,5 @@
 // API Helper with authentication headers and error handling
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'https://app.corevex.tech/mian-mobiles/api';
 
 export function getToken() {
   return localStorage.getItem('mian_mobiles_token');

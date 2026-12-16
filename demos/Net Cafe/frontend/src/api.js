@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Add a request interceptor to include the admin token
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api'
+  baseURL: import.meta.env.VITE_API_URL || 'https://app.corevex.tech/net-cafe/api'
 });
 
 api.interceptors.request.use(

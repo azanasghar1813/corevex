@@ -286,33 +286,43 @@ export default function DemoPortal() {
                 key={demo.id}
                 className="rounded-2xl bg-slate-900/65 border border-white/10 backdrop-blur-md overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:border-emerald-500/40 transition-all duration-200 shadow-xl shadow-black/30"
               >
-                {/* Miniature UI Preview */}
-                <div className={`h-28 p-3 bg-gradient-to-br ${grad} border-b border-white/10 flex flex-col justify-between`}>
-                  <div className="flex items-center justify-between opacity-80">
-                    <div className="flex gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                {/* Miniature UI Preview (Real screenshot if present in /demo-previews/<id>.png, else UI mockup) */}
+                <div className={`relative h-36 bg-gradient-to-br ${grad} border-b border-white/10 overflow-hidden`}>
+                  <div className="h-full p-3 flex flex-col justify-between">
+                    <div className="flex items-center justify-between opacity-80">
+                      <div className="flex gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                      </div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">
+                        {demo.category}
+                      </span>
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">
-                      {demo.category}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-5 gap-2">
-                    <div className="col-span-3 rounded-lg bg-black/45 border border-white/10 p-2 space-y-1.5">
-                      <div className="h-1.5 w-2/3 rounded bg-white/25" />
-                      <div className="grid grid-cols-3 gap-1">
-                        <span className="h-3 rounded bg-emerald-500/25 border border-emerald-400/30" />
-                        <span className="h-3 rounded bg-emerald-500/25 border border-emerald-400/30" />
-                        <span className="h-3 rounded bg-emerald-500/25 border border-emerald-400/30" />
+                    <div className="grid grid-cols-5 gap-2">
+                      <div className="col-span-3 rounded-lg bg-black/45 border border-white/10 p-2 space-y-1.5">
+                        <div className="h-1.5 w-2/3 rounded bg-white/25" />
+                        <div className="grid grid-cols-3 gap-1">
+                          <span className="h-3 rounded bg-emerald-500/25 border border-emerald-400/30" />
+                          <span className="h-3 rounded bg-emerald-500/25 border border-emerald-400/30" />
+                          <span className="h-3 rounded bg-emerald-500/25 border border-emerald-400/30" />
+                        </div>
+                      </div>
+                      <div className="col-span-2 rounded-lg bg-black/45 border border-white/10 p-2 space-y-1.5">
+                        <div className="h-1.5 w-4/5 rounded bg-emerald-400/45" />
+                        <div className="h-1.5 w-3/5 rounded bg-white/20" />
+                        <div className="h-1.5 w-3/4 rounded bg-white/15" />
                       </div>
                     </div>
-                    <div className="col-span-2 rounded-lg bg-black/45 border border-white/10 p-2 space-y-1.5">
-                      <div className="h-1.5 w-4/5 rounded bg-emerald-400/45" />
-                      <div className="h-1.5 w-3/5 rounded bg-white/20" />
-                      <div className="h-1.5 w-3/4 rounded bg-white/15" />
-                    </div>
                   </div>
+                  <img
+                    src={`/demo-previews/${demo.id}.png`}
+                    alt={demo.name}
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                    className="absolute inset-0 w-full h-full object-cover object-top"
+                  />
                 </div>
 
                 {/* Card Body */}

@@ -44,7 +44,8 @@ export interface GetAllResponse {
 }
 
 async function callAction<TReq, TRes>(name: string, args: TReq): Promise<TRes> {
-  const res = await fetch(`/api/actions/${name}`, {
+  const apiBase = import.meta.env.VITE_API_URL || "https://app.corevex.tech/ridehisab/api";
+  const res = await fetch(`${apiBase}/actions/${name}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(args),
