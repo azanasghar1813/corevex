@@ -376,9 +376,22 @@ app.post('/api/admin/verify', pinLimiter, hubJson, (req, res) => {
   });
 });
 
-// Serve Corevex Demo Hub Portal UI
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve Corevex Demo Hub Portal UI with no-store on HTML so updates apply immediately without hard reload
+app.use(
+  express.static(path.join(__dirname, 'public'), {
+    setHeaders(res, filePath) {
+      if (filePath.endsWith('.html')) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        res.setHeader('Pragma', 'no-cache');
+        res.setHeader('Expires', '0');
+      }
+    },
+  })
+);
 app.get('/', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
