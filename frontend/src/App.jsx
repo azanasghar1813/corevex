@@ -14,6 +14,7 @@ import Work from './pages/Work';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import DemoPortal from './pages/DemoPortal';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -38,6 +39,8 @@ export default function App() {
           <Route path="/products" element={<Navigate to="/work" replace />} />
           <Route path="/products/:slug" element={<ProductDetails />} />
           <Route path="/work" element={<Work />} />
+          <Route path="/demos" element={<DemoPortal />} />
+          <Route path="/demo-portal" element={<Navigate to="/demos" replace />} />
           <Route path="/portfolio" element={<Work />} />
           <Route path="/services" element={<Navigate to="/work" replace />} />
           <Route path="/contact" element={<Contact />} />

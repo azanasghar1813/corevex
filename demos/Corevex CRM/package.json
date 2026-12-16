@@ -10,7 +10,8 @@
     "dev": "concurrently -k -p \"[{name}]\" -n \"Vite,Electron\" -c \"cyan,magenta\" \"npm run dev:vite\" \"wait-on http://localhost:5173 && npm run dev:electron\"",
     "build:vite": "vite build",
     "build:electron": "electron-builder --win",
-    "build": "npm run build:vite && npm run build:electron"
+    "build:all": "npm run build:vite && npm run build:electron",
+    "build": "vite build"
   },
   "dependencies": {
     "countries-list": "^3.4.0",

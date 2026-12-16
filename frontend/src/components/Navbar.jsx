@@ -22,6 +22,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Work', path: '/work' },
+    { name: 'Demos', path: '/demos' },
     { name: 'About', path: '/about' },
     { name: 'Contact', path: '/contact' }
   ];
