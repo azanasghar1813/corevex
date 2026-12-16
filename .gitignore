@@ -40,8 +40,14 @@ release/
 dist-sh-pos/
 *.apk
 *.exe
+*.dll
+*.asar
+*.pak
+*.so
+*.dylib
 *.dmg
 *.AppImage
+bin/
 
 # Runtime uploads, temp & local databases
 temp_uploads/
