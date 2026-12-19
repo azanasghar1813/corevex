@@ -91,7 +91,7 @@ export default function About() {
             <div className="w-full max-w-[380px] p-8 rounded-3xl glass-panel border border-white/10 relative overflow-hidden flex flex-col items-center text-center">
               <div className="w-40 h-40 relative mb-6">
                 <img
-                  src="/assets/hacker-logo.png"
+                  src="/assets/hacker-logo.webp"
                   alt="Engineering Studio"
                   className="w-full h-full object-contain filter drop-shadow-[0_0_20px_rgba(59,130,246,0.3)]"
                 />

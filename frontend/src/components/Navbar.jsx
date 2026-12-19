@@ -40,7 +40,7 @@ export default function Navbar() {
         <Link to="/" className="flex items-center gap-3 group">
           <div className="relative w-8 h-8 flex items-center justify-center">
             <img
-              src="/assets/logo.png"
+              src="/assets/logo.webp"
               alt="Corevex"
               className="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(59,130,246,0.6)] group-hover:scale-105 transition-transform"
             />

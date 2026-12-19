@@ -17,11 +17,11 @@ export const productsData = {
       { title: 'Hardware Compatibility', desc: 'ESC/POS thermal printers, barcode scanners, and cash drawers.' }
     ],
     images: [
-      '/assets/showcase/mobile-pos/POS.png',
-      '/assets/showcase/restaurant-pos/Dark theme/POS.png',
-      '/assets/showcase/mobile-pos/Dashboard.png',
-      '/assets/showcase/mobile-pos/Barcode SCAN.png',
-      '/assets/showcase/mobile-pos/Sales.png'
+      '/assets/showcase/mobile-pos/POS.webp',
+      '/assets/showcase/restaurant-pos/Dark theme/POS.webp',
+      '/assets/showcase/mobile-pos/Dashboard.webp',
+      '/assets/showcase/mobile-pos/Barcode SCAN.webp',
+      '/assets/showcase/mobile-pos/Sales.webp'
     ],
     showcaseKey: 'mobile-pos',
     price: 'Pricing will be provided on demand'
@@ -41,10 +41,10 @@ export const productsData = {
       { title: 'Batch & Barcode Audit', desc: 'High-speed SKU scanning with batch and expiration tracking.' }
     ],
     images: [
-      '/assets/showcase/mobile-pos/Inventory.png',
-      '/assets/showcase/mobile-pos/Add Produts.png',
-      '/assets/showcase/mobile-pos/Supplier & Purchase.png',
-      '/assets/showcase/restaurant-pos/Dark theme/Products.png'
+      '/assets/showcase/mobile-pos/Inventory.webp',
+      '/assets/showcase/mobile-pos/Add Produts.webp',
+      '/assets/showcase/mobile-pos/Supplier & Purchase.webp',
+      '/assets/showcase/restaurant-pos/Dark theme/Products.webp'
     ],
     showcaseKey: 'mobile-pos',
     price: 'Pricing will be provided on demand'
@@ -64,11 +64,11 @@ export const productsData = {
       { title: 'Ingredient-Level Recipe Costing', desc: 'Automated raw inventory deduction with every completed order.' }
     ],
     images: [
-      '/assets/showcase/restaurant-pos/Dark theme/POS.png',
-      '/assets/showcase/restaurant-pos/Light Theme/POS.png',
-      '/assets/showcase/restaurant-pos/Dark theme/Dashboard.png',
-      '/assets/showcase/restaurant-pos/Light Theme/Dashboard.png',
-      '/assets/showcase/restaurant-pos/Dark theme/Order History.png'
+      '/assets/showcase/restaurant-pos/Dark theme/POS.webp',
+      '/assets/showcase/restaurant-pos/Light Theme/POS.webp',
+      '/assets/showcase/restaurant-pos/Dark theme/Dashboard.webp',
+      '/assets/showcase/restaurant-pos/Light Theme/Dashboard.webp',
+      '/assets/showcase/restaurant-pos/Dark theme/Order History.webp'
     ],
     showcaseKey: 'restaurant-pos',
     price: 'Pricing will be provided on demand'
@@ -88,13 +88,13 @@ export const productsData = {
       { title: 'Udhaar Khata & Cash Flow Ledger', desc: 'Track customer credit balances, daily cash drawer shifts, and categorized shop expenses.' }
     ],
     images: [
-      '/assets/showcase/netcafe-pos/Dashboard.png',
-      '/assets/showcase/netcafe-pos/Gaming Management.png',
-      '/assets/showcase/netcafe-pos/Services POS.png',
-      '/assets/showcase/netcafe-pos/Customers.png',
-      '/assets/showcase/netcafe-pos/Accounts.png',
-      '/assets/showcase/netcafe-pos/Daily Reports.png',
-      '/assets/showcase/netcafe-pos/Monthly Reports.png'
+      '/assets/showcase/netcafe-pos/Dashboard.webp',
+      '/assets/showcase/netcafe-pos/Gaming Management.webp',
+      '/assets/showcase/netcafe-pos/Services POS.webp',
+      '/assets/showcase/netcafe-pos/Customers.webp',
+      '/assets/showcase/netcafe-pos/Accounts.webp',
+      '/assets/showcase/netcafe-pos/Daily Reports.webp',
+      '/assets/showcase/netcafe-pos/Monthly Reports.webp'
     ],
     showcaseKey: 'netcafe-pos',
     price: 'Pricing will be provided on demand'
@@ -143,12 +143,12 @@ export const productsData = {
     longDescription: 'A comprehensive suite designed for clothing stores, electronics shops, and supermarkets. Manage the entire lifecycle from supplier purchase to customer sale, while tracking daily expenses and generating profound profitability reports.',
     features: ['Supplier & vendor management', 'Granular inventory tracking', 'Comprehensive sales & purchase reports', 'Daily expense tracking', 'Customer loyalty programs', 'Profit margin analysis'],
     images: [
-      '/assets/showcase/mobile-pos/POS.png',
-      '/assets/showcase/mobile-pos/Dashboard.png',
-      '/assets/showcase/mobile-pos/Phone IMEI.png',
-      '/assets/showcase/mobile-pos/IMEI Warranty check.png',
-      '/assets/showcase/mobile-pos/Barcode SCAN.png',
-      '/assets/showcase/mobile-pos/Inventory.png'
+      '/assets/showcase/mobile-pos/POS.webp',
+      '/assets/showcase/mobile-pos/Dashboard.webp',
+      '/assets/showcase/mobile-pos/Phone IMEI.webp',
+      '/assets/showcase/mobile-pos/IMEI Warranty check.webp',
+      '/assets/showcase/mobile-pos/Barcode SCAN.webp',
+      '/assets/showcase/mobile-pos/Inventory.webp'
     ],
     showcaseKey: 'mobile-pos',
     price: 'Pricing will be provided on demand'
@@ -264,14 +264,14 @@ export const productsData = {
       { title: 'Integrated Invoicing & Quotations', desc: 'Turn won deals directly into GST/VAT compliant PDF tax invoices in seconds.' }
     ],
     images: [
-      '/assets/showcase/corevex-crm/Dashboard.png',
-      '/assets/showcase/corevex-crm/Leads Pipeline.png',
-      '/assets/showcase/corevex-crm/Customer Directory.png',
-      '/assets/showcase/corevex-crm/Deals Pipeline.png',
-      '/assets/showcase/corevex-crm/Task Management.png',
-      '/assets/showcase/corevex-crm/Product Catalogue.png',
-      '/assets/showcase/corevex-crm/Tax Invoicing.png',
-      '/assets/showcase/corevex-crm/Analytics Reports.png'
+      '/assets/showcase/corevex-crm/Dashboard.webp',
+      '/assets/showcase/corevex-crm/Leads Pipeline.webp',
+      '/assets/showcase/corevex-crm/Customer Directory.webp',
+      '/assets/showcase/corevex-crm/Deals Pipeline.webp',
+      '/assets/showcase/corevex-crm/Task Management.webp',
+      '/assets/showcase/corevex-crm/Product Catalogue.webp',
+      '/assets/showcase/corevex-crm/Tax Invoicing.webp',
+      '/assets/showcase/corevex-crm/Analytics Reports.webp'
     ],
     showcaseKey: 'corevex-crm',
     price: 'Pricing will be provided on demand'
@@ -314,12 +314,12 @@ export const productsData = {
     longDescription: 'Bring your restaurant online. Show off your delicious menu, allow customers to order directly for delivery or pickup, and manage deals and offers from a simple dashboard. Integrates perfectly with our POS system.',
     features: ['Interactive Digital Menu', 'Online Cart & Ordering', 'WhatsApp Ordering Integration', 'Deals & Offers Engine', 'Multiple Branch Support', 'Delivery Radius Checking'],
     images: [
-      '/assets/showcase/food-website/Main.png',
-      '/assets/showcase/food-website/Menu.png',
-      '/assets/showcase/food-website/Admin Panel/Admin.png',
-      '/assets/showcase/food-website/Cart.png',
-      '/assets/showcase/food-website/Deals.png',
-      '/assets/showcase/food-website/Checkout.png'
+      '/assets/showcase/food-website/Main.webp',
+      '/assets/showcase/food-website/Menu.webp',
+      '/assets/showcase/food-website/Admin Panel/Admin.webp',
+      '/assets/showcase/food-website/Cart.webp',
+      '/assets/showcase/food-website/Deals.webp',
+      '/assets/showcase/food-website/Checkout.webp'
     ],
     showcaseKey: 'food-website',
     price: 'Custom Pricing'

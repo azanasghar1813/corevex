@@ -13,7 +13,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3">
-              <img src="/assets/logo.png" alt="Corevex" className="w-8 h-8 object-contain" />
+              <img src="/assets/logo.webp" alt="Corevex" className="w-8 h-8 object-contain" />
               <span className="text-xl font-bold tracking-[0.2em] uppercase font-['Space_Grotesk'] text-white">
                 COREVE<span className="text-blue-500">X</span>
               </span>

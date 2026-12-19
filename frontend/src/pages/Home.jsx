@@ -163,7 +163,7 @@ export default function Home() {
                   className="relative w-full max-w-[500px] aspect-[1376/768]"
                 >
                   <img
-                    src="/assets/laptop-right.png"
+                    src="/assets/laptop-right.webp"
                     alt="Corevex POS Laptop"
                     className="w-full h-full object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.7)]"
                   />
