@@ -1,12 +1,13 @@
-# AURELLE — Haute Parfumerie (Demo)
+# VELOCE AUTOMOBILI — Modena (Demo)
 
-An original luxury perfume demo website in a black + gold Parisian style.
-Built as a client demo — all imagery is original, generated for this site.
+An original luxury electric grand tourer demo website in a warm
+ivory + charcoal + bronze editorial style. Built as a client demo —
+all imagery is original, generated for this site.
 
 ## Files
 
 - `index.html` — the whole site in one file (HTML + CSS + JS inline)
-- `images/` — 9 original product/lifestyle photos (WebP)
+- `images/` — 10 original car photos (WebP)
 
 ## Run locally
 
@@ -25,4 +26,5 @@ exact typography (the site still works offline with fallback fonts).
 
 - The contact/WhatsApp details on the page are placeholders — replace them
   with real ones before showing it as a production site.
-- The shopping bag and newsletter form are front-end demos (no backend).
+- The configurator prices are indicative, and the private-drive booking
+  form is a front-end demo (no backend, no data is sent).

@@ -3,944 +3,1306 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<meta name="description" content="AURELLE — Haute parfumerie from Paris. Extraits de parfum macerated 180 days in French Limousin oak." />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>AURELLE — Haute Parfumerie · Paris</title>
+<title>Veloce Automobili — The Art of Quiet Speed</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#060505;
-    --bg-2:#0b0908;
-    --panel:#100d0b;
-    --line:rgba(201,168,106,.28);
-    --line-soft:rgba(255,255,255,.08);
-    --gold:#c9a86a;
-    --gold-bright:#e8c987;
-    --gold-deep:#8a6d35;
-    --cream:#f3ecdf;
-    --cream-dim:#cfc6b4;
-    --muted:#9a917f;
-    --serif:"Cormorant Garamond",Georgia,serif;
-    --sans:"Jost",system-ui,sans-serif;
+    --bg:#f4f1ec; --bg2:#edeae3; --card:#fbfaf7;
+    --ink:#22262b; --ink2:#4a4f57; --mut:#8b8d89;
+    --line:rgba(34,38,43,.14); --line2:rgba(34,38,43,.08);
+    --bronze:#9a6b3f; --bronze2:#b3854f;
+    --dark:#26292e; --dark2:#2e3238;
+    --darkline:rgba(244,241,236,.14);
+    --serif:"Playfair Display",Georgia,serif;
+    --sans:"Manrope",-apple-system,"Segoe UI",sans-serif;
+    --wrap:1340px;
   }
-  *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  html,body{overflow-x:hidden}
-  body{
-    margin:0;background:var(--bg);color:var(--cream);
-    font-family:var(--sans);font-weight:300;line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;padding:0}
+  ul{list-style:none}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
-  button{font-family:var(--sans);cursor:pointer;color:inherit;background:none;border:none}
-  button,[role="button"],a.btn,input{min-height:2.75rem}
-  ::selection{background:var(--gold);color:#0a0805}
-  .wrap{width:min(1240px,calc(100% - 3rem));margin-inline:auto}
-  @media(max-width:640px){.wrap{width:calc(100% - 2.5rem)}}
+  button{font-family:var(--sans);cursor:pointer;background:none;border:none;color:inherit}
+  button,[role="button"],select,summary,input,textarea{ min-height:2.25rem; }
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4.5vw,56px)}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+  .sec-head{display:flex;align-items:center;gap:18px;padding-top:clamp(64px,9vw,120px)}
+  .sec-head .num{color:var(--bronze);font-size:12px;font-weight:800;letter-spacing:.18em}
+  .sec-head .rule{width:56px;height:1px;background:var(--ink);opacity:.35}
+  .sec-head .side{margin-left:auto;color:var(--mut);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+  .h-display{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em}
+  .h-display em{font-style:italic;font-weight:400}
+  .lead{color:var(--ink2);font-size:clamp(15px,1.35vw,17.5px);line-height:1.65}
+  .small-note{color:var(--mut);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 
-  .kicker{
-    font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
-    color:var(--gold);font-weight:500;display:flex;align-items:center;gap:1rem;
-  }
-  .kicker::after{content:"";height:1px;width:52px;background:linear-gradient(90deg,var(--gold),transparent)}
-  .kicker.center{justify-content:center}
-  .kicker.center::before{content:"";height:1px;width:52px;background:linear-gradient(-90deg,var(--gold),transparent)}
-  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
-  .display{font-size:clamp(2.35rem,6vw,4.6rem);letter-spacing:.01em;text-transform:uppercase}
-  .display em{font-style:italic;text-transform:none;color:var(--gold-bright);font-weight:400}
-  .section-title{font-size:clamp(2.1rem,4.4vw,3.4rem);text-transform:uppercase;letter-spacing:.02em}
-  .section-title em{font-style:italic;text-transform:none;color:var(--gold-bright);font-weight:400}
-  .lede{color:var(--cream-dim);font-size:1.02rem;max-width:46ch}
-  .btn{
-    display:inline-flex;align-items:center;gap:1.1rem;
-    border:1px solid var(--gold);color:var(--cream);
-    padding:.85rem 1.6rem;font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;
-    background:linear-gradient(120deg,rgba(201,168,106,.16),rgba(201,168,106,.03));
-    transition:background .3s,color .3s,transform .3s;white-space:nowrap;
-  }
-  .btn .arr{color:var(--gold-bright);border-left:1px solid var(--line);padding-left:1.1rem;font-size:1rem;letter-spacing:0}
-  .btn:hover{background:var(--gold);color:#0d0a06}
-  .btn:hover .arr{color:#0d0a06;border-color:rgba(0,0,0,.25)}
-  .btn.solid{background:var(--gold);color:#0d0a06;border-color:var(--gold)}
-  .btn.solid:hover{background:var(--gold-bright)}
-  .link-under{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--cream);border-bottom:1px solid var(--gold);padding-bottom:.35rem;align-self:center}
-  .link-under:hover{color:var(--gold-bright)}
+  /* ---------- header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s,box-shadow .35s}
+  header.scrolled{background:rgba(244,241,236,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line2)}
+  .progress{position:absolute;top:0;left:0;height:2px;background:var(--bronze);width:0}
+  .nav{display:flex;align-items:center;gap:28px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;flex:none}
+  .brand .mark{width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1}
+  .brand .name{font-weight:800;letter-spacing:.34em;font-size:16px}
+  .brand .sub{display:block;font-size:8px;letter-spacing:.3em;color:var(--ink2);font-weight:700;margin-top:1px}
+  .nav nav{display:flex;gap:clamp(14px,2.2vw,34px);margin:0 auto}
+  .nav nav a{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);padding:10px 2px;position:relative}
+  .nav nav a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:1.5px;background:var(--bronze);transition:right .3s}
+  .nav nav a:hover::after,.nav nav a.active::after{right:0}
+  .nav nav a.active{color:var(--ink)}
+  .lang{font-size:11px;letter-spacing:.14em;color:var(--mut);font-weight:700;flex:none}
+  .lang b{color:var(--ink)}
+  .cta-dark{background:var(--dark);color:#f4f1ec;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:0 22px;height:46px;display:inline-flex;align-items:center;gap:10px;flex:none;transition:background .25s}
+  .cta-dark:hover{background:#17191d}
+  .burger{display:none;width:44px;height:44px;place-items:center;margin-left:auto}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--ink)}
+  .burger span::before{top:-7px}.burger span::after{top:7px}
+  .mobile-menu{display:none;background:var(--bg);border-top:1px solid var(--line2);padding:10px clamp(20px,4.5vw,56px) 22px}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:13px 0;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--line2)}
 
-  /* ---------- Header ---------- */
-  header{
-    position:fixed;inset:0 0 auto 0;z-index:60;
-    background:rgba(5,4,4,.82);backdrop-filter:blur(14px);
-    border-bottom:1px solid rgba(201,168,106,.18);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
-  .logo{line-height:1;text-align:left}
-  .logo .word{font-family:var(--serif);font-size:1.65rem;letter-spacing:.34em;font-weight:500;padding-left:.34em}
-  .logo .sub{font-size:.52rem;letter-spacing:.52em;color:var(--gold);text-transform:uppercase;margin-top:.3rem;padding-left:.5em}
-  nav.main{display:flex;gap:2.1rem}
-  nav.main a{
-    font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);
-    padding:.6rem 0;position:relative;font-weight:400;
-  }
-  nav.main a::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;background:var(--gold);transform:translateX(-50%);transition:width .3s}
-  nav.main a:hover,nav.main a.active{color:var(--cream)}
-  nav.main a:hover::after,nav.main a.active::after{width:18px}
-  .nav-icons{display:flex;align-items:center;gap:.35rem}
-  .icon-btn{
-    width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:50%;
-    color:var(--cream);position:relative;transition:color .25s,background .25s;
-  }
-  .icon-btn:hover{color:var(--gold-bright);background:rgba(201,168,106,.08)}
-  .icon-btn svg{width:20px;height:20px}
-  .icon-btn .count{
-    position:absolute;top:2px;right:0;background:var(--gold);color:#0d0a06;
-    font-size:.62rem;font-weight:600;min-width:17px;height:17px;border-radius:99px;
-    display:grid;place-items:center;padding:0 4px;
-  }
-  .icon-btn .count[hidden]{display:none}
-  @media(max-width:640px){
-    .logo .word{font-size:1.18rem;letter-spacing:.22em;padding-left:.22em}
-    .logo .sub{font-size:.42rem;letter-spacing:.32em}
-    .icon-btn{width:2.45rem;height:2.45rem}
-    .nav{gap:.3rem;padding:.7rem 0}
-    .nav-icons{gap:.1rem}
-  }
-  .burger{display:none}
-  @media(max-width:960px){
-    nav.main{
-      position:fixed;inset:64px 0 auto 0;background:rgba(6,5,5,.97);
-      flex-direction:column;gap:0;padding:.5rem 1.25rem 1.25rem;
-      border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;
-    }
-    nav.main.open{transform:translateY(0)}
-    nav.main a{padding:.95rem 0;border-bottom:1px solid var(--line-soft);font-size:.85rem}
-    nav.main a::after{display:none}
-    .burger{display:grid}
-  }
-
-  /* ---------- Hero ---------- */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#070505}
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
   .hero-bg{position:absolute;inset:0}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:72% 30%;opacity:.92}
-  .hero-bg::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(90deg,rgba(5,4,3,.96) 0%,rgba(5,4,3,.86) 34%,rgba(5,4,3,.35) 62%,rgba(5,4,3,.15) 100%),
-               linear-gradient(0deg,var(--bg) 0%,transparent 22%,transparent 82%,rgba(5,4,3,.6) 100%);
-  }
-  .hero-inner{position:relative;z-index:2;padding:9.5rem 0 7rem}
-  .hero-copy{max-width:560px}
-  .hero-copy h1{margin:1.4rem 0 1.3rem}
-  .hero-price{display:flex;align-items:center;gap:1rem;margin:1.6rem 0 2.2rem;font-size:.85rem;letter-spacing:.22em}
-  .hero-price .amount{font-size:1.25rem;color:var(--cream);letter-spacing:.12em}
-  .hero-price .dot{color:var(--gold)}
-  .hero-price .spec{color:var(--muted);text-transform:uppercase}
-  .hero-cta{display:flex;gap:2rem;flex-wrap:wrap;align-items:center}
-  .hero-meta{
-    position:absolute;right:0;bottom:2.2rem;z-index:2;text-align:right;
-    font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);
-  }
-  .hero-meta b{display:block;color:var(--gold);font-weight:500;margin-bottom:.35rem}
-  @media(max-width:760px){
-    .hero-bg img{object-position:50% 18%;opacity:.55}
-    .hero-bg::after{background:linear-gradient(0deg,var(--bg) 4%,rgba(5,4,3,.55) 45%,rgba(5,4,3,.75) 100%)}
-    .hero-inner{padding:8rem 0 6rem}
-    .hero-meta{display:none}
-  }
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,241,236,.94) 0%,rgba(244,241,236,.72) 34%,rgba(244,241,236,.05) 62%),linear-gradient(0deg,rgba(244,241,236,.92) 0%,rgba(244,241,236,0) 30%)}
+  .hero-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto;padding-top:14px}
+  .hero-top .lft{display:flex;align-items:center;gap:16px}
+  .hero-top .lft .dash{width:46px;height:1px;background:var(--bronze)}
+  .hero h1{font-size:clamp(58px,10.5vw,148px);max-width:8.5em}
+  .hero h1 .dot{color:var(--bronze)}
+  .hero-sub{max-width:420px;margin-top:26px}
+  .hero-actions{display:flex;align-items:center;gap:30px;margin-top:32px;flex-wrap:wrap}
+  .link-arrow{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;display:inline-flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid transparent}
+  .link-arrow:hover{color:var(--bronze)}
+  .hero-polaroid{position:absolute;right:clamp(16px,4vw,64px);top:19%;width:clamp(150px,15vw,215px);background:#fff;padding:8px 8px 10px;box-shadow:0 24px 50px rgba(34,38,43,.22);transform:rotate(2.5deg);z-index:3}
+  .hero-polaroid img{aspect-ratio:4/4.6;object-fit:cover;width:100%}
+  .hero-polaroid figcaption{font-size:9px;letter-spacing:.22em;font-weight:700;color:var(--ink2);padding-top:8px;text-transform:uppercase}
+  .hero-note{position:absolute;right:clamp(20px,26vw,430px);bottom:120px;width:250px;background:rgba(251,250,247,.94);padding:20px 22px;box-shadow:0 18px 44px rgba(34,38,43,.16);z-index:3}
+  .hero-note .kicker{color:var(--bronze);font-size:10px}
+  .hero-note blockquote{font-family:var(--serif);font-size:20px;line-height:1.3;margin-top:8px}
+  .hero-note .who{display:flex;justify-content:space-between;border-top:1px solid var(--line2);margin-top:14px;padding-top:10px;font-size:10px;letter-spacing:.18em;color:var(--mut);font-weight:700;text-transform:uppercase}
+  .hero-stats{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:56px;padding:20px 0 26px;display:flex;gap:clamp(28px,5vw,72px);align-items:flex-end;flex-wrap:wrap}
+  .hstat .lab{font-size:10px;letter-spacing:.2em;color:var(--mut);font-weight:700;text-transform:uppercase}
+  .hstat .val{font-family:var(--serif);font-size:34px;line-height:1.1}
+  .hstat .val small{font-size:15px;color:var(--ink2)}
+  .hero-stats .scroll-hint{margin-left:auto;display:flex;align-items:center;gap:26px;color:var(--mut);font-size:10px;letter-spacing:.22em;font-weight:700;text-transform:uppercase}
+  .hero-stats .scroll-hint .journal{color:var(--ink2)}
+  .hero-stats .scroll-hint .journal i{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
 
-  /* ---------- Collection carousel ---------- */
-  .section{padding:7.5rem 0;position:relative}
-  .shop{background:radial-gradient(60% 50% at 50% 0%,rgba(201,168,106,.07),transparent 70%),var(--bg)}
-  .shop-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:1rem}
-  .shop-head .count-note{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-  .stage{position:relative;height:480px;perspective:1400px;margin-top:1.5rem}
-  .card3d{
-    position:absolute;left:50%;top:50%;width:250px;height:400px;margin:-200px 0 0 -125px;
-    transition:transform .65s cubic-bezier(.22,.8,.3,1),opacity .65s,filter .65s;
-    cursor:pointer;border:1px solid var(--line-soft);background:var(--panel);
-    overflow:hidden;padding:0;text-align:center;
-  }
-  .card3d img{width:100%;height:290px;object-fit:cover;pointer-events:none}
-  .card3d .c-body{padding:.9rem .8rem 1rem;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.35))}
-  .card3d .c-name{font-family:var(--serif);font-size:1.15rem;letter-spacing:.04em;color:var(--cream)}
-  .card3d .c-price{color:var(--gold-bright);font-size:.95rem;letter-spacing:.14em;margin-top:.2rem}
-  .card3d.active{border-color:var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(201,168,106,.25),0 0 60px rgba(201,168,106,.12)}
-  @media(max-width:640px){.stage{height:410px}.card3d{width:186px;height:322px;margin:-161px 0 0 -93px}.card3d img{height:212px}.card3d .c-name{font-size:1rem}}
-  .stage-nav{display:flex;align-items:center;justify-content:center;gap:1.6rem;margin-top:1.2rem}
-  .round-btn{
-    width:3rem;height:3rem;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;
-    color:var(--gold-bright);font-size:1.15rem;transition:background .25s,color .25s;
-  }
-  .round-btn:hover{background:var(--gold);color:#0d0a06}
-  .dots{display:flex;gap:.45rem;align-items:center}
-  .dots button{width:9px;height:9px;min-height:9px;border-radius:99px;background:rgba(255,255,255,.22);padding:0;transition:all .3s}
-  .dots button.on{width:30px;background:var(--gold)}
-  .product-detail{
-    margin:2.6rem auto 0;max-width:760px;text-align:center;
-    border-top:1px solid var(--line-soft);padding-top:2.4rem;
-  }
-  .product-detail h3{font-size:2rem;text-transform:uppercase;letter-spacing:.05em}
-  .product-detail .pd-notes{color:var(--gold);letter-spacing:.26em;font-size:.72rem;text-transform:uppercase;margin:.7rem 0 .9rem}
-  .product-detail p{color:var(--cream-dim);max-width:56ch;margin:0 auto 1.6rem}
-  .product-detail .pd-row{display:flex;gap:1.8rem;justify-content:center;align-items:center;flex-wrap:wrap}
-  .product-detail .pd-price{font-size:1.3rem;letter-spacing:.1em}
+  /* ---------- marque ---------- */
+  .marque-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);margin-top:44px;align-items:start}
+  .marque-grid h2{font-size:clamp(42px,5.6vw,76px)}
+  .marque-copy p+p{margin-top:18px}
+  .approach{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:34px;padding-top:18px}
+  .approach .plus{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--ink2)}
+  .marque-imgs{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,3vw,44px);margin-top:clamp(40px,5vw,72px);align-items:start}
+  .marque-imgs figure img{width:100%;object-fit:cover}
+  .marque-imgs .big img{aspect-ratio:4/3.1}
+  .marque-imgs figcaption{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700;padding-top:10px}
+  .quote-card{background:var(--card);box-shadow:0 16px 40px rgba(34,38,43,.10);padding:22px 24px;margin-top:16px}
+  .quote-card blockquote{font-family:var(--serif);font-size:21px;line-height:1.35}
+  .quote-card .who{margin-top:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);margin-top:clamp(44px,6vw,80px);padding-top:22px}
+  .facts .lab{font-size:10px;letter-spacing:.2em;color:var(--mut);font-weight:700;text-transform:uppercase}
+  .facts .val{font-weight:700;margin-top:6px;font-size:15px}
 
-  /* ---------- Fragrance notes ---------- */
-  .notes-sec{position:relative;overflow:hidden;background:#080606}
-  .notes-bg{position:absolute;inset:0;opacity:.34}
-  .notes-bg img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
-  .notes-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,5,5,.94),rgba(6,5,5,.55) 55%,rgba(6,5,5,.9)),linear-gradient(0deg,var(--bg),transparent 30%,transparent 75%,var(--bg))}
-  .notes-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-  @media(max-width:860px){.notes-grid{grid-template-columns:1fr;gap:2.5rem}}
-  .note-tabs{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}
-  .note-tab{
-    text-align:left;padding:1rem 1.1rem;border-left:2px solid rgba(255,255,255,.14);
-    transition:border-color .3s,background .3s;min-height:3.4rem;
-  }
-  .note-tab .nt-label{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
-  .note-tab .nt-name{font-family:var(--serif);font-size:1.45rem;color:var(--cream);margin-top:.25rem}
-  .note-tab.on{border-color:var(--gold);background:linear-gradient(90deg,rgba(201,168,106,.12),transparent)}
-  .note-tab.on .nt-label{color:var(--gold)}
-  .note-tab .nt-arrow{opacity:0;transition:opacity .3s;color:var(--gold)}
-  .note-tab.on .nt-arrow{opacity:1}
-  .note-desc{color:var(--cream-dim);margin-top:1.4rem;max-width:44ch;min-height:3.2em}
-  .profile{text-align:left}
-  @media(min-width:861px){.profile{padding-left:3rem;border-left:1px solid var(--line-soft)}}
-  .profile .deg{
-    font-family:var(--serif);font-size:4.6rem;color:var(--gold-bright);line-height:1;
-    display:flex;align-items:flex-start;gap:.4rem;margin:1rem 0 .4rem;
-  }
-  .profile .deg small{font-size:1rem;letter-spacing:.3em;color:var(--muted);font-family:var(--sans);margin-top:1rem;text-transform:uppercase}
-  .dial{height:2px;background:rgba(255,255,255,.12);position:relative;margin:1.4rem 0 2rem;max-width:340px}
-  .dial::before{content:"";position:absolute;left:0;top:0;height:100%;width:72%;background:var(--gold)}
-  .dial::after{content:"";position:absolute;left:72%;top:50%;width:11px;height:11px;border-radius:50%;background:var(--gold-bright);transform:translate(-50%,-50%);box-shadow:0 0 14px rgba(232,201,135,.8)}
-  .spec-rows{display:grid;gap:0;max-width:420px}
-  .spec-rows div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line-soft);font-size:.92rem}
-  .spec-rows span:first-child{letter-spacing:.24em;text-transform:uppercase;font-size:.7rem;color:var(--muted);padding-top:.2rem}
-  .spec-rows span:last-child{color:var(--cream);text-align:right}
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--dark);color:#cfd2d6;overflow:hidden;margin-top:clamp(56px,7vw,96px)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:mq 36s linear infinite;padding:15px 0}
+  .marquee-track span{display:flex;align-items:center;gap:44px;padding-right:44px;font-size:11px;letter-spacing:.26em;font-weight:700;text-transform:uppercase;white-space:nowrap}
+  .marquee-track .dia{color:var(--bronze2);font-size:9px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
 
-  /* ---------- Brand story ---------- */
-  .story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:4.5rem;align-items:center}
-  @media(max-width:900px){.story-grid{grid-template-columns:1fr;gap:2.6rem}}
-  .pill{
-    display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:99px;
-    padding:.5rem 1.1rem;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem;
-  }
-  .story-tags{display:flex;gap:1.2rem;align-items:center;margin:1.2rem 0 1.4rem;flex-wrap:wrap}
-  .story-tags .t1{color:var(--gold);letter-spacing:.26em;font-size:.74rem;text-transform:uppercase;font-weight:500}
-  .story-tags .t2{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
-  .story-tags .sep{width:6px;height:6px;border-radius:50%;background:var(--gold)}
-  .story-stats{display:flex;gap:2.6rem;margin:2.2rem 0 2.4rem;flex-wrap:wrap}
-  .story-stats .num{font-family:var(--serif);font-size:2.3rem;color:var(--gold-bright);line-height:1}
-  .story-stats .lab{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.45rem}
-  .story-img{position:relative;border:1px solid var(--line);overflow:hidden}
-  .story-img img{width:100%;height:560px;object-fit:cover;object-position:center 30%}
-  .story-img .cap{
-    position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;justify-content:space-between;gap:1rem;
-    background:rgba(5,4,3,.78);backdrop-filter:blur(8px);border:1px solid var(--line-soft);
-    padding:.8rem 1.1rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
-  }
-  .story-img .cap b{color:var(--gold);font-weight:500}
-  .story-img .cap span{color:var(--cream-dim)}
-  @media(max-width:640px){.story-img img{height:420px}}
+  /* ---------- design studies ---------- */
+  .split-head{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,90px);margin-top:40px;align-items:end}
+  .split-head h2{font-size:clamp(42px,5.4vw,74px)}
+  .study-layout{display:grid;grid-template-columns:170px 1fr 300px;gap:clamp(20px,3vw,40px);margin-top:clamp(36px,4vw,56px);align-items:start}
+  .study-tabs .lab{font-size:10px;letter-spacing:.22em;color:var(--mut);font-weight:700;text-transform:uppercase;margin-bottom:14px}
+  .study-tab{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:13px 4px 13px 14px;border-left:2px solid var(--line2);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  .study-tab .n{font-size:10px;color:var(--mut);margin-right:10px}
+  .study-tab .bar{width:26px;height:1px;background:var(--line)}
+  .study-tab.active{border-left-color:var(--bronze);color:var(--ink)}
+  .study-tab.active .bar{background:var(--bronze);width:40px}
+  .study-stage{position:relative;background:#e9e5dc;box-shadow:0 24px 60px rgba(34,38,43,.14)}
+  .study-stage img{width:100%;aspect-ratio:16/10.4;object-fit:cover}
+  .study-stage .chip{position:absolute;top:14px;left:14px;background:rgba(251,250,247,.92);font-size:10px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+  .study-stage .tag{position:absolute;bottom:14px;right:14px;background:rgba(34,38,43,.75);color:#f4f1ec;font-size:10px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+  .study-info .bignum{font-family:var(--serif);font-size:56px;color:#d8d2c6;line-height:1}
+  .study-info .cat{float:right;font-size:10px;letter-spacing:.2em;color:var(--bronze);font-weight:800;text-transform:uppercase;padding-top:14px}
+  .study-info h3{font-family:var(--serif);font-weight:500;font-size:29px;line-height:1.2;clear:both;padding-top:12px}
+  .study-info p{color:var(--ink2);font-size:14.5px;margin-top:12px;line-height:1.65}
+  .poi{margin-top:24px;border-top:1px solid var(--line)}
+  .poi .lab{font-size:10px;letter-spacing:.22em;color:var(--mut);font-weight:700;text-transform:uppercase;padding:14px 0 4px}
+  .poi li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line2);font-size:14px;font-weight:600}
+  .poi li .n{font-size:10px;color:var(--mut);font-weight:700}
+  .study-nav{display:flex;align-items:center;gap:12px;margin-top:22px}
+  .round-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:16px;transition:.25s}
+  .round-btn:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+  .study-nav .count{margin-left:auto;font-family:var(--serif);font-size:18px}
+  .study-nav .count span{color:var(--mut)}
+  .spec-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--line);margin-top:clamp(40px,5vw,64px);padding-top:20px}
+  .spec-strip .val{font-weight:800;font-size:15px}
+  .spec-strip .lab{font-size:10px;letter-spacing:.18em;color:var(--mut);font-weight:700;text-transform:uppercase;margin-top:3px}
 
-  /* ---------- Pyramid ---------- */
-  .pyramid{position:relative;overflow:hidden;text-align:center}
-  .pyramid-bg{position:absolute;inset:0;opacity:.4}
-  .pyramid-bg img{width:100%;height:100%;object-fit:cover}
-  .pyramid-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 65% at 50% 45%,rgba(6,5,5,.55),rgba(6,5,5,.94)),linear-gradient(0deg,var(--bg),transparent 25%,transparent 80%,var(--bg))}
-  .pyramid-inner{position:relative;z-index:2;max-width:820px;margin:0 auto}
-  .pyr-tabs{display:flex;justify-content:center;gap:clamp(1.4rem,6vw,4.5rem);margin:2.8rem 0 2rem;flex-wrap:wrap}
-  .pyr-tab{padding:.7rem .4rem;text-align:center;position:relative;min-height:3.4rem}
-  .pyr-tab .rn{font-size:.68rem;letter-spacing:.4em;color:var(--muted);display:block;margin-bottom:.4rem}
-  .pyr-tab .tl{font-size:.85rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cream-dim);font-weight:400}
-  .pyr-tab::after{content:"";position:absolute;left:15%;right:15%;bottom:0;height:2px;background:transparent;transition:background .3s}
-  .pyr-tab.on .tl{color:var(--cream)}
-  .pyr-tab.on .rn{color:var(--gold)}
-  .pyr-tab.on::after{background:var(--gold);box-shadow:0 0 16px rgba(201,168,106,.7)}
-  .time-pill{
-    display:inline-flex;gap:.9rem;align-items:center;border:1px solid var(--line);border-radius:99px;
-    padding:.55rem 1.4rem;font-size:.74rem;letter-spacing:.34em;color:var(--gold-bright);text-transform:uppercase;
-    background:rgba(5,4,3,.6);
-  }
-  .pyr-title{font-family:var(--serif);font-style:italic;font-size:1.7rem;margin:1.5rem 0 .8rem;color:var(--cream)}
-  .pyr-body{color:var(--cream-dim);max-width:58ch;margin:0 auto;min-height:3.4em}
-  .pyr-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:640px;margin:2.2rem auto 0;text-align:left}
-  @media(max-width:560px){.pyr-cards{grid-template-columns:1fr}}
-  .pyr-card{border:1px solid var(--line);background:rgba(8,6,5,.72);padding:1rem 1.2rem}
-  .pyr-card .h{font-size:.64rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
-  .pyr-card .v{font-family:var(--serif);font-size:1.12rem;color:var(--cream)}
-  .essences{margin-top:2rem;font-size:.92rem;color:var(--cream-dim);letter-spacing:.06em}
-  .essences b{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.36em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:.5rem}
-  .essences span{color:var(--gold-bright)}
+  /* ---------- performance (dark) ---------- */
+  .dark-sec{background:var(--dark);color:#ece9e2;margin-top:clamp(64px,8vw,110px);position:relative;overflow:hidden}
+  .dark-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(244,241,236,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,236,.045) 1px,transparent 1px);background-size:110px 110px;pointer-events:none}
+  .dark-sec .wrap{position:relative}
+  .dark-sec .sec-head .rule{background:#ece9e2}
+  .dark-sec .sec-head .side{color:#9aa0a6}
+  .perf-grid{display:grid;grid-template-columns:.9fr 1.1fr 1fr 1fr;gap:clamp(22px,3vw,44px);margin-top:48px;align-items:start}
+  .perf-grid h2{font-size:clamp(40px,4.6vw,62px)}
+  .perf-grid .intro{grid-column:1}
+  .perf-grid .intro p{color:#b9bdc2;font-size:14.5px;margin-top:18px;line-height:1.65}
+  .btn-ghost{border:1px solid rgba(244,241,236,.4);color:#ece9e2;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:0 20px;height:44px;display:inline-flex;align-items:center;gap:10px;margin-top:24px}
+  .btn-ghost:hover{border-color:#ece9e2}
+  .pstat{border-top:1px solid var(--darkline);padding-top:14px}
+  .pstat .lab{font-size:10px;letter-spacing:.2em;color:#9aa0a6;font-weight:700;text-transform:uppercase}
+  .pstat .val{font-family:var(--serif);font-size:clamp(40px,4vw,58px);line-height:1.15}
+  .pstat .val small{font-size:16px;color:#9aa0a6}
+  .pstat .sub{color:#9aa0a6;font-size:12.5px;margin-top:6px}
+  .pstat .bar{height:1px;background:rgba(244,241,236,.18);margin-top:16px;position:relative}
+  .pstat .bar i{position:absolute;left:0;top:0;height:1px;background:var(--bronze2)}
+  .perf-lower{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,4vw,64px);margin-top:clamp(44px,5vw,72px);align-items:start}
+  .wheel-card{position:relative;transform:rotate(-1.6deg);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+  .wheel-card img{width:100%;aspect-ratio:4/4.7;object-fit:cover}
+  .wheel-card figcaption{position:absolute;left:16px;bottom:14px;color:#fff}
+  .wheel-card .t1{font-size:9px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;opacity:.85}
+  .wheel-card .t2{font-family:var(--serif);font-size:21px}
+  .drive-panel{border:1px solid var(--darkline);background:rgba(255,255,255,.03);padding:clamp(20px,3vw,34px)}
+  .drive-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .drive-top .lab{font-size:10px;letter-spacing:.22em;color:#9aa0a6;font-weight:700;text-transform:uppercase}
+  .drive-top .mode-name{font-family:var(--serif);font-size:32px;line-height:1.1}
+  .drive-top .mode-name small{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:#9aa0a6;text-transform:uppercase;margin-left:10px}
+  .mode-tabs{display:flex;gap:8px}
+  .mode-tab{border:1px solid var(--darkline);color:#b9bdc2;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:0 16px;height:38px}
+  .mode-tab.active{border-color:var(--bronze2);color:#e8c491;background:rgba(154,107,63,.14)}
+  .curve{margin-top:8px}
+  .drive-desc{color:#b9bdc2;font-size:14px;border-top:1px solid var(--darkline);padding-top:16px;margin-top:6px}
+  .drive-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .drive-figs .lab{font-size:10px;letter-spacing:.18em;color:#9aa0a6;font-weight:700;text-transform:uppercase}
+  .drive-figs .val{font-weight:700;font-size:16px;margin-top:4px}
+  .eng-notes{margin-top:clamp(48px,6vw,80px);padding-bottom:clamp(56px,7vw,90px)}
+  .eng-notes .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--darkline);padding-bottom:16px}
+  .eng-notes h3{font-family:var(--serif);font-weight:500;font-size:28px}
+  .acc-item{border-bottom:1px solid var(--darkline)}
+  .acc-btn{width:100%;display:flex;align-items:center;gap:22px;text-align:left;padding:22px 0;color:#ece9e2}
+  .acc-btn .lett{font-size:11px;color:var(--bronze2);font-weight:800;letter-spacing:.1em}
+  .acc-btn .ttl{font-family:var(--serif);font-size:clamp(19px,2vw,24px);font-weight:500}
+  .acc-btn .pm{margin-left:auto;width:36px;height:36px;flex:none;border:1px solid var(--darkline);border-radius:50%;display:grid;place-items:center;font-size:16px}
+  .acc-body{display:none;padding:0 0 24px 40px;max-width:640px;color:#b9bdc2;font-size:14.5px;line-height:1.65}
+  .acc-item.open .acc-body{display:block}
+  .acc-item.open .pm{transform:rotate(45deg)}
+  .acc-btn .pm{transition:transform .3s}
 
-  /* ---------- Discovery ---------- */
-  .disc-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:4.5rem;align-items:center}
-  @media(max-width:900px){.disc-grid{grid-template-columns:1fr;gap:2.6rem}}
-  .disc-img{border:1px solid var(--line);overflow:hidden;position:relative}
-  .disc-img img{width:100%;height:480px;object-fit:cover}
-  .disc-img .price-tag{
-    position:absolute;top:1rem;left:1rem;background:rgba(5,4,3,.8);border:1px solid var(--line);
-    padding:.55rem 1rem;font-size:.75rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-bright);
-  }
-  .contents{margin:1.8rem 0;border-top:1px solid var(--line-soft)}
-  .contents li{
-    list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:.95rem 0;
-    border-bottom:1px solid var(--line-soft);font-size:.98rem;
-  }
-  .contents ul{margin:0;padding:0}
-  .contents .n{font-family:var(--serif);font-size:1.12rem;letter-spacing:.03em}
-  .contents .d{color:var(--muted);font-size:.85rem;text-align:right}
-  .disc-perks{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.6rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-  .disc-perks span{display:flex;align-items:center;gap:.55rem}
-  .disc-perks i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
+  /* ---------- interior ---------- */
+  .cabin-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(26px,4vw,56px);margin-top:clamp(36px,4vw,54px);align-items:start}
+  .cabin-stage{position:relative}
+  .cabin-stage>img{width:100%;aspect-ratio:16/11;object-fit:cover}
+  .hotspot{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(251,250,247,.94);display:grid;place-items:center;font-size:16px;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.25);transform:translate(-50%,-50%);transition:.25s;min-height:34px}
+  .hotspot.active{background:var(--dark);color:#fff;transform:translate(-50%,-50%) scale(1.08)}
+  .hotspot-tip{position:absolute;transform:translate(-50%,-140%);background:var(--dark);color:#f4f1ec;font-size:9px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;padding:6px 10px;border-radius:99px;white-space:nowrap;pointer-events:none}
+  .seat-inset{position:absolute;right:-14px;bottom:-46px;width:38%;background:#fff;padding:6px;box-shadow:0 24px 50px rgba(34,38,43,.22)}
+  .seat-inset img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+  .seat-inset figcaption{font-size:9px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--ink2);padding:8px 4px 4px}
+  .cabin-info h3{font-family:var(--serif);font-weight:500;font-size:30px}
+  .cabin-info>p{color:var(--ink2);font-size:14.5px;margin-top:10px;line-height:1.65}
+  .detail-list{margin-top:20px;border-top:1px solid var(--line)}
+  .detail-list button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 2px;border-bottom:1px solid var(--line2);font-size:14px;font-weight:600;color:var(--mut)}
+  .detail-list button .dot{width:7px;height:7px;border-radius:50%;background:#cfd0cb;flex:none}
+  .detail-list button .n{margin-left:auto;font-size:10px;color:var(--mut);font-weight:700}
+  .detail-list button.active{color:var(--ink)}
+  .detail-list button.active .dot{background:var(--bronze)}
+  .materials{margin-top:28px}
+  .materials .lab{font-size:10px;letter-spacing:.22em;color:var(--mut);font-weight:700;text-transform:uppercase}
+  .swatches{display:flex;gap:14px;margin-top:14px}
+  .swatch{width:64px;height:64px;border-radius:50%;border:2px solid transparent;padding:3px;min-height:64px}
+  .swatch i{display:block;width:100%;height:100%;border-radius:50%}
+  .swatch.active{border-color:var(--ink)}
+  .mat-info{margin-top:14px}
+  .mat-info .nm{font-weight:800;font-size:14.5px;display:flex;justify-content:space-between}
+  .mat-info .nm span{color:var(--bronze);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .mat-info p{color:var(--ink2);font-size:13.5px;margin-top:5px}
 
-  /* ---------- Footer ---------- */
-  footer{background:#050404;border-top:1px solid rgba(201,168,106,.16);padding:5.5rem 0 2.2rem}
-  .foot-top{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid var(--line-soft);align-items:start}
-  @media(max-width:860px){.foot-top{grid-template-columns:1fr}}
-  .foot-top p{color:var(--muted);max-width:42ch;margin-top:1rem}
-  .news{display:flex;gap:.7rem;flex-wrap:wrap}
-  .news input{
-    flex:1 1 240px;background:#0d0b0a;border:1px solid var(--line-soft);color:var(--cream);
-    padding:.85rem 1.1rem;font-family:var(--sans);font-size:.95rem;outline:none;
-  }
-  .news input:focus{border-color:var(--gold)}
-  .news .ok{display:none;width:100%;color:var(--gold-bright);font-size:.9rem;letter-spacing:.06em;padding-top:.4rem}
-  .foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2rem;padding:3rem 0 2.4rem}
-  @media(max-width:860px){.foot-cols{grid-template-columns:1fr 1fr}}
-  @media(max-width:480px){.foot-cols{grid-template-columns:1fr}}
-  .foot-cols h4{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;margin:0 0 1.1rem;color:var(--cream)}
-  .foot-cols a,.foot-cols li{display:block;list-style:none;color:var(--muted);font-size:.94rem;padding:.32rem 0;min-height:2rem}
-  .foot-cols ul{margin:0;padding:0}
-  .foot-cols a:hover{color:var(--gold-bright)}
-  .foot-cols .gold{color:var(--gold-bright)}
-  .foot-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line-soft);padding-top:1.6rem;font-size:.8rem;color:var(--muted);letter-spacing:.08em}
-  .foot-bottom .pay{letter-spacing:.26em;text-transform:uppercase;font-size:.7rem}
-  .foot-bottom .pay span{margin-left:1.1rem}
+  /* ---------- technology ---------- */
+  .tech-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:clamp(36px,4vw,54px);align-items:start}
+  .tech-stage{position:relative}
+  .tech-stage img{width:100%;aspect-ratio:4/4.1;object-fit:cover}
+  .tech-stage .chip{position:absolute;top:14px;left:14px;background:rgba(251,250,247,.92);font-size:10px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+  .tech-stage .db{position:absolute;left:-12px;top:38%;background:rgba(251,250,247,.95);padding:10px 12px;box-shadow:0 10px 26px rgba(34,38,43,.16);text-align:center}
+  .tech-stage .db .a{font-size:8px;letter-spacing:.18em;color:var(--mut);font-weight:700}
+  .tech-stage .db .b{font-family:var(--serif);font-size:22px;line-height:1}
+  .tech-stage .cap{position:absolute;left:16px;bottom:14px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+  .tech-stage .cap .a{font-size:9px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;opacity:.85}
+  .tech-stage .cap .b{font-family:var(--serif);font-size:24px}
+  .tech-acc .acc-item{border-bottom:1px solid var(--line)}
+  .tech-acc .acc-btn{color:var(--ink);padding:20px 0}
+  .tech-acc .acc-btn .lett{color:var(--mut)}
+  .tech-acc .acc-btn .pm{border-color:var(--line)}
+  .tech-acc .acc-body{color:var(--ink2);padding-left:44px}
+  .tech-acc .acc-btn .ttl small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--mut);margin-top:3px}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .tagrow span{border:1px solid var(--line);border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;color:var(--ink2)}
 
-  /* ---------- Drawer / overlay / toast ---------- */
-  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
-  .scrim.show{opacity:1;pointer-events:auto}
-  .drawer{
-    position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:#0c0a09;z-index:90;
-    border-left:1px solid var(--line);display:none;flex-direction:column;
-  }
-  .drawer.open{display:flex;animation:drawerIn .38s cubic-bezier(.22,.8,.3,1)}
-  @keyframes drawerIn{from{transform:translateX(60px);opacity:.4}to{transform:translateX(0);opacity:1}}
-  .drawer header{position:static;background:none;border:none;backdrop-filter:none}
-  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.5rem;border-bottom:1px solid var(--line-soft)}
-  .drawer-head h3{font-size:1.4rem;letter-spacing:.06em;text-transform:uppercase}
-  .drawer-items{flex:1;overflow-y:auto;padding:1rem 1.5rem}
-  .drawer-empty{color:var(--muted);text-align:center;padding:3rem 1rem;font-size:.95rem}
-  .d-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line-soft);align-items:center}
-  .d-item img{width:56px;height:72px;object-fit:cover;border:1px solid var(--line-soft)}
-  .d-item .di-name{font-family:var(--serif);font-size:1.08rem}
-  .d-item .di-price{color:var(--gold-bright);font-size:.9rem}
-  .d-item .rm{margin-left:auto;color:var(--muted);font-size:1.25rem;width:2.75rem;height:2.75rem}
-  .d-item .rm:hover{color:#e08a8a}
-  .drawer-foot{padding:1.4rem 1.5rem;border-top:1px solid var(--line-soft)}
-  .drawer-foot .total{display:flex;justify-content:space-between;font-size:1.05rem;margin-bottom:1.1rem;letter-spacing:.08em}
-  .drawer-foot .total b{color:var(--gold-bright);font-weight:500}
-  .drawer-foot .btn{width:100%;justify-content:center}
-  .drawer-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.9rem}
-  .search-overlay{
-    position:fixed;inset:0;z-index:95;background:rgba(4,3,3,.97);display:none;padding:7rem 0 3rem;overflow-y:auto;
-  }
-  .search-overlay.open{display:block}
-  .search-overlay input{
-    width:100%;background:none;border:none;border-bottom:1px solid var(--gold);color:var(--cream);
-    font-family:var(--serif);font-size:clamp(1.8rem,5vw,3rem);padding:.6rem 0;outline:none;
-  }
-  .search-results{margin-top:2rem;display:grid;gap:.4rem}
-  .search-results button{
-    display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;
-    padding:1rem .6rem;border-bottom:1px solid var(--line-soft);min-height:3.6rem;
-  }
-  .search-results .sn{font-family:var(--serif);font-size:1.3rem}
-  .search-results .sp{color:var(--gold-bright)}
-  .search-close{position:absolute;top:1.2rem;right:1.2rem}
-  .toast{
-    position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,140%);z-index:120;
-    background:#14100c;border:1px solid var(--gold);color:var(--cream);
-    padding:.95rem 1.6rem;font-size:.88rem;letter-spacing:.1em;transition:transform .45s cubic-bezier(.22,.8,.3,1);
-    box-shadow:0 20px 50px rgba(0,0,0,.6);max-width:92vw;text-align:center;
-  }
-  .toast.show{transform:translate(-50%,0)}
-  .toast b{color:var(--gold-bright);font-weight:500}
+  /* ---------- categories & models ---------- */
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,32px);margin-top:clamp(36px,4vw,54px)}
+  .cat-card{background:var(--card);border:1px solid var(--line2);text-align:left;padding:0;width:100%;transition:.3s;display:flex;flex-direction:column}
+  .cat-card:hover{box-shadow:0 22px 48px rgba(34,38,43,.13);transform:translateY(-3px)}
+  .cat-card.active{outline:2px solid var(--bronze);outline-offset:-2px}
+  .cat-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .cat-card .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .cat-card .cat-lab{font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:800;text-transform:uppercase}
+  .cat-card h3{font-family:var(--serif);font-weight:500;font-size:25px}
+  .cat-card p{color:var(--ink2);font-size:14px;line-height:1.6}
+  .cat-card ul{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .cat-card ul li{font-size:12px;font-weight:700;color:var(--ink2)}
+  .cat-card ul li::before{content:"— ";color:var(--bronze)}
+  .cat-card .in-cat{border-top:1px solid var(--line2);padding-top:12px;font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--mut)}
+  .cat-card .in-cat b{color:var(--ink)}
+  .filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:clamp(34px,4vw,50px)}
+  .filter-row .lab{font-size:11px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--mut);margin-right:6px}
+  .filter-btn{border:1px solid var(--line);border-radius:99px;padding:0 18px;height:40px;font-size:12px;font-weight:700;letter-spacing:.08em}
+  .filter-btn.active{background:var(--dark);color:#f4f1ec;border-color:var(--dark)}
+  .filter-count{margin-left:auto;font-size:12.5px;color:var(--mut);font-weight:600}
+  .model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,32px);margin-top:26px}
+  .model-card{background:var(--card);border:1px solid var(--line2);display:flex;flex-direction:column}
+  .model-card img{width:100%;aspect-ratio:16/10.5;object-fit:cover}
+  .model-card .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .model-card .cat-lab{font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:800;text-transform:uppercase}
+  .model-card h3{font-family:var(--serif);font-weight:500;font-size:26px}
+  .model-card .drivetrain{font-size:12px;color:var(--mut);font-weight:600}
+  .model-card p{color:var(--ink2);font-size:14px;line-height:1.6}
+  .model-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line2);padding-top:14px;margin-top:auto}
+  .model-figs .lab{font-size:9px;letter-spacing:.16em;color:var(--mut);font-weight:700;text-transform:uppercase}
+  .model-figs .val{font-weight:800;font-size:15px;margin-top:2px}
+  .model-card .conf{margin-top:16px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center;padding:10px 0 2px;color:var(--ink)}
+  .model-card .conf:hover{color:var(--bronze)}
+  .model-card.hidden{display:none}
 
-  .reveal{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none;transition:none}
-    .card3d,.drawer,.toast{transition:none}
+  /* ---------- atelier configurator ---------- */
+  .atelier{background:var(--bg2);margin-top:clamp(64px,8vw,110px);padding-bottom:clamp(56px,7vw,90px)}
+  .conf-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4vw,60px);margin-top:clamp(36px,4vw,54px);align-items:start}
+  .conf-stage{position:relative}
+  .conf-stage img{width:100%;aspect-ratio:16/10.5;object-fit:cover}
+  .conf-stage .finish-name{position:absolute;left:16px;bottom:14px;background:rgba(251,250,247,.94);padding:12px 16px}
+  .conf-stage .finish-name .a{font-family:var(--serif);font-size:19px}
+  .conf-stage .finish-name .b{font-size:10px;letter-spacing:.16em;color:var(--mut);font-weight:700;text-transform:uppercase}
+  .conf-group{border-top:1px solid var(--line);padding:20px 0 6px}
+  .conf-group:first-child{border-top:none;padding-top:0}
+  .conf-group .g-head{display:flex;justify-content:space-between;align-items:baseline}
+  .conf-group h3{font-size:12px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}
+  .conf-group .g-head span{font-size:11.5px;color:var(--mut);font-weight:600}
+  .conf-group>p{color:var(--ink2);font-size:13.5px;margin-top:8px;line-height:1.6}
+  .finish-row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .finish-dot{width:52px;height:52px;border-radius:50%;border:2px solid transparent;padding:3px;min-height:52px}
+  .finish-dot i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .finish-dot.active{border-color:var(--ink)}
+  .opt-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .opt-btn{border:1px solid var(--line);padding:10px 16px;font-size:13px;font-weight:700;text-align:left;background:var(--card)}
+  .opt-btn small{display:block;font-weight:600;color:var(--mut);font-size:11px;margin-top:2px}
+  .opt-btn.active{border-color:var(--ink);background:var(--ink);color:#f4f1ec}
+  .opt-btn.active small{color:#b9bdc2}
+  .summary{background:var(--dark);color:#ece9e2;padding:26px 28px;margin-top:26px}
+  .summary .lab{font-size:10px;letter-spacing:.22em;color:#9aa0a6;font-weight:700;text-transform:uppercase}
+  .summary .build-line{font-size:14.5px;line-height:1.6;margin-top:8px;color:#d7dade}
+  .summary .total-row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--darkline);margin-top:18px;padding-top:16px}
+  .summary .total{font-family:var(--serif);font-size:34px}
+  .summary .fine{color:#9aa0a6;font-size:12px;margin-top:8px}
+
+  /* ---------- gallery ---------- */
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(34px,4vw,50px)}
+  .gal-item{position:relative;padding:0;border:none;overflow:hidden;min-height:0}
+  .gal-item img{width:100%;height:100%;aspect-ratio:1/1.15;object-fit:cover;transition:transform .5s}
+  .gal-item:hover img{transform:scale(1.05)}
+  .gal-item span{position:absolute;left:12px;bottom:10px;color:#fff;font-size:10px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .gal-item.wide{grid-column:span 2}
+  .gal-item.wide img{aspect-ratio:2/1.15}
+  .lightbox{position:fixed;inset:0;background:rgba(18,19,22,.94);z-index:90;display:none;place-items:center;padding:22px}
+  .lightbox.open{display:grid}
+  .lightbox img{max-width:min(1060px,94vw);max-height:78vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .lightbox .lb-cap{color:#ece9e2;text-align:center;margin-top:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  .lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,241,236,.4);color:#fff;display:grid;place-items:center;font-size:19px;background:rgba(0,0,0,.25)}
+  .lb-prev{left:18px;top:50%}.lb-next{right:18px;top:50%}.lb-close{right:18px;top:18px}
+
+  /* ---------- test drive ---------- */
+  .drive-sec{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,80px);margin-top:clamp(36px,4vw,54px);align-items:start;padding-bottom:clamp(60px,7vw,100px)}
+  .drive-left .quote{font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.25;margin-top:22px}
+  .drive-left .contact{margin-top:30px;display:grid;gap:14px;font-size:14.5px}
+  .drive-left .contact b{display:block;font-size:10px;letter-spacing:.2em;color:var(--mut);text-transform:uppercase;margin-bottom:2px}
+  .td-form{background:var(--card);border:1px solid var(--line2);padding:clamp(22px,3vw,36px);box-shadow:0 20px 50px rgba(34,38,43,.08)}
+  .td-form h3{font-family:var(--serif);font-weight:500;font-size:26px}
+  .td-form .sub{color:var(--ink2);font-size:13.5px;margin-top:6px}
+  .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .f-field{display:flex;flex-direction:column;gap:6px}
+  .f-field.full{grid-column:1/-1}
+  .f-field label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+  .f-field label i{color:var(--bronze);font-style:normal}
+  .f-field input,.f-field select,.f-field textarea{border:1px solid var(--line);background:#fff;padding:10px 12px;font-family:var(--sans);font-size:14.5px;color:var(--ink);border-radius:0;width:100%;box-sizing:border-box}
+  .f-field textarea{resize:vertical;min-height:74px}
+  .f-field .err{display:none;color:#a33b2e;font-size:12px;font-weight:600}
+  .f-field.invalid input,.f-field.invalid select{border-color:#a33b2e}
+  .f-field.invalid .err{display:block}
+  .char-count{font-size:11px;color:var(--mut);text-align:right}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--ink2)}
+  .consent input{width:20px;height:20px;min-height:20px;flex:none;margin-top:1px;accent-color:var(--dark)}
+  .form-foot{display:flex;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap}
+  .form-note{font-size:12px;color:var(--mut)}
+  .form-success{display:none;background:#eef3ec;border:1px solid #b9cdb4;padding:18px 20px;margin-top:20px}
+  .form-success.show{display:block}
+  .form-success b{font-family:var(--serif);font-size:19px;font-weight:500;display:block}
+  .form-success p{font-size:13.5px;color:var(--ink2);margin-top:4px}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--dark);color:#ece9e2;position:relative;overflow:hidden}
+  footer::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(244,241,236,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,236,.04) 1px,transparent 1px);background-size:110px 110px}
+  footer .wrap{position:relative;padding-top:clamp(60px,8vw,110px);padding-bottom:44px}
+  footer h2{font-size:clamp(40px,5.6vw,78px);max-width:12em}
+  footer .f-sub{color:#b9bdc2;max-width:520px;margin-top:20px;font-size:15.5px;line-height:1.65}
+  .f-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--darkline);margin-top:clamp(40px,5vw,64px);padding-top:24px}
+  .f-cols .lab{font-size:10px;letter-spacing:.22em;color:#9aa0a6;font-weight:700;text-transform:uppercase}
+  .f-cols .val{margin-top:8px;font-weight:600;font-size:14.5px}
+  .news{display:flex;gap:0;margin-top:34px;max-width:520px}
+  .news input{flex:1;background:transparent;border:1px solid var(--darkline);border-right:none;color:#ece9e2;padding:12px 14px;font-family:var(--sans);font-size:14px;min-width:0}
+  .news input::placeholder{color:#9aa0a6}
+  .news button{background:#ece9e2;color:var(--dark);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px}
+  .news-msg{font-size:12.5px;color:#cfe3c8;margin-top:10px;min-height:18px}
+  .f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--darkline);margin-top:40px;padding-top:22px;font-size:12px;color:#9aa0a6}
+  .whatsapp{position:fixed;right:18px;bottom:18px;z-index:70;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .whatsapp svg{width:28px;height:28px;fill:#fff}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1080px){
+    .nav nav{display:none}
+    .burger{display:grid}
+    .lang{display:none}
+    .study-layout{grid-template-columns:1fr}
+    .study-tabs{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:6px}
+    .study-tabs .lab{display:none}
+    .study-tab{border-left:none;border-bottom:2px solid var(--line2);white-space:nowrap;width:auto;padding:12px 10px}
+    .study-tab.active{border-bottom-color:var(--bronze)}
+    .study-tab .bar{display:none}
+    .perf-grid{grid-template-columns:1fr 1fr}
+    .perf-grid .intro{grid-column:1/-1}
+    .hero-note{display:none}
+  }
+  @media(max-width:640px){
+    header .cta-dark{display:none}
+    .hero-stats{padding-bottom:84px}
+  }
+  @media(max-width:820px){
+    .marque-grid,.split-head,.cabin-layout,.tech-layout,.conf-grid,.drive-sec{grid-template-columns:1fr}
+    .cat-grid,.model-grid{grid-template-columns:1fr}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .perf-lower{grid-template-columns:1fr}
+    .wheel-card{max-width:320px}
+    .facts{grid-template-columns:1fr;gap:14px}
+    .spec-strip{grid-template-columns:repeat(2,1fr)}
+    .f-grid{grid-template-columns:1fr}
+    .f-cols{grid-template-columns:1fr}
+    .seat-inset{position:static;width:100%;margin-top:14px;box-shadow:none;padding:0}
+    .seat-inset img{aspect-ratio:16/9}
+    .hero-polaroid{display:none}
+    .hero h1{font-size:clamp(52px,15vw,84px)}
+    .cta-dark{padding:0 14px;font-size:10px}
+    .brand .name{font-size:14px;letter-spacing:.26em}
+    .hero-stats .scroll-hint{display:none}
   }
 </style>
 </head>
 <body>
 
-<header>
+<header id="header">
+  <div class="progress" id="progress"></div>
   <div class="wrap nav">
-    <a class="logo" href="#home" aria-label="Aurelle home">
-      <span class="word">AURELLE</span>
-      <span class="sub" style="display:block">Parfums · Paris</span>
+    <a class="brand" href="#top" aria-label="Veloce Automobili home">
+      <span class="mark">V</span>
+      <span><span class="name">VELOCE</span><span class="sub">AUTOMOBILI · MODENA</span></span>
     </a>
-    <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
-    </button>
-    <nav class="main" id="mainNav" aria-label="Primary">
-      <a href="#home" class="active">Home</a>
-      <a href="#shop">Shop</a>
-      <a href="#fragrance">Fragrance</a>
-      <a href="#about">About</a>
-      <a href="#pyramid">Pyramid</a>
-      <a href="#discovery">Discovery</a>
-      <a href="#contact">Contact</a>
+    <nav aria-label="Primary">
+      <a href="#marque" data-nav>The Marque</a>
+      <a href="#design" data-nav>Design</a>
+      <a href="#performance" data-nav>Performance</a>
+      <a href="#interior" data-nav>Interior</a>
+      <a href="#technology" data-nav>Technology</a>
+      <a href="#categories" data-nav>Categories</a>
+      <a href="#models" data-nav>Models</a>
     </nav>
-    <div class="nav-icons">
-      <a class="icon-btn" href="https://wa.me/33142600000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="color:var(--gold-bright)">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-      </a>
-      <button class="icon-btn" id="searchBtn" aria-label="Search fragrances">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      </button>
-      <button class="icon-btn" id="bagBtn" aria-label="Open shopping bag">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
-        <span class="count" id="bagCount" hidden>0</span>
-      </button>
-    </div>
+    <span class="lang"><b>EN</b> · IT</span>
+    <a class="cta-dark" href="#drive">Book a Private Drive <span aria-hidden="true">↗</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#marque">The Marque</a><a href="#design">Design</a><a href="#performance">Performance</a>
+    <a href="#interior">Interior</a><a href="#technology">Technology</a><a href="#categories">Categories</a>
+    <a href="#models">Models</a><a href="#atelier">Atelier</a><a href="#gallery">Gallery</a><a href="#drive">Book a Private Drive</a>
   </div>
 </header>
 
-<main>
+<main id="top">
+
   <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-bg"><img src="images/image-01.webp" alt="Aurelle Noir — black glass extrait de parfum bottle with faceted cap against golden smoke" /></div>
+  <section class="hero">
+    <div class="hero-bg"><img src="images/image-01.webp" alt="Veloce Vento grand tourer in champagne metallic inside a travertine atelier" /></div>
+    <figure class="hero-polaroid">
+      <img src="images/image-02.webp" alt="Close-up of the Vento continuous amber light signature" />
+      <figcaption>Alba Signature · Light Study</figcaption>
+    </figure>
     <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="kicker">Premium Collection</p>
-        <h1 class="display">Timeless Allure,<br /><em>Luxury Dreams</em></h1>
-        <p class="lede">A bespoke artisanal elixir born in the heart of Paris — smoked Damask rose, golden amber resin and velvety nocturnal musk, composed into an unforgettable sillage.</p>
-        <div class="hero-price">
-          <span class="amount">$340.00</span><span class="dot">·</span>
-          <span class="spec">100ml Extrait de Parfum</span>
-        </div>
-        <div class="hero-cta">
-          <a class="btn" href="#shop">Discover More <span class="arr">→</span></a>
-          <a class="link-under" href="#fragrance">View Notes</a>
-        </div>
+      <div class="hero-top">
+        <div class="lft"><span class="dash"></span><span class="kicker">The New Vento · Grand Tourer</span></div>
+        <span class="small-note">● Edition One · MMXXVI</span>
       </div>
-      <div class="hero-meta"><b>N° 01 — Aurelle Noir</b>Extrait · 35% Pure Parfum</div>
+      <h1 class="h-display">Speed,<br /><em>composed.</em><span class="dot">.</span></h1>
+      <p class="lead hero-sub">An electric grand tourer for those who measure luxury in silence, and progress in feeling. Hand-finished in Modena, in strictly limited numbers.</p>
+      <div class="hero-actions">
+        <a class="cta-dark" href="#design" style="height:52px;padding:0 26px">Explore the Vento <span aria-hidden="true">↗</span></a>
+        <a class="link-arrow" href="#atelier">Configure Yours <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="lab">WLTP Range</div><div class="val">615 <small>km</small></div></div>
+        <div class="hstat"><div class="lab">0–100 km/h</div><div class="val">3.2 <small>s</small></div></div>
+        <div class="hstat"><div class="lab">Dual Motor</div><div class="val">745 <small>CV</small></div></div>
+        <div class="scroll-hint"><span>◎ Scroll to Discover</span><span class="journal">Veloce Journal <i>No. 04</i></span></div>
+      </div>
     </div>
+    <aside class="hero-note">
+      <span class="kicker">Atelier Note</span>
+      <blockquote>“Nothing added that the eye must explain.”</blockquote>
+      <div class="who"><span>L. Ferrante</span><span>Design</span></div>
+    </aside>
   </section>
 
-  <!-- SHOP / CAROUSEL -->
-  <section class="section shop" id="shop">
+  <!-- 01 THE MARQUE -->
+  <section id="marque">
     <div class="wrap">
-      <div class="shop-head reveal">
-        <div>
-          <p class="kicker">The Collection</p>
-          <h2 class="section-title" style="margin-top:1rem">Six Signature <em>Extraits</em></h2>
+      <div class="sec-head reveal"><span class="num">01</span><span class="rule"></span><span class="kicker">The Marque</span><span class="side">Modena · Since 1962</span></div>
+      <div class="marque-grid">
+        <h2 class="h-display reveal">Built slowly,<br /><em>on purpose</em><br />and by hand.</h2>
+        <div class="marque-copy reveal">
+          <p class="lead">Veloce was founded on a simple, inconvenient belief: a grand tourer should make the journey feel longer, not shorter. Six decades later, the Vento remains the evidence.</p>
+          <p class="lead" style="font-size:15px">Every car leaves our Modena atelier with a bound book recording the people who built it, the tree that gave its veneer, and the road on which it was signed off.</p>
+          <div class="approach"><span class="kicker">Our Approach</span><span class="plus">+</span></div>
         </div>
-        <p class="count-note">Flacon <span id="flaconIdx">03</span> of 06 · Drag, tap or use arrows</p>
       </div>
-      <div class="stage" id="stage" aria-label="Fragrance carousel"></div>
-      <div class="stage-nav">
-        <button class="round-btn" id="prevBtn" aria-label="Previous fragrance">‹</button>
-        <div class="dots" id="dots"></div>
-        <button class="round-btn" id="nextBtn" aria-label="Next fragrance">›</button>
-      </div>
-      <div class="product-detail reveal" id="productDetail" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- FRAGRANCE NOTES -->
-  <section class="section notes-sec" id="fragrance">
-    <div class="notes-bg"><img src="images/image-02.webp" alt="" aria-hidden="true" /></div>
-    <div class="wrap notes-grid">
-      <div class="reveal">
-        <p class="kicker">Chapter 01 of 03</p>
-        <h2 class="section-title" style="margin-top:1rem">Fragrance <em>Notes</em></h2>
-        <div class="note-tabs" id="noteTabs" role="tablist" aria-label="Fragrance note layers"></div>
-        <p class="note-desc" id="noteDesc"></p>
-      </div>
-      <div class="profile reveal">
-        <h3 style="font-size:1.9rem;text-transform:uppercase;letter-spacing:.04em">Fragrance Profile</h3>
-        <div class="deg"><span id="degVal">36°</span><small>Diffusion Arc</small></div>
-        <div class="dial" aria-hidden="true"></div>
-        <div class="spec-rows">
-          <div><span>Concentration</span><span>35% Pure Extrait</span></div>
-          <div><span>Distillation</span><span>Cold-Press Hydro-Distillation</span></div>
-          <div><span>Longevity</span><span>12 – 14 Hours on Skin</span></div>
-          <div><span>Sillage</span><span>Heavy, Radiant Trail</span></div>
+      <div class="marque-imgs">
+        <figure class="big reveal">
+          <img src="images/image-03.webp" alt="Side profile of the Veloce Vento showing its unbroken shoulder line" />
+          <figcaption><span>Form Study 01 · The Unbroken Shoulder</span><span>Modena, IT</span></figcaption>
+        </figure>
+        <div class="reveal">
+          <figure>
+            <img src="images/image-04.webp" alt="Veloce Vento cabin in cream and cognac leather looking toward the Ligurian coast" style="aspect-ratio:4/3.1;object-fit:cover;width:100%" />
+          </figure>
+          <div class="quote-card">
+            <blockquote>“Every surface should be quiet enough to hear.”</blockquote>
+            <div class="who">Lucia Ferrante · Chief Design Officer</div>
+          </div>
         </div>
+      </div>
+      <div class="facts reveal">
+        <div><div class="lab">Founded</div><div class="val">1962, Modena</div></div>
+        <div><div class="lab">Annual Production</div><div class="val">Fewer than 340 cars</div></div>
+        <div><div class="lab">Commissioning</div><div class="val">By private appointment</div></div>
       </div>
     </div>
   </section>
 
-  <!-- BRAND STORY -->
-  <section class="section" id="about">
-    <div class="wrap story-grid">
-      <div class="reveal">
-        <span class="pill">✦ Paris 1928 · Atelier</span>
-        <h2 class="section-title">Brand <em>Story</em></h2>
-        <div class="story-tags">
-          <span class="t1">Artisanal Distillation</span><span class="sep"></span><span class="t2">180 Days Maceration</span>
-        </div>
-        <p class="lede" style="max-width:52ch">Every drop of AURELLE is distilled in small copper alembic stills. We age our pure perfume concentrates in seasoned French Limousin oak casks for a minimum of 180 days before hand-bottling — unlocking an olfactory depth that commercial synthesis simply cannot replicate.</p>
-        <div class="story-stats">
-          <div><div class="num">1928</div><div class="lab">Founded in Paris</div></div>
-          <div><div class="num">180</div><div class="lab">Days in Oak Casks</div></div>
-          <div><div class="num">35%</div><div class="lab">Pure Extrait</div></div>
-        </div>
-        <a class="btn" href="#pyramid">Explore the Atelier <span class="arr">→</span></a>
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="mqTrack">
+      <span>Handcrafted in Modena <i class="dia">◆</i> Since 1962 <i class="dia">◆</i> The Art of Quiet Speed <i class="dia">◆</i> Bespoke Commissioning <i class="dia">◆</i> Limited Annual Production <i class="dia">◆</i></span>
+      <span>Handcrafted in Modena <i class="dia">◆</i> Since 1962 <i class="dia">◆</i> The Art of Quiet Speed <i class="dia">◆</i> Bespoke Commissioning <i class="dia">◆</i> Limited Annual Production <i class="dia">◆</i></span>
+    </div>
+  </div>
+
+  <!-- 02 DESIGN -->
+  <section id="design">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">02</span><span class="rule"></span><span class="kicker">Exterior · Design</span><span class="side">Five studies of one silhouette</span></div>
+      <div class="split-head">
+        <h2 class="h-display reveal">One line,<br /><em>drawn without lifting the pen.</em></h2>
+        <p class="lead reveal">There is no signature flourish on the Vento. There is one line, continued everywhere the light happens to fall. Explore its five defining studies — each annotated by the atelier that shaped it.</p>
       </div>
-      <div class="story-img reveal">
-        <img src="images/image-03.webp" alt="Golden amber Aurelle extrait bottle with brushed gold cap wreathed in smoke" />
-        <div class="cap"><b>Aurelle · Paris</b><span>100 ml · Extrait de Parfum</span></div>
+      <div class="study-layout">
+        <div class="study-tabs reveal" role="tablist" aria-label="Design studies">
+          <div class="lab">Studies</div>
+          <button class="study-tab active" data-study="0" role="tab"><span><span class="n">01</span>Front</span><span class="bar"></span></button>
+          <button class="study-tab" data-study="1" role="tab"><span><span class="n">02</span>Side</span><span class="bar"></span></button>
+          <button class="study-tab" data-study="2" role="tab"><span><span class="n">03</span>Rear</span><span class="bar"></span></button>
+          <button class="study-tab" data-study="3" role="tab"><span><span class="n">04</span>Lighting</span><span class="bar"></span></button>
+          <button class="study-tab" data-study="4" role="tab"><span><span class="n">05</span>Wheels</span><span class="bar"></span></button>
+        </div>
+        <div class="study-stage reveal">
+          <img id="studyImg" src="images/image-01.webp" alt="Design study image" />
+          <span class="chip" id="studyChip">● Study 01 / 05</span>
+          <span class="tag" id="studyTag">Front Design · Veloce</span>
+        </div>
+        <div class="study-info reveal">
+          <span class="bignum" id="studyNum">01</span><span class="cat" id="studyCat">Front Design</span>
+          <h3 id="studyTitle">A face in no hurry.</h3>
+          <p id="studyCopy"></p>
+          <div class="poi"><div class="lab">Points of Interest</div><ul id="studyPoi"></ul></div>
+          <div class="study-nav">
+            <button class="round-btn" id="studyPrev" aria-label="Previous study">‹</button>
+            <button class="round-btn" id="studyNext" aria-label="Next study">›</button>
+            <span class="count"><span id="studyCount">01</span> <span>— 05</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="spec-strip reveal">
+        <div><div class="val">4,985 / 1,952 mm</div><div class="lab">Length / Width</div></div>
+        <div><div class="val">2,975 mm</div><div class="lab">Wheelbase</div></div>
+        <div><div class="val">0.21 Cd</div><div class="lab">Drag Coefficient</div></div>
+        <div><div class="val">21–22 inch forged</div><div class="lab">Wheels</div></div>
       </div>
     </div>
   </section>
 
-  <!-- OLFACTORY PYRAMID -->
-  <section class="section pyramid" id="pyramid">
-    <div class="pyramid-bg"><img src="images/image-04.webp" alt="" aria-hidden="true" /></div>
-    <div class="wrap pyramid-inner reveal">
-      <p class="kicker center">Architecture · Section V</p>
-      <h2 class="section-title" style="margin-top:1rem">The Olfactory <em>Pyramid</em></h2>
-      <div class="pyr-tabs" id="pyrTabs" role="tablist" aria-label="Olfactory pyramid phases"></div>
-      <span class="time-pill">◆ <span id="pyrTime">0 — 15 Mins</span> ◆</span>
-      <h3 class="pyr-title" id="pyrTitle"></h3>
-      <p class="pyr-body" id="pyrBody"></p>
-      <p class="essences"><b>Key Essences</b><span id="pyrEss"></span></p>
-      <div class="pyr-cards">
-        <div class="pyr-card"><div class="h">◈ Thermal Phase</div><div class="v" id="pyrThermal"></div></div>
-        <div class="pyr-card"><div class="h">≋ Sillage Arc</div><div class="v" id="pyrSillage"></div></div>
+  <!-- 03 PERFORMANCE -->
+  <section id="performance" class="dark-sec">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num" style="color:var(--bronze2)">03</span><span class="rule"></span><span class="kicker">Performance &amp; Engineering</span><span class="side">Vento Edition One · Technical Dossier</span></div>
+      <div class="perf-grid">
+        <div class="intro reveal">
+          <h2 class="h-display">Engineering<br /><em>beyond the obvious.</em></h2>
+          <p>The numbers are the beginning of the story, not the point of it. Every figure was tuned for the way a road actually arrives — gradually, then all at once.</p>
+          <a class="btn-ghost" href="#drive">Experience It ↗</a>
+          <p style="margin-top:16px;font-size:11px;letter-spacing:.18em;color:#9aa0a6;font-weight:700">⬡ AWD · 920 V ARCHITECTURE</p>
+        </div>
+        <div class="pstat reveal"><div class="lab">Combined Output</div><div class="val">745 <small>CV</small></div><div class="sub">Dual permanent-magnet synchronous motors</div><div class="bar"><i style="width:82%"></i></div></div>
+        <div class="pstat reveal"><div class="lab">Instant Torque</div><div class="val">940 <small>Nm</small></div><div class="sub">From 0 rpm through all four wheels</div><div class="bar"><i style="width:94%"></i></div></div>
+        <div class="pstat reveal"><div class="lab">0 – 100 km/h</div><div class="val">3.2 <small>s</small></div><div class="sub">Launch control · without rollout</div><div class="bar"><i style="width:64%"></i></div></div>
       </div>
-      <div class="stage-nav" style="margin-top:2.4rem">
-        <button class="round-btn" id="pyrPrev" aria-label="Previous phase">‹</button>
-        <div class="dots" id="pyrDots"></div>
-        <button class="round-btn" id="pyrNext" aria-label="Next phase">›</button>
+      <div class="perf-lower">
+        <figure class="wheel-card reveal">
+          <img src="images/image-05.webp" alt="Forged bronze wheel and brake of the Veloce Vento" />
+          <figcaption><div class="t1">Unsprung Mass · −2.4 kg per corner</div><div class="t2">Forged. Not cast.</div></figcaption>
+        </figure>
+        <div class="drive-panel reveal">
+          <div class="drive-top">
+            <div><div class="lab">Drive Character</div><div class="mode-name"><span id="modeName">Viaggio</span><small id="modeAvail">820 Nm Available</small></div></div>
+            <div class="mode-tabs" role="tablist" aria-label="Drive character">
+              <button class="mode-tab" data-mode="0" role="tab">Calmo</button>
+              <button class="mode-tab active" data-mode="1" role="tab">Viaggio</button>
+              <button class="mode-tab" data-mode="2" role="tab">Tempesta</button>
+            </div>
+          </div>
+          <svg class="curve" viewBox="0 0 640 170" width="100%" height="150" role="img" aria-label="Torque curve chart">
+            <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c491" stop-opacity=".35"/><stop offset="1" stop-color="#e8c491" stop-opacity="0"/></linearGradient></defs>
+            <g stroke="rgba(244,241,236,.09)"><line x1="0" y1="42" x2="640" y2="42"/><line x1="0" y1="84" x2="640" y2="84"/><line x1="0" y1="126" x2="640" y2="126"/></g>
+            <path id="curveFill" fill="url(#cg)" d=""/>
+            <path id="curveLine" fill="none" stroke="#e8c491" stroke-width="1.6" d=""/>
+            <line id="curveMark" x1="0" y1="10" x2="0" y2="150" stroke="rgba(244,241,236,.3)" stroke-dasharray="3 4"/>
+            <circle id="curveDot" r="3.6" fill="#e8c491"/>
+            <text x="0" y="166" fill="#9aa0a6" font-size="9">0</text>
+            <text x="300" y="166" fill="#9aa0a6" font-size="9" letter-spacing="2">TORQUE · NM</text>
+            <text x="586" y="166" fill="#9aa0a6" font-size="9">7,500 RPM</text>
+          </svg>
+          <p class="drive-desc" id="modeDesc"></p>
+          <div class="drive-figs">
+            <div><div class="lab">Torque</div><div class="val" id="modeTorque">—</div></div>
+            <div><div class="lab">Output</div><div class="val" id="modeOutput">—</div></div>
+            <div><div class="lab">Est. Range</div><div class="val" id="modeRange">—</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="eng-notes reveal">
+        <div class="head"><h3>Engineering notes</h3><span class="small-note" style="color:#9aa0a6">Four decisions that changed the car</span></div>
+        <div class="acc-item open">
+          <button class="acc-btn" aria-expanded="true"><span class="lett">A</span><span class="ttl">Monocoque in carbon &amp; aluminium</span><span class="pm">+</span></button>
+          <div class="acc-body">A bonded hybrid structure weighing 214 kg, twisting at 32,000 Nm per degree — the stiffness that lets the cabin stay silent at speed.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false"><span class="lett">B</span><span class="ttl">112 kWh structural battery</span><span class="pm">+</span></button>
+          <div class="acc-body">Cells form part of the floor, lowering the centre of gravity below the wheel hubs and freeing the cabin of a transmission tunnel entirely.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false"><span class="lett">C</span><span class="ttl">Active slipstream aero</span><span class="pm">+</span></button>
+          <div class="acc-body">A single aperture channels air across the body rather than into it. Surfaces open only when cooling demands — never for theatre.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false"><span class="lett">D</span><span class="ttl">48-volt active suspension</span><span class="pm">+</span></button>
+          <div class="acc-body">Each corner reads the road 1,000 times per second and leans into it, so the body stays level while the wheels do the work.</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- DISCOVERY -->
-  <section class="section" id="discovery">
-    <div class="wrap disc-grid">
-      <div class="disc-img reveal">
-        <img src="images/image-05.webp" alt="Aurelle discovery coffret with five miniature perfume flacons" />
-        <span class="price-tag">Coffret · $45</span>
+  <!-- 04 INTERIOR -->
+  <section id="interior">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">04</span><span class="rule"></span><span class="kicker">Interior · The Cabin</span><span class="side">Atelier Modena · Hand-Finished</span></div>
+      <div class="split-head">
+        <h2 class="h-display reveal">A room that<br /><em>happens to move.</em></h2>
+        <p class="lead reveal">We began with the seat, not the screen. Natural materials are chosen by hand and allowed to age; technology is placed where a thumb expects it, then made quiet.<br /><span class="small-note" style="display:inline-block;margin-top:12px">Tap the markers to explore six details</span></p>
       </div>
-      <div class="reveal">
-        <p class="kicker">January / Collection</p>
-        <h2 class="section-title" style="margin:1rem 0 1.1rem">More Than a <em>Parfum.</em></h2>
-        <p class="lede" style="max-width:52ch">A sensory invocation of raw emotion, aged botanicals and eternal Paris elegance. Begin with the Discovery Coffret — five flacons, one for every mood of the house — and your $45 is credited back toward a full bottle.</p>
-        <div class="contents">
-          <ul>
-            <li><span class="n">Aurelle Noir</span><span class="d">Smoked oud · Amber</span></li>
-            <li><span class="n">Royale d'Or</span><span class="d">Golden amber · Vanilla</span></li>
-            <li><span class="n">Rouge Impérial</span><span class="d">Damask rose · Saffron</span></li>
-            <li><span class="n">Oud Émeraude</span><span class="d">Emerald vetiver · Cedar</span></li>
-            <li><span class="n">Brume d'Ozone</span><span class="d">Sea mist · White musk</span></li>
-          </ul>
+      <div class="cabin-layout">
+        <div class="reveal">
+          <div class="cabin-stage" id="cabinStage">
+            <img src="images/image-04.webp" alt="Veloce Vento cabin with panoramic display and the Ligurian coast ahead" />
+            <figure class="seat-inset">
+              <img src="images/image-06.webp" alt="Hand-stitched quilted leather seats of the Vento" />
+              <figcaption>Twenty-Way · Hand-Stitched</figcaption>
+            </figure>
+          </div>
+          <div class="spec-strip" style="margin-top:64px">
+            <div><div class="val" style="font-family:var(--serif);font-size:22px">Four</div><div class="lab">Individually Sculpted Seats</div></div>
+            <div><div class="val" style="font-family:var(--serif);font-size:22px">16.8″</div><div class="lab">Curved Halo Glass</div></div>
+            <div><div class="val" style="font-family:var(--serif);font-size:22px">29</div><div class="lab">Élan Audio Channels</div></div>
+            <div><div class="val" style="font-family:var(--serif);font-size:22px">34 dB</div><div class="lab">At 120 km/h</div></div>
+          </div>
         </div>
-        <div class="hero-cta">
-          <button class="btn solid" id="addDiscovery">Add Coffret — $45 <span class="arr" style="border-color:rgba(0,0,0,.25);color:#0d0a06">→</span></button>
-        </div>
-        <div class="disc-perks">
-          <span><i></i>5 × 5ml Discovery Flacons</span>
-          <span><i></i>$45 Voucher Credited Back</span>
-          <span><i></i>Insured Global Delivery</span>
+        <div class="cabin-info reveal">
+          <span class="small-note">Cabin Annotations · <span id="cabinCount">01 / 06</span></span>
+          <h3 id="cabinTitle" style="margin-top:10px">Sculpted dashboard</h3>
+          <p id="cabinCopy"></p>
+          <div class="detail-list" id="detailList"></div>
+          <div class="materials">
+            <div class="lab">Materials in this cabin</div>
+            <div class="swatches" id="swatches"></div>
+            <div class="mat-info"><div class="nm"><span id="matName" style="color:var(--ink);font-size:14.5px;letter-spacing:0;text-transform:none"></span><span id="matOrigin"></span></div><p id="matCopy"></p></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- COLLECTION BANNER -->
-  <section style="position:relative;overflow:hidden">
-    <img src="images/image-06.webp" alt="The complete Aurelle collection — six extrait flacons in black, gold, ruby, emerald, smoke and crystal" style="width:100%;height:min(52vh,480px);object-fit:cover" />
-    <div style="position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 45%,rgba(5,4,3,.55));display:flex;align-items:flex-end;justify-content:center;padding-bottom:2rem">
-      <p style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:var(--cream-dim);margin:0">La Collection Complète · Paris</p>
+  <!-- 05 TECHNOLOGY -->
+  <section id="technology">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">05</span><span class="rule"></span><span class="kicker">Technology · Intelligence</span><span class="side">● Veloce Pilot · Level 2+</span></div>
+      <div class="split-head">
+        <h2 class="h-display reveal">Intelligence,<br /><em>kept discreet.</em></h2>
+        <p class="lead reveal">We engineer assistance, not interference. Every system in the Vento waits to be needed, explains itself when it acts, and disappears the moment it is not.</p>
+      </div>
+      <div class="tech-layout">
+        <div class="tech-stage reveal">
+          <img src="images/image-04.webp" alt="Halo interface of the Veloce Vento showing a coastal route" />
+          <span class="chip">Halo Interface · 16.8″</span>
+          <div class="db"><div class="a">Cabin</div><div class="b">34<small style="font-size:11px"> dB</small></div></div>
+          <div class="cap"><div class="a">T01 · Active System</div><div class="b">Veloce Pilot</div></div>
+        </div>
+        <div class="tech-acc reveal" id="techAcc">
+          <div class="acc-item open">
+            <button class="acc-btn" aria-expanded="true"><span class="lett">T01</span><span class="ttl">Veloce Pilot<small>A quiet co-driver, never a back-seat driver.</small></span><span class="pm">+</span></button>
+            <div class="acc-body">Five radar units, eleven cameras and a front-facing lidar provide Level 2+ assistance. The system is deliberately conservative: it intervenes late, gently, and always tells you why.
+              <div class="tagrow"><span>Level 2+</span><span>Overtaking Assist</span><span>Remote Valet</span></div>
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" aria-expanded="false"><span class="lett">T02</span><span class="ttl">Halo interface<small>Technology that withdraws when you arrive.</small></span><span class="pm">+</span></button>
+            <div class="acc-body">One curved sheet of glass carries only what the moment needs. Park, and it dims to a walnut-dark calm; the cabin returns to being a room.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" aria-expanded="false"><span class="lett">T03</span><span class="ttl">Silence engineering<small>Our loudest statement is quiet.</small></span><span class="pm">+</span></button>
+            <div class="acc-body">Acoustic glass, a sealed underbody and active cancellation hold the cabin at 34 dB at 120 km/h — quieter than a library reading room.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" aria-expanded="false"><span class="lett">T04</span><span class="ttl">Responsible energy<small>Fast, without hurry.</small></span><span class="pm">+</span></button>
+            <div class="acc-body">A 920-volt architecture charges 10–80% in 18 minutes, preconditioning itself along the route so a stop is a pause, not an errand.</div>
+          </div>
+          <p class="form-note" style="margin-top:16px">Assistance features require driver supervision.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 CATEGORIES -->
+  <section id="categories">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">06</span><span class="rule"></span><span class="kicker">The Collection · Categories</span><span class="side">Three body styles · Three temperaments</span></div>
+      <div class="split-head">
+        <h2 class="h-display reveal">Choose your<br /><em>character.</em></h2>
+        <p class="lead reveal">Every Veloce belongs to a clear body-style category. Choose the character that fits your road — the lineup below will narrow to that category, and only that category.</p>
+      </div>
+      <div class="cat-grid">
+        <button class="cat-card reveal" data-cat="gt">
+          <img src="images/image-01.webp" alt="Vento Gran Turismo in the atelier" />
+          <span class="body">
+            <span class="cat-lab">Grand Tourer</span>
+            <h3>The long way, taken slowly</h3>
+            <p>Four seats, a silent cabin and a range that outlasts the day. The original Veloce idea, drawn in one continuous line.</p>
+            <ul><li>Up to 615 km</li><li>745 CV</li><li>Four seats</li></ul>
+            <span class="in-cat">In this category · <b>Vento Gran Turismo</b></span>
+          </span>
+        </button>
+        <button class="cat-card reveal" data-cat="sport">
+          <img src="images/image-07.webp" alt="Vento S Corsa sports coupe in graphite with bronze accents" />
+          <span class="body">
+            <span class="cat-lab">Sport</span>
+            <h3>The focused expression</h3>
+            <p>Lower, lighter and rear-biased, built in a strictly limited annual series for the road over the pass, not around it.</p>
+            <ul><li>855 CV</li><li>2.7 s</li><li>148 units / year</li></ul>
+            <span class="in-cat">In this category · <b>Vento S Corsa</b></span>
+          </span>
+        </button>
+        <button class="cat-card reveal" data-cat="suv">
+          <img src="images/image-08.webp" alt="Alba Alta luxury electric SUV in pearl champagne" />
+          <span class="body">
+            <span class="cat-lab">Sport Utility</span>
+            <h3>The estate philosophy, raised</h3>
+            <p>Five seats, uninterrupted light through the glasshouse and the same hand-finished restraint, at altitude.</p>
+            <ul><li>665 CV</li><li>665 km</li><li>Five seats</li></ul>
+            <span class="in-cat">In this category · <b>Alba Alta</b></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 MODELS -->
+  <section id="models">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">07</span><span class="rule"></span><span class="kicker">The Lineup · Models</span><span class="side">Three models · Three categories</span></div>
+      <div class="split-head">
+        <h2 class="h-display reveal">Three ways<br /><em>to disappear.</em></h2>
+        <p class="lead reveal">One grand-touring idea, expressed at three different tempos. Browse by category to narrow the collection, or compare every figure side by side.</p>
+      </div>
+      <div class="filter-row reveal">
+        <span class="lab">Filter by category</span>
+        <button class="filter-btn active" data-filter="all">Full Collection</button>
+        <button class="filter-btn" data-filter="gt">Grand Tourer</button>
+        <button class="filter-btn" data-filter="sport">Sport</button>
+        <button class="filter-btn" data-filter="suv">Sport Utility</button>
+        <span class="filter-count" id="filterCount">3 of 3 models · all categories</span>
+      </div>
+      <div class="model-grid">
+        <article class="model-card reveal" data-cat="gt">
+          <img src="images/image-01.webp" alt="Veloce Vento Gran Turismo" />
+          <div class="body">
+            <span class="cat-lab">Grand Tourer</span>
+            <h3>Vento Gran Turismo</h3>
+            <div class="drivetrain">Dual motor · AWD · 745 CV · 615 km WLTP</div>
+            <p>A four-seat grand tourer drawn in one continuous gesture. Dual motors, an active aerodynamic silhouette and a cabin carved from natural materials.</p>
+            <div class="model-figs">
+              <div><div class="lab">Power</div><div class="val">745 CV</div></div>
+              <div><div class="lab">0–100</div><div class="val">3.2 s</div></div>
+              <div><div class="lab">Range</div><div class="val">615 km</div></div>
+            </div>
+            <a class="conf" href="#atelier">Configure Vento ↗</a>
+          </div>
+        </article>
+        <article class="model-card reveal" data-cat="sport">
+          <img src="images/image-07.webp" alt="Veloce Vento S Corsa" />
+          <div class="body">
+            <span class="cat-lab">Sport</span>
+            <h3>Vento S Corsa</h3>
+            <div class="drivetrain">Dual motor · AWD · 855 CV · 505 km WLTP</div>
+            <p>The most focused expression of the platform. Carbon roof, rear-biased torque and a strictly limited annual series of 148 cars.</p>
+            <div class="model-figs">
+              <div><div class="lab">Power</div><div class="val">855 CV</div></div>
+              <div><div class="lab">0–100</div><div class="val">2.7 s</div></div>
+              <div><div class="lab">Range</div><div class="val">505 km</div></div>
+            </div>
+            <a class="conf" href="#atelier">Configure Corsa ↗</a>
+          </div>
+        </article>
+        <article class="model-card reveal" data-cat="suv">
+          <img src="images/image-08.webp" alt="Veloce Alba Alta" />
+          <div class="body">
+            <span class="cat-lab">Sport Utility</span>
+            <h3>Alba Alta</h3>
+            <div class="drivetrain">Dual motor · AWD · 665 CV · 665 km WLTP</div>
+            <p>Five seats beneath an unbroken glasshouse. The estate philosophy, raised — with the same restraint, and a longer horizon.</p>
+            <div class="model-figs">
+              <div><div class="lab">Power</div><div class="val">665 CV</div></div>
+              <div><div class="lab">0–100</div><div class="val">4.1 s</div></div>
+              <div><div class="lab">Range</div><div class="val">665 km</div></div>
+            </div>
+            <a class="conf" href="#atelier">Configure Alba ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 ATELIER -->
+  <section id="atelier" class="atelier">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">08</span><span class="rule"></span><span class="kicker">Atelier · Commissioning</span><span class="side">Reference VEL-VE-2041</span></div>
+      <div class="split-head">
+        <h2 class="h-display reveal">Yours,<br /><em>unmistakably.</em></h2>
+        <p class="lead reveal">Begin a private commission. Every surface, thread and finish is chosen here, then realised by hand in Modena. Pricing is indicative and updates as you compose.</p>
+      </div>
+      <div class="conf-grid">
+        <div class="reveal">
+          <div class="conf-stage">
+            <img id="confImg" src="images/image-01.webp" alt="Your Veloce Vento commission preview" />
+            <div class="finish-name"><div class="a" id="confFinishName">Sabbia Champagne</div><div class="b" id="confFinishType">Signature Metallic</div></div>
+          </div>
+          <p class="form-note" style="margin-top:14px">Photography shows colour and trim intent. Final samples are approved in person at the atelier.</p>
+        </div>
+        <div class="reveal">
+          <div class="conf-group">
+            <div class="g-head"><h3>Paint &amp; Finish</h3><span>6 finishes</span></div>
+            <p>Signature and bespoke paint is mixed to order. Metallic finishes include a hand-polished clear coat, cured for 48 hours.</p>
+            <div class="finish-row" id="finishRow"></div>
+            <div class="mat-info"><div class="nm"><span id="finishName2" style="color:var(--ink);font-size:14.5px;letter-spacing:0;text-transform:none"></span><span id="finishPrice"></span></div></div>
+          </div>
+          <div class="conf-group">
+            <div class="g-head"><h3>Wheels</h3><span>Forged in Modena</span></div>
+            <div class="opt-row" id="wheelRow"></div>
+          </div>
+          <div class="conf-group">
+            <div class="g-head"><h3>Interior Trim</h3><span>Semi-aniline leather</span></div>
+            <div class="opt-row" id="trimRow"></div>
+          </div>
+          <div class="summary">
+            <div class="lab">Your Commission</div>
+            <div class="build-line" id="buildLine"></div>
+            <div class="total-row"><span class="lab">Indicative Total</span><span class="total" id="buildTotal">€0</span></div>
+            <p class="fine">Illustrative pricing. A designer confirms every commission before order.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">09</span><span class="rule"></span><span class="kicker">Gallery · Studies in Light</span><span class="side">09 studies · Select to view at scale</span></div>
+      <div class="split-head">
+        <h2 class="h-display reveal">Collected<br /><em>light.</em></h2>
+        <p class="lead reveal">An evolving photographic record — from the first light in the atelier to the last corner before home. Select a study to view it at scale.</p>
+      </div>
+      <div class="gal-grid" id="galGrid"></div>
+      <p class="form-note" style="margin-top:16px">Concept studies made for Veloce Automobili, Modena. Imagery is illustrative.</p>
+    </div>
+  </section>
+
+  <!-- 10 PRIVATE DRIVE -->
+  <section id="drive">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">10</span><span class="rule"></span><span class="kicker">Test Drive · By Appointment</span><span class="side">Complimentary · No obligation</span></div>
+      <div class="drive-sec">
+        <div class="drive-left reveal">
+          <h2 class="h-display" style="font-size:clamp(38px,4.4vw,58px)">The keys<br /><em>are yours.</em></h2>
+          <p class="lead" style="margin-top:18px">Tell us where and when. A Veloce host will meet you — at your home, your office, or the atelier — with the car prepared and the route already considered.</p>
+          <p class="quote">“Every drive begins<br />with a conversation.”</p>
+          <div class="contact">
+            <div><b>Email</b>atelier@veloce-automobili.example</div>
+            <div><b>Atelier</b>Atelier Centrale, Via del Vento 12, 41121 Modena, Italia · Mon–Sat 09:00–19:00</div>
+            <div><b>Route of the season</b>Modena → Liguria · 214 km · Liguria, 06:14</div>
+          </div>
+        </div>
+        <form class="td-form reveal" id="tdForm" novalidate>
+          <h3>Arrange your private drive</h3>
+          <p class="sub">A 60-minute drive, tailored to you. All details remain private. <span style="color:var(--bronze)">*</span> required</p>
+          <div class="f-grid">
+            <div class="f-field"><label for="fName">Full name <i>*</i></label><input id="fName" type="text" autocomplete="name" /><span class="err">Please tell us your name.</span></div>
+            <div class="f-field"><label for="fEmail">Email address <i>*</i></label><input id="fEmail" type="email" autocomplete="email" /><span class="err">A valid email helps us reply.</span></div>
+            <div class="f-field"><label for="fPhone">Phone number <i>*</i></label><input id="fPhone" type="tel" autocomplete="tel" /><span class="err">Please add a phone number.</span></div>
+            <div class="f-field"><label for="fModel">Vehicle of interest <i>*</i></label>
+              <select id="fModel"><option value="">Select a model…</option><option>Vento Gran Turismo</option><option>Vento S Corsa</option><option>Alba Alta</option></select>
+              <span class="err">Choose the car you would like to drive.</span></div>
+            <div class="f-field"><label for="fDate">Preferred date <i>*</i></label><input id="fDate" type="date" /><span class="err">Pick a date for your drive.</span></div>
+            <div class="f-field"><label for="fTime">Preferred time</label>
+              <select id="fTime"><option>Morning (09–12)</option><option>Afternoon (13–17)</option><option>Evening (18–20)</option></select></div>
+            <div class="f-field full"><label for="fNote">A note for your host (optional)</label><textarea id="fNote" maxlength="700" placeholder="A road you love, a question you carry…"></textarea><div class="char-count"><span id="charCount">0</span>/700 · We reply within one working day.</div></div>
+          </div>
+          <label class="consent"><input type="checkbox" id="fConsent" /> I agree to be contacted about this request (demonstration experience — no data is transmitted). <span style="color:var(--bronze)">*</span></label>
+          <span class="err" id="consentErr" style="display:none;color:#a33b2e;font-size:12px;font-weight:600">Please confirm so we may contact you.</span>
+          <div class="form-foot">
+            <button type="submit" class="cta-dark" style="height:50px;padding:0 26px">Request My Drive ↗</button>
+            <span class="form-note">Simulated enquiry · No external API is connected · Privacy respected</span>
+          </div>
+          <div class="form-success" id="formSuccess" role="status">
+            <b>Request received — grazie.</b>
+            <p id="successText">Your host will write within one working day to arrange the drive.</p>
+          </div>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
 <!-- FOOTER -->
-<footer id="contact">
+<footer>
   <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <a class="logo" href="#home"><span class="word">AURELLE</span><span class="sub" style="display:block">Parfums · Paris</span></a>
-        <p>Receive confidential dispatches on limited botanical harvests, private archive releases and master perfumer invitations.</p>
-      </div>
-      <form class="news" id="newsForm" novalidate>
-        <input type="email" id="newsEmail" placeholder="Enter email for private access" aria-label="Email address" autocomplete="email" />
-        <button class="btn solid" type="submit">Subscribe <span class="arr" style="border:none;padding:0;color:#0d0a06">→</span></button>
-        <p class="ok" id="newsOk">✦ Welcome to the private list. Your first dispatch arrives with the next harvest.</p>
-      </form>
+    <span class="small-note" style="color:#9aa0a6">Modena · 44°38′N 10°55′E</span>
+    <h2 class="h-display" style="margin-top:16px">There is no destination.<br /><em>Only arrival.</em></h2>
+    <p class="f-sub">A private presentation of the Vento, prepared around you. In Modena, London or New York — or somewhere with a better road.</p>
+    <form class="news" id="newsForm" novalidate>
+      <input type="email" id="newsEmail" placeholder="Email for the Veloce Journal — four letters a year" aria-label="Email for newsletter" />
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="news-msg" id="newsMsg"></div>
+    <div class="f-cols">
+      <div><div class="lab">Ateliers</div><div class="val">Modena · London · New York</div></div>
+      <div><div class="lab">Production</div><div class="val">Fewer than 340 cars annually</div></div>
+      <div><div class="lab">Journal</div><div class="val">Four letters each year</div></div>
     </div>
-    <div class="foot-cols">
-      <div>
-        <h4>About Us</h4>
-        <ul>
-          <li><a href="#about">The Atelier &amp; Lineage</a></li>
-          <li><a href="#about">Ethical Botanicals</a></li>
-          <li><a href="#about">Master Perfumer</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Customer Care</h4>
-        <ul>
-          <li><a class="gold" href="https://wa.me/33142600000" target="_blank" rel="noopener">WhatsApp: +33 1 42 60 00 00</a></li>
-          <li><a href="#discovery">Complimentary Shipping</a></li>
-          <li><a href="#discovery">Flacon Engraving</a></li>
-          <li><a href="#discovery">Voucher Redemption</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Social Links</h4>
-        <ul>
-          <li><a href="#" rel="noopener">Instagram</a></li>
-          <li><a href="#" rel="noopener">Twitter / X</a></li>
-          <li><a href="#" rel="noopener">YouTube</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact Us</h4>
-        <ul>
-          <li>Maison Aurelle Flagship</li>
-          <li>12 Rue de la Paix, Paris</li>
-          <li><a class="gold" href="mailto:concierge@aurelle-paris.com">concierge@aurelle-paris.com</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 AURELLE Haute Parfumerie. All rights reserved.</span>
-      <span class="pay">Amex <span>·</span><span>Apple Pay</span><span>·</span><span>Visa</span><span>·</span><span>Mastercard</span></span>
+    <div class="f-bottom">
+      <span>© MMXXVI Veloce Automobili · A demonstration experience — concept marque, illustrative figures.</span>
+      <span>Motor cars for the quietly certain</span>
     </div>
   </div>
 </footer>
 
-<!-- BAG DRAWER -->
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Shopping bag">
-  <div class="drawer-head">
-    <h3>Your Bag</h3>
-    <button class="icon-btn" id="drawerClose" aria-label="Close bag" style="font-size:1.3rem">✕</button>
-  </div>
-  <div class="drawer-items" id="drawerItems"></div>
-  <div class="drawer-foot">
-    <div class="total"><span>Total</span><b id="drawerTotal">$0.00</b></div>
-    <button class="btn solid" id="checkoutBtn">Proceed to Checkout</button>
-    <p class="drawer-note">Complimentary insured delivery worldwide · Engraving included</p>
-  </div>
-</aside>
+<a class="whatsapp" href="#drive" aria-label="Chat with the atelier">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.9 29l7.3-1.9c1.2.3 2.5.5 3.8.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.2c-.3.9-1.9 1.7-2.6 1.8-.7.1-1.5.2-5-1.1-4.2-1.7-6.9-6-7.1-6.3-.2-.3-1.7-2.3-1.7-4.4s1.1-3.1 1.5-3.5c.4-.4.9-.5 1.2-.5h.8c.3 0 .6-.1.9.7l1.3 3.1c.1.3.2.6 0 .9l-.6.9-.6.7c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l3 1.4c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+</a>
 
-<!-- SEARCH -->
-<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search fragrances">
-  <button class="icon-btn search-close" id="searchClose" aria-label="Close search" style="font-size:1.4rem">✕</button>
-  <div class="wrap">
-    <p class="kicker">Search the Maison</p>
-    <input type="search" id="searchInput" placeholder="Type a fragrance…" aria-label="Search fragrances" />
-    <div class="search-results" id="searchResults"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Gallery viewer">
+  <div>
+    <img id="lbImg" src="images/image-01.webp" alt="" />
+    <div class="lb-cap" id="lbCap"></div>
   </div>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close viewer">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous study">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next study">›</button>
 </div>
-
-<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
   "use strict";
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
 
-  /* ---------- Data ---------- */
-  var PRODUCTS = [
-    { name:"Aurelle Noir", price:340, img:"images/image-01.webp",
-      notes:"Cambodian Oud · Golden Amber · Nocturnal Musk",
-      desc:"The signature extrait. Smoked Cambodian agarwood fused with fossilised golden amber and a whisper of Damask rose — dark, magnetic, unforgettable." },
-    { name:"Royale d'Or", price:245, img:"images/image-03.webp",
-      notes:"Golden Amber · Bourbon Vanilla · Tonka",
-      desc:"Liquid gold in a flacon. Warm amber and bourbon vanilla melt into creamy tonka for a regal, sun-warmed trail that lasts from dusk to dawn." },
-    { name:"Rouge Impérial", price:220, img:"images/image-07.webp",
-      notes:"Damask Rose · Saffron · Patchouli",
-      desc:"A ruby-red declaration. Bulgarian and Damask roses ignited with Persian saffron over a deep patchouli heart — opulent, romantic, commanding." },
-    { name:"Oud Émeraude", price:195, img:"images/image-08.webp",
-      notes:"Vetiver · Cedarwood · Green Fig",
-      desc:"The green jewel of the house. Emerald vetiver and Atlas cedar cut with green fig leaf — cool, verdant and quietly powerful." },
-    { name:"Brume d'Ozone", price:175, img:"images/image-09.webp",
-      notes:"Sea Mist · Neroli · White Musk",
-      desc:"Paris after rain. Crystalline sea mist and neroli settle into clean white musk — the lightest extrait in the collection, endlessly fresh." },
-    { name:"Ombre Fumée", price:260, img:"images/image-02.webp",
-      notes:"Incense · Leather · Smoked Woods",
-      desc:"Smoke, sculpted. Frankincense and supple leather drift over smoked sandalwood — an evening extrait with a slow, hypnotic burn." }
-  ];
-  var DISCOVERY = { name:"Discovery Coffret — 5 × 5ml", price:45, img:"images/image-05.webp" };
-
-  var NOTES = [
-    { label:"Top Notes", name:"Bourbon Vanilla", deg:"18°",
-      desc:"A luminous opening of Madagascan bourbon vanilla and Calabrian bergamot — warm, bright and instantly inviting." },
-    { label:"Heart Notes", name:"Bulgarian Rose", deg:"36°",
-      desc:"Hand-picked Bulgarian and Damask roses at dawn, layered with night jasmine and a trace of Persian saffron at the core." },
-    { label:"Base Notes", name:"Cambodian Oud", deg:"54°",
-      desc:"Smoked Cambodian agarwood fused with fossilised golden ambergris — the deep balsamic foundation that carries the scent for 12 to 14 hours." }
-  ];
-
-  var PHASES = [
-    { rn:"I", title:"Top Notes", time:"0 — 15 Mins", head:"Luminous Opening Accord",
-      body:"A sparkling citrus-spiced crescendo crafted with cold-expressed Italian bergamot and pink peppercorns that instantly awakens the senses.",
-      ess:"Calabrian Bergamot · Pink Peppercorn · Crisp Mandarin Blossom",
-      thermal:"Diffusion @ 22°C", sillage:"High-Velocity Sillage" },
-    { rn:"II", title:"Heart Notes", time:"15 Mins — 4 Hours", head:"Floral Heart Revelation",
-      body:"The opening softens into a velvet heart of Damask rose and night-blooming jasmine, warmed by saffron and a breath of smoked incense.",
-      ess:"Damask Rose · Night Jasmine · Persian Saffron",
-      thermal:"Bloom Phase @ 30°C Skin Heat", sillage:"Radiant, Expanding Trail" },
-    { rn:"III", title:"Base Notes", time:"4 — 14 Hours", head:"The Eternal Dry-Down",
-      body:"Finally, the foundation endures: Cambodian oud, golden amber resin and nocturnal musk fused in oak for 180 days — the scent that remains on fabric for days.",
-      ess:"Cambodian Oud · Golden Amber · Nocturnal Musk",
-      thermal:"Slow-Release @ Ambient", sillage:"Intimate, Enduring Aura" }
-  ];
-
-  /* ---------- Toast ---------- */
-  var toast = document.getElementById("toast"), toastTimer = null;
-  function showToast(html){
-    toast.innerHTML = html;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
-  }
-
-  /* ---------- Mobile nav ---------- */
-  var burger = document.getElementById("burger"), mainNav = document.getElementById("mainNav");
-  burger.addEventListener("click", function(){
-    var open = mainNav.classList.toggle("open");
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  mainNav.addEventListener("click", function(e){
-    if (e.target.tagName === "A") mainNav.classList.remove("open");
-  });
-
-  /* Nav active state on scroll */
-  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll("a"));
-  var sections = ["home","shop","fragrance","about","pyramid","discovery","contact"];
+  /* header / progress / mobile menu */
+  var header = $("#header"), progress = $("#progress");
   function onScroll(){
-    var y = window.scrollY + 160, current = "home";
-    sections.forEach(function(id){
-      var el = document.getElementById(id);
-      if (el && el.offsetTop <= y) current = id;
-    });
-    navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + current); });
+    var y = window.scrollY || 0;
+    header.classList.toggle("scrolled", y > 30);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y/h*100) : 0) + "%";
   }
-  window.addEventListener("scroll", onScroll, { passive:true }); onScroll();
-
-  /* ---------- Carousel ---------- */
-  var stage = document.getElementById("stage"), dotsBox = document.getElementById("dots"),
-      detail = document.getElementById("productDetail"), flaconIdx = document.getElementById("flaconIdx");
-  var active = 0, cards = [], dotBtns = [];
-
-  PRODUCTS.forEach(function(p, i){
-    var c = document.createElement("button");
-    c.className = "card3d"; c.setAttribute("aria-label", p.name + " — $" + p.price);
-    c.innerHTML = '<img src="' + p.img + '" alt="' + p.name + ' perfume bottle" loading="lazy" />' +
-      '<span class="c-body" style="display:block"><span class="c-name" style="display:block">' + p.name + '</span>' +
-      '<span class="c-price" style="display:block">$' + p.price.toFixed(2) + '</span></span>';
-    c.addEventListener("click", function(){ goTo(i); });
-    stage.appendChild(c); cards.push(c);
-
-    var d = document.createElement("button");
-    d.setAttribute("aria-label", "Go to " + p.name);
-    d.addEventListener("click", function(){ goTo(i); });
-    dotsBox.appendChild(d); dotBtns.push(d);
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var burger = $("#burger"), mobileMenu = $("#mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open);
   });
+  $$("#mobileMenu a").forEach(function(a){ a.addEventListener("click", function(){ mobileMenu.classList.remove("open"); }); });
 
-  function layout(){
-    var narrow = window.innerWidth < 640;
-    cards.forEach(function(c, i){
-      var off = i - active;
-      var wrapped = ((off + PRODUCTS.length + Math.floor(PRODUCTS.length/2)) % PRODUCTS.length) - Math.floor(PRODUCTS.length/2);
-      var a = Math.abs(wrapped);
-      var x = wrapped * (narrow ? 97 : 205);
-      var z = -a * 190;
-      var r = wrapped * -32;
-      var s = wrapped === 0 ? 1.06 : Math.max(.78, 1 - a * .09);
-      var hideLimit = narrow ? 1 : 2;
-      c.style.transform = "translateX(" + x + "px) translateZ(" + z + "px) rotateY(" + r + "deg) scale(" + s + ")";
-      c.style.opacity = a > hideLimit ? "0" : String(1 - a * .22);
-      c.style.display = a > hideLimit ? "none" : "";
-      c.style.filter = wrapped === 0 ? "none" : "brightness(.62) saturate(.85)";
-      c.style.zIndex = String(20 - a);
-      c.style.pointerEvents = a > hideLimit ? "none" : "auto";
-      c.classList.toggle("active", wrapped === 0);
+  /* active nav */
+  var navLinks = $$("[data-nav]");
+  var sections = ["marque","design","performance","interior","technology","categories","models"];
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#"+e.target.id); });
+      }
     });
-    dotBtns.forEach(function(d, i){ d.classList.toggle("on", i === active); });
-    flaconIdx.textContent = ("0" + (active + 1)).slice(-2);
-    var p = PRODUCTS[active];
-    detail.innerHTML =
-      '<h3>' + p.name + '</h3>' +
-      '<p class="pd-notes">' + p.notes + '</p>' +
-      '<p>' + p.desc + '</p>' +
-      '<div class="pd-row"><span class="pd-price">$' + p.price.toFixed(2) + '</span>' +
-      '<button class="btn" id="pdAdd">Add to Bag <span class="arr">→</span></button>' +
-      '<a class="link-under" href="#fragrance">View Notes</a></div>';
-    document.getElementById("pdAdd").addEventListener("click", function(){ addToBag(p); });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  sections.forEach(function(id){ var el = document.getElementById(id); if(el) spy.observe(el); });
+
+  /* reveal on scroll */
+  var revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); revealIO.unobserve(e.target); } });
+  }, {threshold:.12});
+  $$(".reveal").forEach(function(el){ revealIO.observe(el); });
+
+  /* ---------- design studies ---------- */
+  var studies = [
+    {img:"images/image-01.webp", cat:"Front Design", tag:"Front Design · Veloce", title:"A face in no hurry.",
+     copy:"A continuous amber light signature spans the nose, untouched by a grille. Below it, a single aperture channels air across the body rather than into it.",
+     poi:["Alba light signature","Sculpted bonnet","Air curtain"]},
+    {img:"images/image-03.webp", cat:"Side Profile", tag:"Side Profile · Veloce", title:"One shoulder, unbroken.",
+     copy:"The shoulder line begins at the front wheel and does not end until the tail decides for it. Flush handles and a frameless glasshouse keep the profile silent.",
+     poi:["Unbroken shoulder line","Flush door handles","Frameless glasshouse"]},
+    {img:"images/image-09.webp", cat:"Rear Design", tag:"Rear Design · Veloce", title:"A farewell, considered.",
+     copy:"A full-width light bar signs the car off at night. The tail is sculpted to release air cleanly, so what follows the Vento is calm, not turbulence.",
+     poi:["Full-width light bar","Active rear spoiler","Clean-air diffuser"]},
+    {img:"images/image-02.webp", cat:"Lighting", tag:"Lighting · Veloce", title:"Dawn, drawn in crystal.",
+     copy:"Each segment of the Alba signature is cut like a lens and lit like a sunrise — warm at the edges, precise at the centre. It greets before it illuminates.",
+     poi:["Crystalline segments","Welcome sequence","Adaptive matrix beam"]},
+    {img:"images/image-05.webp", cat:"Wheels", tag:"Wheels · Veloce", title:"Forged, then finished by hand.",
+     copy:"Ten-spoke turbine wheels are forged from a single billet, then polished by hand in Modena. Two kilograms lighter per corner — felt in every steering input.",
+     poi:["Forged billet aluminium","Bronze calipers","Aero turbine spokes"]}
+  ];
+  var curStudy = 0;
+  function setStudy(i){
+    curStudy = (i + studies.length) % studies.length;
+    var s = studies[curStudy];
+    $("#studyImg").src = s.img;
+    $("#studyImg").alt = s.title + " — " + s.cat;
+    $("#studyChip").textContent = "● Study 0" + (curStudy+1) + " / 05";
+    $("#studyTag").textContent = s.tag;
+    $("#studyNum").textContent = "0" + (curStudy+1);
+    $("#studyCat").textContent = s.cat;
+    $("#studyTitle").textContent = s.title;
+    $("#studyCopy").textContent = s.copy;
+    $("#studyCount").textContent = "0" + (curStudy+1);
+    $("#studyPoi").innerHTML = s.poi.map(function(p, n){ return '<li><span class="n">0'+(n+1)+'</span>'+p+'</li>'; }).join("");
+    $$(".study-tab").forEach(function(t, n){ t.classList.toggle("active", n === curStudy); });
   }
-  function goTo(i){ active = (i + PRODUCTS.length) % PRODUCTS.length; layout(); }
-  document.getElementById("prevBtn").addEventListener("click", function(){ goTo(active - 1); });
-  document.getElementById("nextBtn").addEventListener("click", function(){ goTo(active + 1); });
-  window.addEventListener("resize", layout);
+  $$(".study-tab").forEach(function(t){ t.addEventListener("click", function(){ setStudy(parseInt(t.dataset.study,10)); }); });
+  $("#studyPrev").addEventListener("click", function(){ setStudy(curStudy-1); });
+  $("#studyNext").addEventListener("click", function(){ setStudy(curStudy+1); });
+  setStudy(0);
 
-  /* Drag / swipe on stage */
-  var dragX = null;
-  stage.addEventListener("pointerdown", function(e){ dragX = e.clientX; });
-  stage.addEventListener("pointerup", function(e){
-    if (dragX === null) return;
-    var dx = e.clientX - dragX; dragX = null;
-    if (dx < -45) goTo(active + 1); else if (dx > 45) goTo(active - 1);
-  });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "ArrowLeft") goTo(active - 1);
-    if (e.key === "ArrowRight") goTo(active + 1);
-  });
-  goTo(2); /* open centred on Rouge Impérial, Noir one step away — matches reference arc */
-  goTo(0);
+  /* ---------- drive character ---------- */
+  var modes = [
+    {name:"Calmo", avail:"620 Nm Available", torque:"620 Nm", output:"470 CV", range:"640 km",
+     desc:"The silent default. Softened damping, gentle throttle and maximum regeneration — tuned for the city at dawn and the last quiet miles home.",
+     line:"M20,148 C120,120 190,96 300,88 C420,80 540,86 620,96", mx:300, my:88},
+    {name:"Viaggio", avail:"820 Nm Available", torque:"820 Nm", output:"640 CV", range:"565 km",
+     desc:"The grand-touring default. Adaptive damping and rear bias tuned for a day of mountain roads.",
+     line:"M20,148 C110,84 190,50 300,44 C420,38 540,52 620,74", mx:330, my:44},
+    {name:"Tempesta", avail:"940 Nm Available", torque:"940 Nm", output:"745 CV", range:"480 km",
+     desc:"Everything, immediately. Full torque from standstill, sharpened steering and aero pressed into service — for the pass, taken properly.",
+     line:"M20,148 C90,52 170,26 300,24 C430,22 545,30 620,44", mx:320, my:24}
+  ];
+  function setMode(i){
+    var m = modes[i];
+    $("#modeName").textContent = m.name;
+    $("#modeAvail").textContent = m.avail;
+    $("#modeDesc").textContent = m.desc;
+    $("#modeTorque").textContent = m.torque;
+    $("#modeOutput").textContent = m.output;
+    $("#modeRange").textContent = m.range;
+    $("#curveLine").setAttribute("d", m.line);
+    $("#curveFill").setAttribute("d", m.line + " L620,160 L20,160 Z");
+    var mark = $("#curveMark"), dot = $("#curveDot");
+    mark.setAttribute("x1", m.mx); mark.setAttribute("x2", m.mx);
+    dot.setAttribute("cx", m.mx); dot.setAttribute("cy", m.my);
+    $$(".mode-tab").forEach(function(t, n){ t.classList.toggle("active", n === i); });
+  }
+  $$(".mode-tab").forEach(function(t){ t.addEventListener("click", function(){ setMode(parseInt(t.dataset.mode,10)); }); });
+  setMode(1);
 
-  /* ---------- Fragrance notes tabs ---------- */
-  var noteTabs = document.getElementById("noteTabs"), noteDesc = document.getElementById("noteDesc"), degVal = document.getElementById("degVal");
-  NOTES.forEach(function(n, i){
+  /* ---------- accordions ---------- */
+  $$(".acc-item").forEach(function(item){
+    var btn = $(".acc-btn", item);
+    btn.addEventListener("click", function(){
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    });
+  });
+
+  /* ---------- interior details + hotspots ---------- */
+  var details = [
+    {name:"Sculpted dashboard", x:50, y:30, copy:"A single pale walnut veneer is book-matched across the fascia, then hand-oiled rather than lacquered. Every Vento takes its grain from one responsibly felled tree."},
+    {name:"16.8″ Halo display", x:63, y:24, copy:"One curved sheet of glass, dimming to walnut-dark when parked. It shows the route, the charge and very little else — by design."},
+    {name:"Sumptuous seating", x:76, y:66, copy:"Twenty-way seats, sculpted individually for each of the four places and hand-stitched in Tuscany-tanned semi-aniline leather."},
+    {name:"Steering wheel", x:22, y:28, copy:"A slim two-spoke wheel in leather and oiled walnut, with physical controls where thumbs rest — and nothing where they do not."},
+    {name:"Centre console", x:38, y:42, copy:"A floating console in book-matched walnut and brushed bronze, carrying a single rotary controller milled from solid metal."},
+    {name:"Ambient light", x:84, y:16, copy:"A wash of warm light follows the shoulder line of the cabin, brightening gently as dusk arrives — never brighter than the road."}
+  ];
+  var stage = $("#cabinStage"), detailList = $("#detailList"), curDetail = -1;
+  details.forEach(function(d, i){
     var b = document.createElement("button");
-    b.className = "note-tab"; b.setAttribute("role", "tab");
-    b.innerHTML = '<span class="nt-label">' + n.label + '<span class="nt-arrow">→</span></span><span class="nt-name" style="display:block">' + n.name + '</span>';
-    b.addEventListener("click", function(){ setNote(i); });
-    noteTabs.appendChild(b);
+    b.className = "hotspot"; b.type = "button"; b.textContent = "+";
+    b.style.left = d.x + "%"; b.style.top = d.y + "%";
+    b.setAttribute("aria-label", d.name);
+    b.addEventListener("click", function(){ setDetail(i); });
+    stage.appendChild(b);
+    var li = document.createElement("button");
+    li.type = "button";
+    li.innerHTML = '<span class="dot"></span>' + d.name + '<span class="n">0' + (i+1) + '</span>';
+    li.addEventListener("click", function(){ setDetail(i); });
+    detailList.appendChild(li);
   });
-  function setNote(i){
-    Array.prototype.forEach.call(noteTabs.children, function(t, j){ t.classList.toggle("on", j === i); });
-    noteDesc.textContent = NOTES[i].desc;
-    degVal.textContent = NOTES[i].deg;
-  }
-  setNote(2);
-
-  /* ---------- Pyramid tabs ---------- */
-  var pyrTabs = document.getElementById("pyrTabs"), pyrDots = document.getElementById("pyrDots"), phase = 0, pyrDotBtns = [];
-  PHASES.forEach(function(ph, i){
-    var b = document.createElement("button");
-    b.className = "pyr-tab"; b.setAttribute("role", "tab");
-    b.innerHTML = '<span class="rn">' + ph.rn + '</span><span class="tl">' + ph.title + '</span>';
-    b.addEventListener("click", function(){ setPhase(i); });
-    pyrTabs.appendChild(b);
-    var d = document.createElement("button");
-    d.setAttribute("aria-label", "Phase " + ph.title);
-    d.addEventListener("click", function(){ setPhase(i); });
-    pyrDots.appendChild(d); pyrDotBtns.push(d);
-  });
-  function setPhase(i){
-    phase = (i + PHASES.length) % PHASES.length;
-    var ph = PHASES[phase];
-    Array.prototype.forEach.call(pyrTabs.children, function(t, j){ t.classList.toggle("on", j === phase); });
-    pyrDotBtns.forEach(function(d, j){ d.classList.toggle("on", j === phase); });
-    document.getElementById("pyrTime").textContent = ph.time;
-    document.getElementById("pyrTitle").textContent = ph.head;
-    document.getElementById("pyrBody").textContent = ph.body;
-    document.getElementById("pyrEss").textContent = ph.ess;
-    document.getElementById("pyrThermal").textContent = ph.thermal;
-    document.getElementById("pyrSillage").textContent = ph.sillage;
-  }
-  document.getElementById("pyrPrev").addEventListener("click", function(){ setPhase(phase - 1); });
-  document.getElementById("pyrNext").addEventListener("click", function(){ setPhase(phase + 1); });
-  setPhase(0);
-
-  /* ---------- Bag ---------- */
-  var bag = [];
-  var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim"),
-      drawerItems = document.getElementById("drawerItems"), drawerTotal = document.getElementById("drawerTotal"),
-      bagCount = document.getElementById("bagCount");
-
-  function renderBag(){
-    var total = 0;
-    bagCount.hidden = bag.length === 0;
-    bagCount.textContent = bag.length;
-    if (!bag.length){
-      drawerItems.innerHTML = '<p class="drawer-empty">Your bag is empty.<br/>Discover the collection and find your signature.</p>';
-    } else {
-      drawerItems.innerHTML = "";
-      bag.forEach(function(item, idx){
-        total += item.price;
-        var row = document.createElement("div");
-        row.className = "d-item";
-        row.innerHTML = '<img src="' + item.img + '" alt="" /><div><div class="di-name">' + item.name + '</div>' +
-          '<div class="di-price">$' + item.price.toFixed(2) + '</div></div>';
-        var rm = document.createElement("button");
-        rm.className = "rm"; rm.setAttribute("aria-label", "Remove " + item.name); rm.textContent = "✕";
-        rm.addEventListener("click", function(){ bag.splice(idx, 1); renderBag(); });
-        row.appendChild(rm);
-        drawerItems.appendChild(row);
-      });
-    }
-    drawerTotal.textContent = "$" + total.toFixed(2);
-  }
-  function addToBag(p){
-    bag.push(p); renderBag();
-    showToast("<b>" + p.name + "</b> added to your bag — $" + p.price.toFixed(2));
-  }
-  function openDrawer(){ drawer.classList.add("open"); scrim.classList.add("show"); }
-  function closeDrawer(){ drawer.classList.remove("open"); scrim.classList.remove("show"); }
-  document.getElementById("bagBtn").addEventListener("click", openDrawer);
-  document.getElementById("drawerClose").addEventListener("click", closeDrawer);
-  scrim.addEventListener("click", closeDrawer);
-  document.getElementById("addDiscovery").addEventListener("click", function(){ addToBag(DISCOVERY); });
-  document.getElementById("checkoutBtn").addEventListener("click", function(){
-    if (!bag.length){ showToast("Your bag is empty — add a fragrance first."); return; }
-    showToast("Demo checkout — <b>" + bag.length + " item(s)</b> · Concierge will confirm by email.");
-  });
-  renderBag();
-
-  /* ---------- Search ---------- */
-  var overlay = document.getElementById("searchOverlay"), sInput = document.getElementById("searchInput"), sResults = document.getElementById("searchResults");
-  function renderSearch(q){
-    var list = PRODUCTS.filter(function(p){
-      return !q || (p.name + " " + p.notes).toLowerCase().indexOf(q.toLowerCase()) !== -1;
+  var tip = document.createElement("span"); tip.className = "hotspot-tip"; tip.style.display = "none"; stage.appendChild(tip);
+  function setDetail(i){
+    curDetail = i;
+    var d = details[i];
+    $("#cabinTitle").textContent = d.name;
+    $("#cabinCopy").textContent = d.copy;
+    $("#cabinCount").textContent = "0" + (i+1) + " / 06";
+    $$(".hotspot", stage).forEach(function(h, n){
+      h.classList.toggle("active", n === i);
+      h.textContent = n === i ? "×" : "+";
     });
-    sResults.innerHTML = list.length ? "" : '<p style="color:var(--muted);padding:1rem .6rem">No fragrance matches “' + q + '”.</p>';
-    list.forEach(function(p){
+    $$("button", detailList).forEach(function(b, n){ b.classList.toggle("active", n === i); });
+    tip.textContent = d.name;
+    tip.style.left = d.x + "%"; tip.style.top = d.y + "%"; tip.style.display = "block";
+  }
+  setDetail(0);
+
+  /* materials */
+  var materials = [
+    {name:"Semi-aniline leather", origin:"Tuscany, IT", color:"linear-gradient(135deg,#d3a878,#b4834f)", copy:"Vegetable-tanned hides, chosen for natural grain and hand-finished without heavy coating."},
+    {name:"Open-pore walnut", origin:"Emilia, IT", color:"linear-gradient(135deg,#8a5a33,#6d4423)", copy:"Book-matched veneer from a single tree per car, hand-oiled so the grain stays honest."},
+    {name:"Brushed champagne metal", origin:"Modena, IT", color:"linear-gradient(135deg,#e3e6e8,#b9bfc4)", copy:"Solid metal, brushed in one direction and left unlacquered to age with the car."},
+    {name:"Alpine wool blend", origin:"Biella, IT", color:"repeating-linear-gradient(45deg,#cfc8ba 0 4px,#bfb7a6 4px 8px)", copy:"Woven headlining and seat inserts from a Biella mill, warm in winter and cool in summer."}
+  ];
+  var swWrap = $("#swatches");
+  materials.forEach(function(m, i){
+    var b = document.createElement("button");
+    b.className = "swatch" + (i === 0 ? " active" : ""); b.type = "button";
+    b.setAttribute("aria-label", m.name);
+    b.innerHTML = '<i style="background:' + m.color + '"></i>';
+    b.addEventListener("click", function(){
+      $$(".swatch", swWrap).forEach(function(s){ s.classList.remove("active"); });
+      b.classList.add("active");
+      $("#matName").textContent = m.name;
+      $("#matOrigin").textContent = m.origin;
+      $("#matCopy").textContent = m.copy;
+    });
+    swWrap.appendChild(b);
+  });
+  $("#matName").textContent = materials[0].name;
+  $("#matOrigin").textContent = materials[0].origin;
+  $("#matCopy").textContent = materials[0].copy;
+
+  /* ---------- categories + model filter ---------- */
+  function setFilter(cat){
+    $$(".filter-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.filter === cat); });
+    $$(".cat-card").forEach(function(c){ c.classList.toggle("active", c.dataset.cat === cat); });
+    var shown = 0;
+    $$(".model-card").forEach(function(card){
+      var show = cat === "all" || card.dataset.cat === cat;
+      card.classList.toggle("hidden", !show);
+      if(show) shown++;
+    });
+    var names = {all:"all categories", gt:"Grand Tourer", sport:"Sport", suv:"Sport Utility"};
+    $("#filterCount").textContent = shown + " of 3 models · " + names[cat];
+  }
+  $$(".filter-btn").forEach(function(b){ b.addEventListener("click", function(){ setFilter(b.dataset.filter); }); });
+  $$(".cat-card").forEach(function(c){
+    c.addEventListener("click", function(){
+      setFilter(c.dataset.cat);
+      document.getElementById("models").scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  /* ---------- configurator ---------- */
+  var finishes = [
+    {name:"Sabbia Champagne", type:"Signature Metallic", price:0, color:"linear-gradient(135deg,#e6d3ae,#c9ab74)", img:"images/image-01.webp"},
+    {name:"Grafite Modena", type:"Signature Metallic", price:4800, color:"linear-gradient(135deg,#5b6066,#33373c)", img:"images/image-07.webp"},
+    {name:"Perla Liguria", type:"Pearl Effect", price:5600, color:"linear-gradient(135deg,#f2efe8,#d8d4c8)", img:"images/image-08.webp"},
+    {name:"Verde Salvia", type:"Bespoke Matte", price:6400, color:"linear-gradient(135deg,#9aa88f,#71835f)", img:"images/image-10.webp"},
+    {name:"Blu Notte", type:"Bespoke Metallic", price:6400, color:"linear-gradient(135deg,#2e4258,#16222f)", img:"images/image-09.webp"},
+    {name:"Rosso Fuoco", type:"Bespoke Metallic", price:7900, color:"linear-gradient(135deg,#a02c22,#6e1a13)", img:"images/image-02.webp"}
+  ];
+  var wheels = [
+    {name:"10-Spoke Aero Turbine", sub:"21″ · Included", price:0},
+    {name:"5-Spoke Forged Corsa", sub:"22″ · Bronze", price:3900},
+    {name:"Touring Comfort", sub:"21″ · Low-noise", price:1800}
+  ];
+  var trims = [
+    {name:"Crema", sub:"Cream semi-aniline · Included", price:0},
+    {name:"Cognac", sub:"Two-tone cognac · +€2,400", price:2400},
+    {name:"Espresso", sub:"Deep espresso · +€2,400", price:2400}
+  ];
+  var BASE = 189000, sel = {finish:0, wheel:0, trim:0};
+  var fmt = function(n){ return "€" + n.toLocaleString("en-US"); };
+  var finishRow = $("#finishRow");
+  finishes.forEach(function(f, i){
+    var b = document.createElement("button");
+    b.className = "finish-dot" + (i === 0 ? " active" : ""); b.type = "button";
+    b.setAttribute("aria-label", f.name);
+    b.innerHTML = '<i style="background:' + f.color + '"></i>';
+    b.addEventListener("click", function(){ sel.finish = i; renderConf(); });
+    finishRow.appendChild(b);
+  });
+  function optRow(el, opts, key){
+    opts.forEach(function(o, i){
       var b = document.createElement("button");
-      b.innerHTML = '<span class="sn">' + p.name + '</span><span class="sp">$' + p.price.toFixed(2) + '</span>';
-      b.addEventListener("click", function(){
-        overlay.classList.remove("open");
-        goTo(PRODUCTS.indexOf(p));
-        document.getElementById("shop").scrollIntoView({ behavior:"smooth" });
-      });
-      sResults.appendChild(b);
+      b.className = "opt-btn" + (i === 0 ? " active" : ""); b.type = "button";
+      b.innerHTML = o.name + "<small>" + o.sub + "</small>";
+      b.addEventListener("click", function(){ sel[key] = i; renderConf(); });
+      b.dataset.key = key; b.dataset.idx = i;
+      el.appendChild(b);
     });
   }
-  document.getElementById("searchBtn").addEventListener("click", function(){
-    overlay.classList.add("open"); renderSearch(""); setTimeout(function(){ sInput.focus(); }, 60);
-  });
-  document.getElementById("searchClose").addEventListener("click", function(){ overlay.classList.remove("open"); });
-  sInput.addEventListener("input", function(){ renderSearch(sInput.value.trim()); });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape"){ overlay.classList.remove("open"); closeDrawer(); }
-  });
-
-  /* ---------- Newsletter ---------- */
-  document.getElementById("newsForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var v = document.getElementById("newsEmail").value.trim();
-    if (!v || v.indexOf("@") === -1){ showToast("Please enter a valid email for private access."); return; }
-    document.getElementById("newsOk").style.display = "block";
-    document.getElementById("newsEmail").value = "";
-    showToast("✦ Subscribed — welcome to <b>AURELLE</b> private access.");
-  });
-
-  /* ---------- Reveal on scroll ---------- */
-  if ("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { threshold:.12 });
-    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ io.observe(el); });
-  } else {
-    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ el.classList.add("in"); });
+  optRow($("#wheelRow"), wheels, "wheel");
+  optRow($("#trimRow"), trims, "trim");
+  function renderConf(){
+    var f = finishes[sel.finish];
+    $$(".finish-dot", finishRow).forEach(function(d, n){ d.classList.toggle("active", n === sel.finish); });
+    $$(".opt-btn").forEach(function(b){ b.classList.toggle("active", sel[b.dataset.key] === parseInt(b.dataset.idx,10)); });
+    $("#confImg").src = f.img;
+    $("#confFinishName").textContent = f.name;
+    $("#confFinishType").textContent = f.type;
+    $("#finishName2").textContent = f.name + " · " + f.type;
+    $("#finishPrice").textContent = f.price ? "+" + fmt(f.price) : "Included";
+    var w = wheels[sel.wheel], t = trims[sel.trim];
+    $("#buildLine").textContent = "Vento · Grand Tourer · Esecuzione · " + f.name + " · " + w.name + " · " + t.name + " interior";
+    $("#buildTotal").textContent = fmt(BASE + f.price + w.price + t.price);
   }
+  renderConf();
+
+  /* ---------- gallery + lightbox ---------- */
+  var gallery = [
+    {img:"images/image-01.webp", cap:"Atelier First Light", wide:true},
+    {img:"images/image-02.webp", cap:"Alba Signature"},
+    {img:"images/image-03.webp", cap:"The Unbroken Shoulder"},
+    {img:"images/image-05.webp", cap:"Forged. Not Cast."},
+    {img:"images/image-04.webp", cap:"The Cabin, Facing Liguria", wide:true},
+    {img:"images/image-06.webp", cap:"Twenty-Way, Hand-Stitched"},
+    {img:"images/image-09.webp", cap:"A Farewell, Considered"},
+    {img:"images/image-10.webp", cap:"Modena → Liguria", wide:true},
+    {img:"images/image-07.webp", cap:"Corsa, at Rest"}
+  ];
+  var galGrid = $("#galGrid"), curGal = 0;
+  gallery.forEach(function(g, i){
+    var b = document.createElement("button");
+    b.className = "gal-item" + (g.wide ? " wide" : ""); b.type = "button";
+    b.innerHTML = '<img src="' + g.img + '" alt="' + g.cap + '" loading="lazy" /><span>' + g.cap + '</span>';
+    b.addEventListener("click", function(){ openLb(i); });
+    galGrid.appendChild(b);
+  });
+  var lb = $("#lightbox");
+  function openLb(i){
+    curGal = (i + gallery.length) % gallery.length;
+    $("#lbImg").src = gallery[curGal].img;
+    $("#lbImg").alt = gallery[curGal].cap;
+    $("#lbCap").textContent = gallery[curGal].cap + " · 0" + (curGal+1) + " / 09";
+    lb.classList.add("open");
+  }
+  function closeLb(){ lb.classList.remove("open"); }
+  $("#lbClose").addEventListener("click", closeLb);
+  $("#lbPrev").addEventListener("click", function(){ openLb(curGal-1); });
+  $("#lbNext").addEventListener("click", function(){ openLb(curGal+1); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("open")) return;
+    if(e.key === "Escape") closeLb();
+    if(e.key === "ArrowLeft") openLb(curGal-1);
+    if(e.key === "ArrowRight") openLb(curGal+1);
+  });
+
+  /* ---------- test drive form ---------- */
+  var note = $("#fNote");
+  note.addEventListener("input", function(){ $("#charCount").textContent = note.value.length; });
+  function markInvalid(id, bad){
+    var f = document.getElementById(id);
+    f.closest(".f-field").classList.toggle("invalid", bad);
+    return !bad;
+  }
+  $("#tdForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var ok = true;
+    ok = markInvalid("fName", !$("#fName").value.trim()) && ok;
+    ok = markInvalid("fEmail", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#fEmail").value.trim())) && ok;
+    ok = markInvalid("fPhone", $("#fPhone").value.replace(/\D/g,"").length < 7) && ok;
+    ok = markInvalid("fModel", !$("#fModel").value) && ok;
+    ok = markInvalid("fDate", !$("#fDate").value) && ok;
+    var consent = $("#fConsent").checked;
+    $("#consentErr").style.display = consent ? "none" : "block";
+    ok = ok && consent;
+    if(!ok) return;
+    var s = $("#formSuccess");
+    $("#successText").textContent = "Grazie, " + $("#fName").value.trim().split(" ")[0] + " — your host will write within one working day to arrange the " + $("#fModel").value + " on " + $("#fDate").value + " (" + $("#fTime").value + ").";
+    s.classList.add("show");
+    s.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  /* newsletter */
+  $("#newsForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = $("#newsEmail").value.trim();
+    $("#newsMsg").textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+      ? "Welcome to the Journal. The next letter arrives with the season."
+      : "Please enter a valid email address.";
+  });
 })();
 </script>
 </body>
